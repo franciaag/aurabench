@@ -1,0 +1,699 @@
+{
+"checked": "2026-12-31",
+"people": {
+"aleks_madry": {
+"now": "OpenAI",
+"left": []
+},
+"boazbaraktcs": {
+"now": "OpenAI",
+"left": []
+},
+"gdb": {
+"now": "OpenAI",
+"left": []
+},
+"giambattista92": {
+"now": "OpenAI",
+"left": []
+},
+"markchen90": {
+"now": "OpenAI",
+"left": []
+},
+"merettm": {
+"now": "OpenAI",
+"left": []
+},
+"mobav0": {
+"now": "OpenAI",
+"left": []
+},
+"npew": {
+"now": "OpenAI",
+"left": []
+},
+"ofirnachum": {
+"now": "OpenAI",
+"left": []
+},
+"ShibaniSan": {
+"now": "OpenAI",
+"left": []
+},
+"woj_zaremba": {
+"now": "OpenAI",
+"left": []
+},
+"christinahkim": {
+"now": "OpenAI",
+"left": []
+},
+"TarunGogineni": {
+"now": "OpenAI",
+"left": []
+},
+"michpokrass": {
+"now": "OpenAI",
+"left": []
+},
+"sherwinwu": {
+"now": "OpenAI",
+"left": []
+},
+"thomasdegry": {
+"now": "OpenAI",
+"left": []
+},
+"ithilgore": {
+"now": "OpenAI",
+"left": []
+},
+"caseychu9": {
+"now": "OpenAI",
+"left": []
+},
+"Vitchyr": {
+"now": "OpenAI",
+"left": []
+},
+"mpetrov": {
+"now": "OpenAI",
+"left": []
+},
+"KaiKaiXiao": {
+"now": "OpenAI",
+"left": []
+},
+"CJKRaymond": {
+"now": "OpenAI",
+"left": []
+},
+"arunv30": {
+"now": "OpenAI",
+"left": []
+},
+"ingkanit": {
+"now": "OpenAI",
+"left": []
+},
+"model_mechanic": {
+"now": "OpenAI",
+"left": []
+},
+"DustMason": {
+"now": "OpenAI",
+"left": []
+},
+"vinmonaco": {
+"now": "OpenAI",
+"left": []
+},
+"jeffintime": {
+"now": "OpenAI",
+"left": []
+},
+"hauntsaninja": {
+"now": "OpenAI",
+"left": []
+},
+"awelm_": {
+"now": "OpenAI",
+"left": []
+},
+"Trinkle23897": {
+"now": "OpenAI",
+"left": []
+},
+"Eric_Wallace_": {
+"now": "OpenAI",
+"left": []
+},
+"thekaransinghal": {
+"now": "OpenAI",
+"left": []
+},
+"hadisalmanX": {
+"now": "OpenAI",
+"left": []
+},
+"lindsmccallum": {
+"now": "OpenAI",
+"left": []
+},
+"FilippoRaso": {
+"now": "OpenAI",
+"left": []
+},
+"AmandaAskell": {
+"now": "Anthropic",
+"left": []
+},
+"andy_l_jones": {
+"now": "Anthropic",
+"left": []
+},
+"catherineols": {
+"now": "Anthropic",
+"left": [
+"Google",
+"OpenAI"
+]
+},
+"ch402": {
+"now": "Anthropic",
+"left": [
+"OpenAI",
+"Google"
+]
+},
+"DarioAmodei": {
+"now": "Anthropic",
+"left": []
+},
+"EvanHub": {
+"now": "Anthropic",
+"left": [
+"OpenAI",
+"Google"
+]
+},
+"Hernandez_Danny": {
+"now": "Anthropic",
+"left": []
+},
+"jackclarkSF": {
+"now": "Anthropic",
+"left": [
+"OpenAI"
+]
+},
+"JacksonKernion": {
+"now": "Anthropic",
+"left": []
+},
+"janleike": {
+"now": "Anthropic",
+"left": [
+"OpenAI",
+"Google DeepMind"
+]
+},
+"jareddk": {
+"now": "Anthropic",
+"left": []
+},
+"kandouss": {
+"now": "Anthropic",
+"left": []
+},
+"lvdmaaten": {
+"now": "Anthropic",
+"left": [
+"Meta"
+]
+},
+"nickevanjoseph": {
+"now": "Anthropic",
+"left": [
+"OpenAI"
+]
+},
+"NotTomBrown": {
+"now": "Anthropic",
+"left": []
+},
+"Sam_McCandlish": {
+"now": "Anthropic",
+"left": []
+},
+"sleepinyourhat": {
+"now": "Anthropic",
+"left": []
+},
+"trishume": {
+"now": "Anthropic",
+"left": []
+},
+"angjiang": {
+"now": "Anthropic",
+"left": []
+},
+"ancadianadragan": {
+"now": "Google DeepMind",
+"left": []
+},
+"armandjoulin": {
+"now": "Google DeepMind",
+"left": []
+},
+"arvind_io": {
+"now": "Google DeepMind",
+"left": [
+"Meta",
+"OpenAI",
+"Google"
+]
+},
+"balajiln": {
+"now": "Google DeepMind",
+"left": []
+},
+"barret_zoph": {
+"now": "Google DeepMind",
+"left": [
+"OpenAI",
+"Thinking Machines"
+]
+},
+"borgeaud_s": {
+"now": "Google DeepMind",
+"left": []
+},
+"clmt": {
+"now": "Google DeepMind",
+"left": []
+},
+"countzerozzz": {
+"now": "Google DeepMind",
+"left": []
+},
+"demishassabis": {
+"now": "Google DeepMind",
+"left": []
+},
+"heiga_zen": {
+"now": "Google DeepMind",
+"left": []
+},
+"hmichalewski": {
+"now": "Google DeepMind",
+"left": []
+},
+"IzhakShafran": {
+"now": "Google DeepMind",
+"left": []
+},
+"JonathanUesato": {
+"now": "Google DeepMind",
+"left": []
+},
+"koraykv": {
+"now": "Google DeepMind",
+"left": []
+},
+"mblondel_ml": {
+"now": "Google DeepMind",
+"left": []
+},
+"OlivierBachem": {
+"now": "Google DeepMind",
+"left": []
+},
+"RaiaHadsell": {
+"now": "Google DeepMind",
+"left": []
+},
+"robertarail": {
+"now": "Google DeepMind",
+"left": []
+},
+"RSoricut": {
+"now": "Google DeepMind",
+"left": []
+},
+"vedantmisra": {
+"now": "Google DeepMind",
+"left": [
+"OpenAI"
+]
+},
+"OfficialLoganK": {
+"now": "Google",
+"left": []
+},
+"minakhan01": {
+"now": "Google DeepMind",
+"left": []
+},
+"danmcduff": {
+"now": "Google",
+"left": []
+},
+"cfeichtenhofer": {
+"now": "Meta",
+"left": []
+},
+"HugoTouvron": {
+"now": "Meta",
+"left": []
+},
+"jack_w_rae": {
+"now": "Meta",
+"left": [
+"Google",
+"OpenAI"
+]
+},
+"jilin_14": {
+"now": "Meta",
+"left": [
+"OpenAI"
+]
+},
+"MadianKhabsa": {
+"now": "Meta",
+"left": []
+},
+"shruti_bhosale": {
+"now": "Meta",
+"left": []
+},
+"tbmihaylov": {
+"now": "Meta",
+"left": []
+},
+"ThomasScialom": {
+"now": "Meta",
+"left": []
+},
+"vedanujg": {
+"now": "Meta",
+"left": []
+},
+"Zachary_DeVito": {
+"now": "Meta",
+"left": []
+},
+"shengjia_zhao": {
+"now": "Meta",
+"left": [
+"OpenAI"
+]
+},
+"mattwiethoff": {
+"now": "Meta",
+"left": [
+"OpenAI"
+]
+},
+"TianheYu": {
+"now": "Meta",
+"left": [
+"Google DeepMind"
+]
+},
+"hwchung27": {
+"now": "Meta",
+"left": [
+"OpenAI",
+"Google"
+]
+},
+"Luke_Metz": {
+"now": "Meta",
+"left": [
+"Thinking Machines",
+"OpenAI",
+"Google"
+]
+},
+"chenggang_zhao": {
+"now": "DeepSeek",
+"left": []
+},
+"XingchaoL": {
+"now": "DeepSeek",
+"left": []
+},
+"YuWu78356266": {
+"now": "DeepSeek",
+"left": []
+},
+"zdaxie": {
+"now": "DeepSeek",
+"left": []
+},
+"zebgou": {
+"now": "DeepSeek",
+"left": []
+},
+"ChujieZheng": {
+"now": "Alibaba Qwen",
+"left": []
+},
+"czy_yente": {
+"now": "Alibaba Qwen",
+"left": []
+},
+"johnschulman2": {
+"now": "Thinking Machines",
+"left": []
+},
+"NamanGoyal21": {
+"now": "Thinking Machines",
+"left": [
+"Meta"
+]
+},
+"soumithchintala": {
+"now": "Thinking Machines",
+"left": []
+},
+"miramurati": {
+"now": "Thinking Machines",
+"left": [
+"OpenAI"
+]
+},
+"rown": {
+"now": "Thinking Machines",
+"left": []
+},
+"GuillaumeLample": {
+"now": "Mistral AI",
+"left": [
+"Meta"
+]
+},
+"MaLachaux": {
+"now": "Mistral AI",
+"left": [
+"Meta"
+]
+},
+"_rohitgirdhar_": {
+"now": "AMI Labs",
+"left": [
+"Meta",
+"Google DeepMind"
+]
+},
+"aviral_kumar2": {
+"now": "Carnegie Mellon",
+"left": []
+},
+"bneyshabur": {
+"now": "Mirendil",
+"left": [
+"Anthropic",
+"Google DeepMind"
+]
+},
+"DavidDuvenaud": {
+"now": "University of Toronto",
+"left": [
+"Anthropic"
+]
+},
+"deviparikh": {
+"now": "Yutori",
+"left": [
+"Meta"
+]
+},
+"edunov": {
+"now": "Genesis Molecular AI",
+"left": [
+"Meta"
+]
+},
+"ilyasut": {
+"now": "SSI",
+"left": []
+},
+"daniellevy__": {
+"now": "SSI",
+"left": []
+},
+"JeffDean": {
+"now": "Discovery Loop",
+"left": [
+"Google"
+]
+},
+"OriolVinyalsML": {
+"now": "Discovery Loop",
+"left": [
+"Google DeepMind"
+]
+},
+"me_arthur_guez": {
+"now": "Periodic Labs",
+"left": [
+"Google DeepMind"
+]
+},
+"LiamFedus": {
+"now": "Periodic Labs",
+"left": [
+"OpenAI",
+"Google"
+]
+},
+"misovalko": {
+"now": "Isara Labs",
+"left": [
+"Meta",
+"Google DeepMind"
+]
+},
+"ShangwenLi1": {
+"now": "Nvidia",
+"left": [
+"Meta"
+]
+},
+"sharan0909": {
+"now": "Waymo",
+"left": [
+"Meta",
+"Google"
+]
+},
+"stanislavfort": {
+"now": "Cohere",
+"left": [
+"Anthropic",
+"Google DeepMind"
+]
+},
+"yiguyuan20": {
+"now": "ByteDance Seed",
+"left": [
+"Alibaba Qwen"
+]
+},
+"joannejang": {
+"now": "Core Automation",
+"left": [
+"OpenAI"
+]
+},
+"MillionInt": {
+"now": "Core Automation",
+"left": [
+"OpenAI"
+]
+},
+"bobmcgrewai": {
+"now": "Arda",
+"left": [
+"OpenAI"
+]
+},
+"YuchenHe07": {
+"now": "Humans&",
+"left": [
+"xAI",
+"OpenAI",
+"Meta"
+]
+},
+"csvoss": {
+"now": null,
+"left": [
+"OpenAI"
+]
+},
+"Guodaya": {
+"now": null,
+"left": [
+"DeepSeek"
+]
+},
+"huybery": {
+"now": null,
+"left": [
+"Alibaba Qwen"
+]
+},
+"recurseparadox": {
+"now": null,
+"left": [
+"OpenAI",
+"Google DeepMind"
+]
+},
+"shuai_bai_": {
+"now": null,
+"left": [
+"Alibaba Qwen"
+]
+},
+"scottgray76": {
+"now": null,
+"left": [
+"OpenAI"
+]
+},
+"longouyang": {
+"now": null,
+"left": [
+"OpenAI"
+]
+},
+"suchirbalaji": {
+"now": null,
+"left": [
+"OpenAI"
+]
+},
+"oleg_murk": {
+"now": null,
+"left": [
+"OpenAI"
+]
+},
+"_andrewcann": {
+"now": null,
+"left": [
+"OpenAI"
+]
+},
+"dgrobinson": {
+"now": null,
+"left": [
+"OpenAI"
+]
+},
+"MilesKWang": {
+"now": null,
+"left": [
+"OpenAI"
+]
+},
+"j_upward": {
+"now": null,
+"left": [
+"OpenAI"
+]
+},
+"manlikemishap": {
+"now": null,
+"left": [
+"OpenAI"
+]
+}
+}
+}

@@ -1,0 +1,943 @@
+{
+"jilin_14": {
+"bio": "Research @Meta Superintelligence Lab | Prev: Research @OpenAI; PhD @MIT",
+"web": "http://linji.me",
+"links": {
+"site": "https://www.linji.me/",
+"linkedin": "https://www.linkedin.com/in/ji-lin-1552bba7",
+"github": "https://github.com/tonylins",
+"scholar": "https://scholar.google.com/citations?user=dVtzVVAAAAAJ"
+}
+},
+"giambattista92": {
+"bio": "research fellow at @OpenAI for reasoning\n\nprev also @DeepMind, Google X, @MPI_IS, @ETH",
+"web": "https://sites.google.com/view/giambattista-parascandolo/home",
+"links": {
+"site": "https://sites.google.com/view/giambattista-parascandolo/home",
+"scholar": "https://scholar.google.com/citations?user=1zCDX_UAAAAJ"
+}
+},
+"JonathanUesato": {
+"bio": "Researching robustness, verification, and worst-case performance for ML @ Deepmind. All opinions my own.",
+"web": "",
+"links": {}
+},
+"kandouss": {
+"bio": "AI @AnthropicAI\nSocial learning enthusiast.\nOpinions and dumb jokes my own.",
+"web": "",
+"links": {}
+},
+"EvanHub": {
+"bio": "Alignment Science lead @AnthropicAI. Opinions my own. Previously: MIRI, OpenAI, Google, Yelp, Ripple. (he/him/his)",
+"web": "https://www.alignmentforum.org/users/evhub",
+"links": {}
+},
+"stanislavfort": {
+"bio": "VP AI Security @cohere ⬅️ co-founder @AISLE_Inc | Stanford PhD in AI & Cambridge physics | ex-Anthropic + DeepMind | scientific progress + economic prosperity",
+"web": "http://stanislavfort.com",
+"links": {
+"site": "https://stanislavfort.com/",
+"scholar": "https://scholar.google.com/citations?user=eu2Kzn0AAAAJ",
+"github": "https://github.com/stanislavfort"
+}
+},
+"Hernandez_Danny": {
+"bio": "Measuring and forecasting AI progress @AnthropicAI.",
+"web": "https://www.anthropic.com/",
+"links": {}
+},
+"jackclarkSF": {
+"bio": "@AnthropicAI, writer @ Import AI.  \nPast: @openai, @business @theregister. \nNeural nets, distributed systems, weird futures.",
+"web": "http://jack-clark.net",
+"links": {
+"site": "https://jack-clark.net/"
+}
+},
+"JacksonKernion": {
+"bio": "Now: finetuning at @AnthropicAI. Before: MIT postdoc, UC Berkeley philosophy PhD. Built http://deductivelogic.org. Views my own.",
+"web": "http://jacksonkernion.com",
+"links": {
+"site": "https://jacksonkernion.com/",
+"github": "https://github.com/jacksonkernion"
+}
+},
+"NotTomBrown": {
+"bio": "Co-founder and Chief Compute Officer @AnthropicAI",
+"web": "",
+"links": {}
+},
+"andy_l_jones": {
+"bio": "engineering & research at anthropic.\n\ni don't check twitter DMs. email me!",
+"web": "http://www.andyljones.com",
+"links": {
+"site": "https://andyljones.com/",
+"scholar": "https://scholar.google.com/citations?user=wjU_zmMAAAAJ",
+"github": "https://github.com/andyljones",
+"linkedin": "https://www.linkedin.com/in/andyjonescs"
+}
+},
+"sleepinyourhat": {
+"bio": "AI safety at Anthropic. On leave from NYU. Views not employers'. No relation to @s8mb. Into @givingwhatwecan.",
+"web": "https://sleepinyourhat.github.io/",
+"links": {
+"site": "https://sleepinyourhat.github.io/"
+}
+},
+"trishume": {
+"bio": "Performance optimization lead @AnthropicAI. Profiling, distributed systems, dev tools, interpretability. tristan@thume.ca",
+"web": "http://thume.ca",
+"links": {
+"site": "https://thume.ca/",
+"github": "https://github.com/trishume"
+}
+},
+"DavidDuvenaud": {
+"bio": "Machine learning prof @UofT.  Former team lead at Anthropic.  Working on generative models, inference, & latent structure.",
+"web": "http://www.cs.toronto.edu/~duvenaud/",
+"links": {
+"site": "http://www.cs.toronto.edu/~duvenaud/",
+"github": "https://github.com/duvenaud"
+}
+},
+"koraykv": {
+"bio": "SVP, Google DeepMind\nChief AI Architect, Google.",
+"web": "",
+"links": {}
+},
+"demishassabis": {
+"bio": "Nobel Laureate. Co-Founder & Chair @GoogleDeepMind; Chief Scientist of Alphabet. Founder & CEO @IsomorphicLabs. Trying to understand the nature of reality...",
+"web": "http://www.deepmind.com",
+"links": {}
+},
+"armandjoulin": {
+"bio": "distinguished scientist, @googledeepmind. lead gemini compact models, including gemma.",
+"web": "",
+"links": {}
+},
+"OriolVinyalsML": {
+"bio": "Co-founder & CTO of Discovery Loop; Partner, 224 Ventures\n\nPast: Google DeepMind VP, Gemini TL (1.0 to 4.0), Alpha{Fold,Star,Code}, seq2seq, distillation",
+"web": "https://scholar.google.com/citations?user=NkzyCvUAAAAJ&hl=en",
+"links": {
+"scholar": "https://scholar.google.com/citations?user=NkzyCvUAAAAJ&hl=en"
+}
+},
+"RaiaHadsell": {
+"bio": "VP of Research @googledeepmind.",
+"web": "http://www.raiahadsell.com",
+"links": {}
+},
+"mblondel_ml": {
+"bio": "Research scientist at Google DeepMind. Current research interests: differentiable programming, LLMs, Transformers.",
+"web": "http://www.mblondel.org",
+"links": {
+"site": "https://mblondel.org/",
+"github": "https://github.com/mblondel",
+"scholar": "https://scholar.google.com/citations?user=C0EKzrUAAAAJ",
+"linkedin": "https://www.linkedin.com/in/mathieublondel"
+}
+},
+"jack_w_rae": {
+"bio": "Distinguished Scientist @ Meta \n\nLLMs (e.g. Gopher, Chinchilla, Gemini, Muse) \nCompression & RL ☯️ \nPast: Google, OpenAI, Quora",
+"web": "",
+"links": {}
+},
+"recurseparadox": {
+"bio": "closing some tabs. ಕನ್ನಡಿಗ. past: generative models @openai, research scientist at google deepmind.",
+"web": "",
+"links": {}
+},
+"borgeaud_s": {
+"bio": "Research Engineer @GoogleDeepMind\nLead for Gemini pre-training",
+"web": "",
+"links": {}
+},
+"JeffDean": null,
+"clmt": {
+"bio": "AI @ Google DeepMind (Gemini, Gemma & Beyond). Ex NVIDIA (self-driving cars), Twitter (founded Cortex), MadBits (founded+sold), NYU (http://torch.ch) 🇺🇸🇫🇷",
+"web": "http://clmt.ai",
+"links": {
+"site": "https://clmt.ai/"
+}
+},
+"aviral_kumar2": {
+"bio": "Assistant Professor of CS & ML at @CarnegieMellon. PhD from UC Berkeley.",
+"web": "http://aviralkumar2907.github.io",
+"links": {
+"site": "https://aviralkumar2907.github.io/"
+}
+},
+"ancadianadragan": {
+"bio": "Google DeepMind • AI safety & alignment • model behavior • associate professor @ UC Berkeley EECS",
+"web": "http://www.ancadragan.com",
+"links": {}
+},
+"RSoricut": {
+"bio": "Distinguished Scientist at Google DeepMind. Gemini Multimodal Lead.  My own views here.",
+"web": "",
+"links": {}
+},
+"balajiln": {
+"bio": "Principal Research Scientist at @DeepMind. Opinions my own.",
+"web": "",
+"links": {}
+},
+"danmcduff": {
+"bio": "AI Researcher - Google, RAIL Co-Founder, Microsoft, WIRED Fellow, Cambridge Uni., MIT Media Lab, Affectiva.",
+"web": "http://alumni.media.mit.edu/~djmcduff",
+"links": {}
+},
+"heiga_zen": {
+"bio": "Principal Scientist (Director) @GoogleDeepMind / GDM東京拠点リード．波瀬小⇒一志中⇒鈴鹿高専⇒名工大 (1年間🇺🇸IBMワトソン研インターン)⇒🇬🇧東芝欧州研⇒Google (🇬🇧Speech⇒🇯🇵Brain) ⇒🇯🇵GoogleDeepMind",
+"web": "https://scholar.google.co.jp/citations?user=z3IRvDwAAAAJ&hl=ja",
+"links": {
+"scholar": "https://scholar.google.co.jp/citations?user=z3IRvDwAAAAJ&hl=ja"
+}
+},
+"bneyshabur": {
+"bio": "Co-Founder & CEO @mirendil 💼 Past: co-led Discovery team @AnthropicAI & Blueshift team @GoogleDeepMind 🎒Traveling & Backpacking",
+"web": "http://neyshabur.net",
+"links": {}
+},
+"arvind_io": {
+"bio": "Research Scientist, @GoogleDeepMind\nPast: @AIatMeta | @OpenAI | @Google Brain \nPhD @UMassAmherst",
+"web": "https://arvind-neural.github.io",
+"links": {
+"site": "https://arvind-neural.github.io",
+"scholar": "https://scholar.google.com/citations?user=ygTCc6cAAAAJ"
+}
+},
+"me_arthur_guez": {
+"bio": "Periodic Labs; past: Google DeepMind",
+"web": "https://acguez.github.io/",
+"links": {
+"site": "https://acguez.github.io/",
+"scholar": "https://scholar.google.com/citations?user=H7uyFzMAAAAJ"
+}
+},
+"hmichalewski": {
+"bio": "Senior Staff Research Scientist @GoogleDeepMind. AlphaProof, Gemini, PaLM, Minerva. Maths → ML: reasoning, theorem proving, program synthesis.",
+"web": "https://henrykmichalewski.github.io/",
+"links": {
+"site": "https://henrykmichalewski.github.io/",
+"scholar": "https://scholar.google.com/citations?user=YdHW1ycAAAAJ",
+"linkedin": "https://linkedin.com/in/henryk-michalewski-8a230a27?originalSubdomain=uk"
+}
+},
+"NamanGoyal21": {
+"bio": "Research @thinkymachines, previously pretraining LLAMA at GenAI Meta",
+"web": "",
+"links": {}
+},
+"OlivierBachem": {
+"bio": "Senior Director, Research Scientist at @GoogleDeepMind where I co-lead Gemma",
+"web": "http://olivierbachem.ch",
+"links": {
+"site": "http://olivierbachem.ch"
+}
+},
+"IzhakShafran": {
+"bio": "Research Scientist, Google DeepMind",
+"web": "",
+"links": {}
+},
+"jmgilmer": {
+"bio": "Research Scientist at Google Brain.",
+"web": "",
+"links": {}
+},
+"HugoTouvron": {
+"bio": "Research Scientist at Meta AI",
+"web": "",
+"links": {}
+},
+"edunov": {
+"bio": "CTO @ Genesis Molecular AI. \nEx: AI Research Director @ Meta (FAIR, GenAI, MSL)",
+"web": "",
+"links": {}
+},
+"MadianKhabsa": {
+"bio": "LLMs at @MetaAI",
+"web": "",
+"links": {}
+},
+"tbmihaylov": {
+"bio": "Research Scientist, Llama 2/3/4, Muse pre-training data at @MetaAI",
+"web": "",
+"links": {}
+},
+"sharan0909": {
+"bio": "Foundation and World models @ Waymo | ex Llama pretraining lead | ex @Google (PaLM lead, T5), ex @Baidu (Deep Speech 2, Sparse Neural Networks), ex @Nvidia",
+"web": "",
+"links": {}
+},
+"cfeichtenhofer": {
+"bio": "Research Scientist @MetaAI",
+"web": "http://feichtenhofer.github.io",
+"links": {
+"site": "http://feichtenhofer.github.io",
+"github": "https://github.com/feichtenhofer",
+"linkedin": "http://linkedin.com/in/christoph-feichtenhofer-549433a1",
+"scholar": "https://scholar.google.com/citations?user=UxuqG1EAAAAJ"
+}
+},
+"deviparikh": {
+"bio": "Co-CEO, Yutori. Previously: Senior Director, GenAI & FAIR at Meta, Associate Professor at Georgia Tech.",
+"web": "https://deviparikh.com",
+"links": {
+"site": "https://deviparikh.com"
+}
+},
+"soumithchintala": {
+"bio": "Building new things @thinkymachines.  Also dabble in robotics at NYU.  Cofounded @PyTorch. AI is delicious when it is accessible and open-source.",
+"web": "http://soumith.ch",
+"links": {
+"site": "https://soumith.ch/",
+"linkedin": "https://www.linkedin.com/in/soumith",
+"github": "https://github.com/soumith",
+"scholar": "https://scholar.google.com/citations?user=36ofBJgAAAAJ"
+}
+},
+"ShangwenLi1": {
+"bio": "Research Scientist at Nvidia Cosmos; #AI, #NLProc & #speech processing; Past: Meta FAIR & PhD @MIT_CSAIL; Views my own",
+"web": "https://swdanielli.github.io/index.html",
+"links": {}
+},
+"misovalko": {
+"bio": "Founding Researcher @ Isara Labs & Inria & MVA. Ex: Llama @AIatMeta; Gemini & BYOL @GoogleDeepMind. LLMs, RL, alignment. ELLIS Fellow",
+"web": "https://misovalko.github.io/",
+"links": {
+"site": "https://misovalko.github.io/",
+"github": "https://github.com/misovalko",
+"linkedin": "https://www.linkedin.com/in/michalvalko"
+}
+},
+"GuillaumeLample": {
+"bio": "Cofounder & Chief Scientist http://Mistral.ai (@MistralAI). Working on LLMs. Ex @MetaAI | PhD @Sorbonne_Univ_ | MSc @CarnegieMellon | X11 @Polytechnique",
+"web": "",
+"links": {}
+},
+"_rohitgirdhar_": {
+"bio": "AI researcher @amilabs, ex @meta MSL / GenAI / FAIR, @GoogleDeepMind, @adobe, @CarnegieMellon, @iiit_hyderabad",
+"web": "http://rohitgirdhar.github.io",
+"links": {
+"site": "https://rohitgirdhar.github.io/"
+}
+},
+"janleike": {
+"bio": "AI research @AnthropicAI. Previously OpenAI & DeepMind.\nOptimizing for a post-AGI future where humanity flourishes.\nOpinions aren't my employer's.",
+"web": "https://jan.leike.name/",
+"links": {
+"site": "https://jan.leike.name/",
+"scholar": "https://scholar.google.com/citations?user=beiWcokAAAAJ"
+}
+},
+"vedanujg": {
+"bio": "Researcher TBD Lab, @ Meta MSL",
+"web": "",
+"links": {}
+},
+"Zachary_DeVito": {
+"bio": "PyTorch Core Developer and researcher at FAIR. I work on Tensor programming models.",
+"web": "",
+"links": {}
+},
+"XingchaoL": {
+"bio": "Researcher on machine learning and multimodal AI @deepseek_ai | PhD from @UTCompSci | Fun-Seeker 乐子人",
+"web": "",
+"links": {}
+},
+"YuWu78356266": {
+"bio": "Technical Staff @DeepSeek_ai",
+"web": "",
+"links": {}
+},
+"vedantmisra": {
+"bio": "ASI @DeepMind | @OpenAI (Reasoning / Algorithms Lead) | @HubSpot (ML Labs) | Founder/CEO Kemvi (acq HubSpot) | Physics @Columbia | Husband and Dad",
+"web": "http://vedantmisra.com",
+"links": {}
+},
+"shruti_bhosale": {
+"bio": "Research Engineer, Llama @ Meta",
+"web": "",
+"links": {}
+},
+"ThomasScialom": {
+"bio": "AI Research @Muse @Meta Superintelligence Labs. \nBuilt post-training from scratch led Llama 2 & 3; pioneered agents (Toolformer, GAIA) and now focus on Muse.",
+"web": "https://www.linkedin.com/in/tscialom/",
+"links": {
+"linkedin": "https://www.linkedin.com/in/tscialom"
+}
+},
+"shuai_bai_": {
+"bio": "Two AIs in my name. One intelligence across two worlds. 🤖\nPreviously led Qwen-VL & Visual Intelligence",
+"web": "https://shuaibai623.github.io/",
+"links": {
+"site": "https://shuaibai623.github.io/"
+}
+},
+"czy_yente": {
+"bio": "The main 🤡 of Qwen Coder Series. Training LLM and myself.",
+"web": "",
+"links": {}
+},
+"huybery": {
+"bio": "Formerly @Alibaba_Qwen | Coding agent is the path to AGI.",
+"web": "http://huybery.github.io",
+"links": {
+"site": "https://huybery.github.io/",
+"scholar": "https://scholar.google.com/citations?user=RBb3ItMAAAAJ",
+"github": "https://github.com/huybery"
+}
+},
+"zebgou": {
+"bio": "Researcher @deepseek_ai | M.S. @thu\nRecent: DeepSeek-R1/V3/V4/V4.1 series, ToRA, CRITIC.\nOpinions are my own.",
+"web": "https://zubingou.github.io/",
+"links": {
+"site": "https://zubingou.github.io/",
+"github": "https://github.com/zubingou",
+"scholar": "https://scholar.google.com/citations?user=jTMOma8AAAAJ"
+}
+},
+"Guodaya": {
+"bio": "AI researcher. Interested in reasoning ability of LLMs. The long-term research goal is to develop artificial general intelligence. Previously @deepseek_ai",
+"web": "https://guoday.github.io/",
+"links": {
+"site": "https://guoday.github.io/",
+"github": "https://github.com/guoday"
+}
+},
+"ChujieZheng": {
+"bio": "Researcher @Alibaba_Qwen | Opinions are my own",
+"web": "https://chujiezheng.github.io/",
+"links": {
+"site": "https://chujiezheng.github.io/",
+"linkedin": "https://www.linkedin.com/in/chujie-zheng-54b85820b",
+"github": "https://github.com/chujiezheng",
+"scholar": "https://scholar.google.com/citations?user=55zBNgUAAAAJ"
+}
+},
+"gdb": {
+"bio": "President & Co-Founder @OpenAI",
+"web": "http://gregbrockman.com",
+"links": {}
+},
+"ilyasut": {
+"bio": "SSI @SSI",
+"web": "",
+"links": {}
+},
+"merettm": null,
+"woj_zaremba": {
+"bio": "AI resilience at OpenAI Foundation\n\nCo-Founder of OpenAI\n\nhttps://woj.world",
+"web": "",
+"links": {}
+},
+"aleks_madry": {
+"bio": "OpenAI and MIT faculty (on leave)",
+"web": "https://madrylab.mit.edu/",
+"links": {
+"site": "https://madrylab.mit.edu/",
+"github": "https://github.com/MadryLab"
+}
+},
+"mobav0": {
+"bio": "Scaling up RL at OpenAI 🍓 Optimization and long context research before. Math PhD, MIT.",
+"web": "https://bavarian.dev/",
+"links": {
+"site": "https://bavarian.dev/"
+}
+},
+"boazbaraktcs": {
+"bio": "Computer Scientist. See also http://windowsontheory.org .\n@harvard @openai opinions my own.",
+"web": "https://www.boazbarak.org/",
+"links": {
+"site": "https://www.boazbarak.org/",
+"github": "https://github.com/boazbk"
+}
+},
+"npew": {
+"bio": "Hardware, Product, Research @OpenAI",
+"web": "",
+"links": {}
+},
+"barret_zoph": {
+"bio": "VP Research GoogleDeepmind\n\nPast: \n- VP & GM Enterprise (@openai)\n- CTO & Co-Founder TML (@thinkymachines)\n- VP Research, Post-Training (@openai)",
+"web": "http://barretzoph.github.io/",
+"links": {
+"site": "http://barretzoph.github.io/",
+"scholar": "https://scholar.google.com/citations?user=H-BnRI0AAAAJ",
+"linkedin": "https://www.linkedin.com/in/barret-zoph-65990543"
+}
+},
+"ofirnachum": {
+"bio": "Research at @OpenAI. Previously at @GoogleAI on the Brain Team. Doing work on #ReinforcementLearning and #MachineLearning",
+"web": "",
+"links": {}
+},
+"ShibaniSan": {
+"bio": "@OpenAI",
+"web": "https://shibanisanturkar.com/",
+"links": {
+"site": "https://shibanisanturkar.com/",
+"scholar": "https://scholar.google.com/citations?user=QMkbFp8AAAAJ",
+"linkedin": "https://www.linkedin.com/in/shibani-santurkar-63242449",
+"github": "https://github.com/ShibaniSanturkar"
+}
+},
+"csvoss": {
+"bio": "engineeress ✨ fmr member of technical staff @openai // ilu @martinshkreli // prev @pilothq, @sendwaveapp, @khanacademy, @MIT, IOL, 2x IBO",
+"web": "https://csvoss.com/",
+"links": {
+"site": "https://csvoss.com/",
+"github": "https://github.com/csvoss"
+}
+},
+"manlikemishap": {
+"bio": "genetically predisposed to concern. prev: econ research, multimodal safety @openai.",
+"web": "",
+"links": {}
+},
+"markchen90": {
+"bio": "Chief Research Officer at @OpenAI. Coach for the USA IOI Team.",
+"web": "",
+"links": {}
+},
+"DarioAmodei": null,
+"Sam_McCandlish": {
+"bio": "Responsible Scaling Officer / Co-Founder @AnthropicAI",
+"web": "http://anthropic.com",
+"links": {}
+},
+"jareddk": {
+"bio": "Chief Science Officer & Co-Founder @AnthropicAI",
+"web": "",
+"links": {}
+},
+"ch402": {
+"bio": "Reverse engineering neural networks at @AnthropicAI. Previously @distillpub, OpenAI Clarity Team, Google Brain. Personal account.",
+"web": "http://colah.github.io",
+"links": {
+"site": "https://colah.github.io/"
+}
+},
+"AmandaAskell": {
+"bio": "Philosopher & ethicist trying to make AI be good @AnthropicAI.\nPersonal account. All opinions come from my training data.",
+"web": "http://askell.io",
+"links": {
+"site": "https://askell.io/",
+"scholar": "https://scholar.google.com/citations?user=NYOJzM4AAAAJ",
+"linkedin": "https://www.linkedin.com/in/amanda-askell",
+"github": "https://github.com/aaskell"
+}
+},
+"catherineols": {
+"bio": "special projects on the people team @AnthropicAI, views are my own\nprev: RE on interp, character, tools\nprev prev: @open_phil @googlebrain @openai (@microcovid)",
+"web": "",
+"links": {}
+},
+"nickevanjoseph": {
+"bio": "Pretraining @AnthropicAI, formerly safety @OpenAI",
+"web": "",
+"links": {}
+},
+"johnschulman2": {
+"bio": "@thinkymachines. Interested in reinforcement learning, alignment, birds, jazz music",
+"web": "http://joschu.net",
+"links": {
+"site": "http://joschu.net"
+}
+},
+"countzerozzz": {
+"bio": "Artificial Intelliegence & Neuroscience\nResearch Scientist @ DeepMind & UCL",
+"web": "",
+"links": {}
+},
+"robertarail": {
+"bio": "Open-Endedness Team Lead and Senior Staff Research Scientist @GoogleDeepMind. Adjunct Faculty @bold_lab_ai. ex @Meta | @NYU | @Princeton | IPhO | IOAA.",
+"web": "",
+"links": {}
+},
+"MaLachaux": {
+"bio": "Researcher at @MistralAI ex @MetaAI",
+"web": "",
+"links": {}
+},
+"zdaxie": {
+"bio": "Researcher @ DeepSeek AI // Pre-training and Scaling of Foundation Models",
+"web": "",
+"links": {}
+},
+"chenggang_zhao": {
+"bio": "@deepseek_ai infra",
+"web": "https://github.com/LyricZhao",
+"links": {
+"github": "https://github.com/LyricZhao"
+}
+},
+"yiguyuan20": {
+"bio": "A spectre of absurdism. Researcher at ByteDance Seed. Previously mathematical reasoning, general post-training, biomedical informatics at HMS, Qwen, and THU.",
+"web": "",
+"links": {}
+},
+"lvdmaaten": {
+"bio": "Member of Technical Staff at Anthropic. Ex-Meta. t-SNE. Llama 3. DenseNet. Web-scale weakly supervised vision. CrypTen.",
+"web": "https://lvdmaaten.github.io/",
+"links": {
+"site": "https://lvdmaaten.github.io/",
+"scholar": "https://scholar.google.com/citations?user=6GDfcqEAAAAJ",
+"linkedin": "http://linkedin.com/in/laurens-van-der-maaten-1255811",
+"github": "http://github.com/lvdmaaten"
+}
+},
+"christinahkim": {
+"bio": "researcher @openai",
+"web": "",
+"links": {}
+},
+"TarunGogineni": {
+"bio": "alignment @OpenAI",
+"web": "https://scholar.google.com/citations?user=HBP43GIAAAAJ&hl=en&oi=ao",
+"links": {
+"scholar": "https://scholar.google.com/citations?user=HBP43GIAAAAJ&hl=en&oi=ao"
+}
+},
+"shengjia_zhao": {
+"bio": "Chief Scientist @ Meta MSL. Formerly MTS @ OpenAI, PhD @ Stanford. I train models. All opinions my own.",
+"web": "",
+"links": {}
+},
+"michpokrass": {
+"bio": "shipping at openai",
+"web": "",
+"links": {}
+},
+"oleg_murk": {
+"bio": "Former OpenAI researcher for 5 years. Formal verification & AI. IOI Gold: 3rd manually, 6th with OpenAI.",
+"web": "",
+"links": {}
+},
+"joannejang": {
+"bio": "trying to automate my work @coreauto // prev: model behavior & labs @openai",
+"web": "http://joannejang.com",
+"links": {
+"site": "https://joannejang.com/",
+"linkedin": "https://www.linkedin.com/in/jangjoanne"
+}
+},
+"sherwinwu": {
+"bio": "@OpenAI",
+"web": "",
+"links": {}
+},
+"thomasdegry": {
+"bio": "sf—member of technical staff at @OpenAI leading http://openai.com, previously design engineer at @stripe",
+"web": "",
+"links": {}
+},
+"MillionInt": {
+"bio": "CEO and co-founder of @coreauto\n\nformer VP of RL @ OpenAI : reasoning models, o3, o1, GPT4, ChatGPT, Codex, RL for robots\n\ncautious AI optimist",
+"web": "http://millionintegrals.com",
+"links": {
+"site": "https://millionintegrals.com/",
+"github": "https://github.com/millionintegrals"
+}
+},
+"ithilgore": {
+"bio": "agent security lead @OpenAI",
+"web": "https://sock-raw.org",
+"links": {}
+},
+"scottgray76": {
+"bio": "Currently independent.  Exploring some neuro-inspired AI approaches.  Former GPU geek at @OpenAI.  He/Him.",
+"web": "https://bsky.app/profile/scottgray76.bsky.social",
+"links": {
+"site": "https://bsky.app/profile/scottgray76.bsky.social"
+}
+},
+"longouyang": {
+"bio": "AI researcher. previously: human + machine learning @OpenAI, cognitive scientist @Stanford, baby",
+"web": "http://zx.gd/",
+"links": {
+"site": "http://zx.gd/"
+}
+},
+"bobmcgrewai": {
+"bio": "CEO at Arda\n\nFormer Chief Research Officer at OpenAI, early exec at Palantir, early employee at Paypal.",
+"web": "http://arda.ai",
+"links": {}
+},
+"suchirbalaji": {
+"bio": "previously: AI research at OpenAI",
+"web": "http://suchir.net",
+"links": {
+"site": "http://suchir.net"
+}
+},
+"miramurati": {
+"bio": "Now building @thinkymachines. Previously CTO @OpenAI",
+"web": "",
+"links": {}
+},
+"LiamFedus": {
+"bio": "Building industrial-scale science at @periodiclabs\n\nPast: VP of Post-Training @OpenAI; Google Brain",
+"web": "http://periodic.com/",
+"links": {}
+},
+"caseychu9": {
+"bio": "Researcher at @openai",
+"web": "https://caseychu.io",
+"links": {
+"site": "https://caseychu.io",
+"github": "https://github.com/caseychu"
+}
+},
+"Vitchyr": {
+"bio": "Research Scientist at OpenAI.\nCS PhD from UC Berkeley.",
+"web": "",
+"links": {}
+},
+"mpetrov": {
+"bio": "Software engineer, @OpenAI. Co-founder of Couple app. Previously iOS at Dropbox.",
+"web": "http://michaelpetrov.com",
+"links": {
+"site": "http://michaelpetrov.com",
+"linkedin": "https://www.linkedin.com/in/petrovmichael"
+}
+},
+"KaiKaiXiao": {
+"bio": "@OpenAI. PhD @MIT, advised by @aleks_madry. Reliable Machine Learning.",
+"web": "http://kaixiao.github.io",
+"links": {
+"site": "http://kaixiao.github.io",
+"scholar": "https://scholar.google.com/citations?user=xblGvQgAAAAJ",
+"github": "http://github.com/kaixiao",
+"linkedin": "https://www.linkedin.com/in/kaixiao"
+}
+},
+"mattwiethoff": {
+"bio": "Researcher at Meta\n\nPreviously: Gemini pretraining / thinking, code interpreter lead at OAI, founder at http://serenade.ai",
+"web": "",
+"links": {}
+},
+"TianheYu": {
+"bio": "AI Research Scientist @meta MSL TBD. Previously @GoogleDeepMind driving Gemini post-training and RL. Co-created Gemini Deep Think. PhD from @StanfordAILab.",
+"web": "https://cs.stanford.edu/~tianheyu/",
+"links": {
+"site": "https://cs.stanford.edu/~tianheyu/",
+"linkedin": "https://www.linkedin.com/in/tianhe-yu-791484b2",
+"github": "http://github.com/tianheyu927"
+}
+},
+"CJKRaymond": {
+"bio": "MEmbEr Of teChNIcAl sTAFF alignment research @openai • prev research @stanfordlaw, @oiioxford • @oxfordalumni @queensualumni",
+"web": "https://cameronraymond.me/",
+"links": {}
+},
+"arunv30": {
+"bio": "I love building things. Building AGI @openai, ground zero @chatgptapp. Formerly, eng @airbnb, founder @fabric_app. Creator of the first @facebook Timeline",
+"web": "http://arunv.com",
+"links": {
+"site": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Farun%3Fsk%3Dinfo"
+}
+},
+"angjiang": {
+"bio": "interdisciplinarian. head of claude platform @anthropicai. hard problems only.",
+"web": "https://www.angelajiang.com/",
+"links": {
+"site": "https://angelajiang.com/"
+}
+},
+"todor_m_markov": {
+"bio": "AI research & engineering",
+"web": "https://todor-markov.github.io/",
+"links": {
+"site": "https://todor-markov.github.io/",
+"linkedin": "https://www.linkedin.com/in/todor-markov-4aa38a67",
+"github": "https://github.com/todor-markov"
+}
+},
+"ingkanit": {
+"bio": "Spherical cows @ OpenAI",
+"web": "",
+"links": {}
+},
+"model_mechanic": {
+"bio": "VP Robotics @OpenAI",
+"web": "http://adityaramesh.com/",
+"links": {
+"site": "http://adityaramesh.com/"
+}
+},
+"hwchung27": {
+"bio": "AI Research Scientist @Meta Superintelligence Labs. Past: @OpenAI / @Google Brain / PhD @MIT",
+"web": "https://hwchung2.github.io/",
+"links": {
+"site": "https://hwchung2.github.io/",
+"scholar": "https://scholar.google.com/citations?user=1CAlXvYAAAAJ"
+}
+},
+"Luke_Metz": {
+"bio": "Meta\n\nPreviously: Thinking Machines, OpenAI, Google Brain",
+"web": "http://lukemetz.com",
+"links": {
+"site": "http://lukemetz.com",
+"linkedin": "http://linkedin.com/in/luke-metz-5003046a",
+"github": "https://github.com/lukemetz"
+}
+},
+"daniellevy__": {
+"bio": "cofounder at @ssi",
+"web": "https://cs.stanford.edu/~danilevy",
+"links": {
+"site": "https://cs.stanford.edu/~danilevy/",
+"scholar": "https://scholar.google.com/citations?user=canwhPgAAAAJ"
+}
+},
+"j_upward": {
+"bio": "Now: continual-data + automatic-training + user-owned-models.\nPrev: Posttraining @openai 2020-2026, quantum computing before that, Harvard physics '17",
+"web": "http://jonathanward.org",
+"links": {
+"site": "https://jonathanward.org/",
+"linkedin": "https://www.linkedin.com/in/jonathan-ward-898ba8343",
+"scholar": "https://scholar.google.com/citations?user=_2KWasAAAAAJ"
+}
+},
+"YuchenHe07": {
+"bio": "learning @humansand &  prev xai,oai,meta,apple,uiuc,utaustin",
+"web": "",
+"links": {}
+},
+"_andrewcann": {
+"bio": "\"you don't depart for the stars under orderly conditions; it's a fire in a madhouse\" formerly: poking the big computers @openai",
+"web": "",
+"links": {}
+},
+"DustMason": {
+"bio": "Technical Staff at OpenAI",
+"web": "http://fiftyfootfoghorn.com",
+"links": {}
+},
+"vinmonaco": {
+"bio": "Privacy engineering @OpenAI. Interested in security, privacy, artificial intelligence, and biologically-inspired computing.",
+"web": "https://vmonaco.com",
+"links": {
+"site": "https://vmonaco.com",
+"scholar": "https://scholar.google.com/citations?user=iG64YJUAAAAJ"
+}
+},
+"rown": {
+"bio": "multimodal @thinkymachines. I also like to climb rocks and throw pottery. http://rowanzellers.com (he/him)",
+"web": "https://rowanzellers.com",
+"links": {
+"site": "https://rowanzellers.com",
+"scholar": "https://scholar.google.com/citations?user=CFp3IakAAAAJ"
+}
+},
+"jeffintime": {
+"bio": "the malleability of minds. Codex @openai",
+"web": "https://jeffharr.is",
+"links": {
+"site": "https://jeffharr.is",
+"linkedin": "https://www.linkedin.com/in/jeffreysharris"
+}
+},
+"hauntsaninja": {
+"bio": "@OpenAI. CPython core dev, making Python typing better\n\nhttps://hauntsaninja.github.io\n\nawesome in every mausam.",
+"web": "",
+"links": {
+"site": "https://hauntsaninja.github.io",
+"github": "https://github.com/hauntsaninja",
+"linkedin": "https://www.linkedin.com/in/shantanu-jain-yes-that-one"
+}
+},
+"archanfel_anoth": {
+"bio": "Towards fulll-stack hands-on LLM training. TBD PostTrain. ex-lead xAI PreTrain, grok4-fast/4.1/4.2/4.3/4.5/4.6, coding rl. ex-OpenAI, invented long context algo",
+"web": "http://juntang-zhuang.github.io",
+"links": {
+"site": "https://juntang-zhuang.github.io/",
+"github": "https://github.com/juntang-zhuang",
+"scholar": "https://scholar.google.com/citations?user=78_Vob4AAAAJ"
+}
+},
+"awelm_": {
+"bio": "Agents Infra @OpenAI",
+"web": "http://awelm.com",
+"links": {
+"site": "https://awelm.com/",
+"github": "https://github.com/awelm",
+"linkedin": "https://www.linkedin.com/in/awelm"
+}
+},
+"OfficialLoganK": null,
+"Trinkle23897": {
+"bio": "MTS @openai, author of the entire post-training RL infra, core contributor of ChatGPT/GPT4/GPT4o etc. 30U30",
+"web": "https://trinkle23897.github.io/cv",
+"links": {
+"site": "https://trinkle23897.github.io/cv/",
+"github": "https://github.com/Trinkle23897",
+"linkedin": "https://www.linkedin.com/in/trinkle23897"
+}
+},
+"minakhan01": {
+"bio": "@GoogleDeepMind (Research Scientist); @MIT @medialab Lab Ph.D. (AI, HCI); @Google (SWE); @Ideo; @MIT_CSAIL; @mtholyoke (Physics, CS, & Math)",
+"web": "https://khanmina.github.io/",
+"links": {
+"site": "https://khanmina.github.io/"
+}
+},
+"Eric_Wallace_": {
+"bio": "research @openai",
+"web": "http://www.ericswallace.com",
+"links": {
+"site": "https://www.ericswallace.com/",
+"scholar": "https://scholar.google.com/citations?user=SgST3LkAAAAJ",
+"github": "https://www.github.com/Eric-Wallace"
+}
+},
+"thekaransinghal": {
+"bio": "Human Flourishing @OpenAI",
+"web": "https://karansinghal.com",
+"links": {
+"site": "https://www.karansinghal.com/",
+"linkedin": "https://www.linkedin.com/in/karan1149",
+"scholar": "https://scholar.google.com/citations?user=nMfflL0AAAAJ"
+}
+},
+"hadisalmanX": {
+"bio": "Research Scientist @OpenAI Previously: PhD @MIT @MSFTResearch @UberATG @SCSatCMU @AUB_Lebanon",
+"web": "http://hadisalman.com",
+"links": {
+"site": "https://hadisalman.com/",
+"scholar": "https://scholar.google.com/citations?user=Kr8JjF0AAAAJ",
+"github": "https://github.com/Hadisalman",
+"linkedin": "https://www.linkedin.com/in/hadisalman"
+}
+},
+"dgrobinson": {
+"bio": "formerly, Safety Systems @OpenAI. Author of \"Voices in the Code,\" book on democratizing AI: https://www.abebooks.com/book-search/isbn/9780871547774/",
+"web": "https://david.robinsonian.com",
+"links": {
+"site": "https://david.robinsonian.com",
+"scholar": "https://scholar.google.com/citations?user=jvveXDgAAAAJ"
+}
+},
+"lindsmccallum": {
+"bio": "comms @openai // previously @headlinevc @twitter 1.0 @publicisgroupe paris // very online",
+"web": "",
+"links": {}
+},
+"MilesKWang": {
+"bio": "prev @OpenAI",
+"web": "https://mileskwang.com/",
+"links": {
+"site": "https://mileskwang.com/",
+"scholar": "https://scholar.google.com/citations?user=vSk0_gcAAAAJ",
+"linkedin": "https://www.linkedin.com/in/miles-wang-415383243"
+}
+},
+"FilippoRaso": {
+"bio": "@openai, fmrly @hoganlovells, @harvard_law",
+"web": "",
+"links": {}
+}
+}

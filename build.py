@@ -203,6 +203,7 @@ if __name__=='__main__':
         if new:
             f0=min(new,key=lambda r:(r['date'],-r['eci'])); p['actual']={'model':f0['model'],'eci':round(f0['eci'],1),'date':f0['date']}
     mids=sorted(M,key=lambda i:M[i]['date'])
+    ctx=json.load(open(OUT+'/context.json')); links=json.load(open(OUT+'/links.json'))
     def person(p):
         path=[]
         for i in sorted(p['on'],key=lambda i:papers[i]['date']):
@@ -211,7 +212,14 @@ if __name__=='__main__':
         t=track(p); got=[i for i in mids if i in p['on']]
         o={'n':p['name'],'path':path,'s':round(rating(p),1) if got else None,'t':None if t is None else round(t,1),'m':[mids.index(i) for i in got],'c':p['c'],'h':p['h'],'k':p['keys'][0]}
         u=p['u']
-        if u: o['x']={'at':u['handle'],'f':u['followers'],'p':u['posts'],'l':u['likes'],'bio':u['bio']}
+        last=max((papers[i] for i in p['on']),key=lambda q:q['date'])
+        o['lp']=[last['lab'],last['date']]
+        if u:
+            h=u['handle']; L=links.get(h) or {}
+            o['x']={'at':h,'f':u['followers'],'p':u['posts'],'l':u['likes'],'bio':L.get('bio') or u['bio']}
+            if L.get('links'): o['links']=L['links']
+            c=ctx['people'].get(h)
+            if c: o['now']=c['now']; o['left']=c['left']
         return o
     ranked=sorted((person(p) for p in cred.values()),key=lambda o:(-o['s'],-o['c']))
     for i,o in enumerate(ranked): o['r']=i+1
@@ -220,7 +228,7 @@ if __name__=='__main__':
     for lab in LABS:
         ps=[p for p in papers.values() if p['lab']==lab]; t=ptrack(lab,TODAY)
         labs.append({'lab':lab,'aura':None if t is None else round(t,1),'credited':sum(o['path'][-1]==lab for o in ranked),'sources':len(ps),'latest':max(p['date'] for p in ps),'top':[o['n'] for o in ranked if o['path'][-1]==lab][:6]})
-    out={'v':3,'built':TODAY,'social_asof':min(v.get('asof','2026-12-31') for v in S.values()),'eci_latest':max(r['date'] for r in rel),'locked':{k:v for k,v in locked.items() if k!='history'},'labs':labs,
+    out={'v':4,'checked':ctx['checked'],'built':TODAY,'social_asof':min(v.get('asof','2026-12-31') for v in S.values()),'eci_latest':max(r['date'] for r in rel),'locked':{k:v for k,v in locked.items() if k!='history'},'labs':labs,
       'credits':[M[i] for i in mids],'ranked':ranked,'others':others,
       'models':[{k:t[k] for k in ('model','lab','date','pred','nopeople','mom','aura','n')}|{'eci':round(t['eci'],1),'lo':round(t['lo'],1),'hi':round(t['hi'],1)} for t in tests],
       'stats':{'aura':stats('pred'),'nopeople':stats('nopeople'),'mom':stats('mom')},
