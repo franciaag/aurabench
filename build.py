@@ -92,16 +92,26 @@ def stats(key):
 train=[(g,q['eci']-g['prev']) for q,g in done]
 w=fit(train,True); wb=fit(train,False)
 # ---- people-only signal: individual X stats ----
-import urllib.request
+import urllib.request,time
 TODAY=dt.date.today().isoformat()
 S=json.load(open(OUT+'/social.json'))
+def profile(h):
+    for url in ('https://api.fxtwitter.com/2/profile/','https://api.fxtwitter.com/','https://api.fxtwitter.com/2/profile/'):
+        try:
+            return json.load(urllib.request.urlopen(urllib.request.Request(url+h,headers={'User-Agent':'Mozilla/5.0 (compatible; aurabench/1.0)'}),timeout=10))['user']
+        except Exception as e: err=e; time.sleep(1.5)
+    raise err
 if os.environ.get('REFRESH'):
+    got=failed=0
     for k,v in S.items():
         try:
-            u=json.load(urllib.request.urlopen(urllib.request.Request('https://api.fxtwitter.com/2/profile/'+v['handle'],headers={'User-Agent':'aurabench/1.0'}),timeout=10))['user']
-            v.update(followers=u['followers'],posts=u.get('statuses',v['posts']),likes=u.get('likes',v['likes']))
-        except Exception as e: print('kept old',v['handle'],e)
-    json.dump(S,open(OUT+'/social.json','w'),indent=0,ensure_ascii=False)
+            u=profile(v['handle'])
+            v.update(followers=u['followers'],posts=u.get('statuses',u.get('tweets',v['posts'])),likes=u.get('likes',v['likes']),asof=TODAY); got+=1
+        except Exception as e:
+            failed+=1; print('kept old',v['handle'],e)
+            if failed>=6 and not got: print('::warning::follower source is refusing this runner; kept the last counts'); break
+    print('refreshed',got,'failed',failed)
+    if got: json.dump(S,open(OUT+'/social.json','w'),indent=0,ensure_ascii=False)
 uniq={}
 for k,v in sorted(S.items()):
     if k not in people: continue
@@ -160,7 +170,7 @@ if __name__=='__main__':
         ps=[p for p in papers.values() if p['lab']==lab]
         mine=[p for p in ranked if p['lab']==lab]; t=steam(lab,TODAY)
         labs.append({'lab':lab,'aura':t and round(t,1),'people':len(mine),'followers':sum(p['followers'] for p in mine),'sources':len(ps),'latest':max(p['date'] for p in ps),'top':[[p['n'],p['followers']] for p in sorted(mine,key=lambda p:-p['followers'])[:6]]})
-    out={'built':TODAY,'eci_latest':max(r['date'] for r in rel),'people_total':len(ranked),'locked':locked,'labs':labs,
+    out={'built':TODAY,'social_asof':min(v.get('asof','2026-12-31') for v in S.values()),'eci_latest':max(r['date'] for r in rel),'people_total':len(ranked),'locked':locked,'labs':labs,
       'models':[{k:t[k] for k in ('model','lab','date','pred','nopeople','mom','aura','n')}|{'eci':round(t['eci'],1),'lo':round(t['lo'],1),'hi':round(t['hi'],1)} for t in tests],
       'stats':{'aura':stats('pred'),'nopeople':stats('nopeople'),'mom':stats('mom')},'aura_weight':round(W[1],3),'people':ranked,
       'papers':sorted(papers.values(),key=lambda p:(p['lab'],p['date']))}
