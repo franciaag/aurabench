@@ -106,6 +106,7 @@ if os.environ.get('REFRESH'):
     for k,v in S.items():
         try:
             u=profile(v['handle'])
+            if v.get('img') and u.get('avatar_url'): v['img']=u['avatar_url'].replace('_normal.','_400x400.')
             v.update(followers=u['followers'],posts=u.get('statuses',u.get('tweets',v['posts'])),likes=u.get('likes',v['likes']),asof=TODAY); got+=1
         except Exception as e:
             failed+=1; print('kept old',v['handle'],e)
@@ -137,17 +138,30 @@ CREDIT={'2303.08774':'GPT-4 (Mar 2023)','2410.21276':'GPT-4o (May 2024)','2412.1
 BENCH={'GPQA diamond':'GPQA Diamond (science)','MATH level 5':'MATH level 5','OTIS Mock AIME 2024-2025':'AIME math','SimpleBench':'SimpleBench (reasoning)','ARC-AGI-2':'ARC-AGI-2','Aider polyglot':'Aider (coding)','FrontierMath-Tiers-1-3-v2-Private':'FrontierMath','SimpleQA Verified':'SimpleQA (facts)'}
 byname={r['Display name']:r for r in rows}
 pb=os.path.join(os.path.dirname(ECI),'processed_data_for_eci.csv')
+# Scores shown on the page are Epoch's published per-benchmark numbers. The ECI input file rescales some (e.g. guessing-corrects GPQA), so it is only used to find which model versions belong to a name.
+FILES={'GPQA diamond':'gpqa_diamond','MATH level 5':'math_level_5','OTIS Mock AIME 2024-2025':'otis_mock_aime_2024_2025','SimpleBench':'simplebench_external','ARC-AGI-2':'arc_agi_2_external','Aider polyglot':'aider_polyglot_external','FrontierMath-Tiers-1-3-v2-Private':'frontiermath_tiers_1_3_v2','SimpleQA Verified':'simpleqa_verified'}
+vers={}
+for r in csv.DictReader(open(pb)): vers.setdefault(r['Model'],set()).add(r['model_version'])
 raw={}
-for r in csv.DictReader(open(pb)):
-    if r['benchmark'] in BENCH:
-        k=(r['Model'],BENCH[r['benchmark']]); raw[k]=max(raw.get(k,0),float(r['performance']))
+for bkey,fn in FILES.items():
+    fp=os.path.join(os.path.dirname(ECI) or '.','..',fn+'.csv')
+    if not os.path.exists(fp): continue
+    t=list(csv.reader(open(fp)))[1:]
+    vals={}
+    for r in t:
+        try: vals[r[0]]=max(vals.get(r[0],0),float(r[1]))
+        except ValueError: pass
+    scale=100 if max(vals.values(),default=0)<=1 else 1
+    for m,vs in vers.items():
+        got=[vals[v]*scale for v in vs if v in vals]
+        if got: raw[(m,BENCH[bkey])]=max(got)
 M={}
 for pid,name in CREDIT.items():
     r=byname.get(name)
     if pid not in papers or not r: continue
     fr=front_at(r['date'])
     M[pid]={'id':pid,'model':name,'lab':papers[pid]['lab'],'date':r['date'],'eci':round(float(r['eci']),1),'edge':None if fr is None else round(float(r['eci'])-fr,1),
-            'bench':{b_:round(100*v,1) for (m,b_),v in raw.items() if m==name}}
+            'bench':{b_:round(v,1) for (m,b_),v in raw.items() if m==name}}
 ukey={k:u for u in uniq.values() for k in u['keys']}
 roster={}
 for k,x in people.items():
@@ -158,8 +172,8 @@ for k,x in people.items():
 cred={k:p for k,p in roster.items() if p['on']&set(M)}
 EDGES=sorted(m['edge'] for m in M.values() if m['edge'] is not None); PRIOR=EDGES[len(EDGES)//2]
 def track(p,before=None):
-    e=[M[i]['edge'] for i in p['on'] if i in M and M[i]['edge'] is not None and (before is None or M[i]['date']<before)]
-    return (sum(e)+2*PRIOR)/(len(e)+2) if e else None
+    e=[M[i]['edge'] for i in sorted(p['on']) if i in M and M[i]['edge'] is not None and (before is None or M[i]['date']<before)]
+    return round((sum(e)+2*PRIOR)/(len(e)+2),9) if e else None
 pt=pct([track(p) for p in cred.values() if track(p) is not None]); pn=pct([min(len(p['on']&set(M)),4) for p in cred.values()])
 pc2=pct([p['c'] for p in cred.values()]); pf2=pct([u['followers'] for u in uniq.values()])
 def rating(p):
@@ -210,25 +224,48 @@ if __name__=='__main__':
             l=papers[i]['lab']
             if not path or path[-1]!=l: path.append(l)
         t=track(p); got=[i for i in mids if i in p['on']]
+        order_=[q['id'] for q in sorted(papers.values(),key=lambda q:(q['lab'],q['date']))]
         o={'n':p['name'],'path':path,'s':round(rating(p),1) if got else None,'t':None if t is None else round(t,1),'m':[mids.index(i) for i in got],'c':p['c'],'h':p['h'],'k':p['keys'][0]}
         u=p['u']
         last=max((papers[i] for i in p['on']),key=lambda q:q['date'])
         o['lp']=[last['lab'],last['date']]
+        o['pp']=sorted((order_.index(i) for i in p['on']),key=lambda j:papers[order_[j]]['date'],reverse=True)
         if u:
             h=u['handle']; L=links.get(h) or {}
             o['x']={'at':h,'f':u['followers'],'p':u['posts'],'l':u['likes'],'bio':L.get('bio') or u['bio']}
             if L.get('links'): o['links']=L['links']
+            if u.get('img'): o['img']=u['img']
             c=ctx['people'].get(h)
             if c: o['now']=c['now']; o['left']=c['left']
         return o
     ranked=sorted((person(p) for p in cred.values()),key=lambda o:(-o['s'],-o['c']))
     for i,o in enumerate(ranked): o['r']=i+1
+    # rank one year ago: same formula, using only models scored by then (citations and followers have no history, so today's are used)
+    cut=(D(TODAY)-dt.timedelta(days=365)).isoformat()
+    old={k:p for k,p in cred.items() if any(i in M and M[i]['date']<cut for i in p['on'])}
+    ot=pct([track(p,cut) for p in old.values() if track(p,cut) is not None])
+    def rating_at(p):
+        t=track(p,cut)
+        parts=[(.5,ot(t) if t is not None else .5),(.2,pn(min(sum(i in M and M[i]['date']<cut for i in p['on']),4))),(.15,pc2(p['c']))]
+        if p['u']: parts.append((.15,pf2(p['u']['followers'])))
+        return 100*sum(w*v for w,v in parts)/sum(w for w,_ in parts)
+    was={p['keys'][0]:i+1 for i,p in enumerate(sorted(old.values(),key=lambda p:(-round(rating_at(p),1),-p['c'])))}
+    for o in ranked: o['d']=was[o['k']]-o['r'] if o['k'] in was else None
+    def steps(rs):
+        out_=[];best=0
+        for q in sorted(rs,key=lambda q:(q['date'],q['eci'])):
+            if q['eci']>best:
+                best=q['eci']
+                if out_ and out_[-1][0]==q['date']: out_.pop()
+                out_.append([q['date'],round(best,1),q['model']])
+        return out_
+    frontier=steps(rel); labseries={lab:steps([q for q in rel if q['lab']==lab]) for lab in LABS}
     others=sorted((person(p) for k,p in roster.items() if k not in cred and p['u']),key=lambda o:-o['x']['f'])
     labs=[]
     for lab in LABS:
         ps=[p for p in papers.values() if p['lab']==lab]; t=ptrack(lab,TODAY)
         labs.append({'lab':lab,'aura':None if t is None else round(t,1),'credited':sum(o['path'][-1]==lab for o in ranked),'sources':len(ps),'latest':max(p['date'] for p in ps),'top':[o['n'] for o in ranked if o['path'][-1]==lab][:6]})
-    out={'v':4,'checked':ctx['checked'],'built':TODAY,'social_asof':min(v.get('asof','2026-12-31') for v in S.values()),'eci_latest':max(r['date'] for r in rel),'locked':{k:v for k,v in locked.items() if k!='history'},'labs':labs,
+    out={'v':6,'frontier':frontier,'labseries':labseries,'checked':ctx['checked'],'built':TODAY,'social_asof':min(v.get('asof','2026-12-31') for v in S.values()),'eci_latest':max(r['date'] for r in rel),'locked':{k:v for k,v in locked.items() if k!='history'},'labs':labs,
       'credits':[M[i] for i in mids],'ranked':ranked,'others':others,
       'models':[{k:t[k] for k in ('model','lab','date','pred','nopeople','mom','aura','n')}|{'eci':round(t['eci'],1),'lo':round(t['lo'],1),'hi':round(t['hi'],1)} for t in tests],
       'stats':{'aura':stats('pred'),'nopeople':stats('nopeople'),'mom':stats('mom')},

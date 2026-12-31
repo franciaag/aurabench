@@ -14,7 +14,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{background:var(--bg);color:var(--t);font:14px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Segoe UI,Roboto,sans-serif;font-variant-numeric:tabular-nums}
-#app{display:flex;flex-direction:column;height:100dvh;max-width:760px;margin:0 auto}
+#app{display:flex;flex-direction:column;height:100dvh;max-width:1080px;margin:0 auto}
 header{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px}
 header b{font-size:17px;letter-spacing:-.03em}
 header .dot{width:9px;height:9px;border-radius:50%;background:var(--a)}
@@ -125,20 +125,66 @@ h2{margin:3px 0 4px;font-size:10px}
 .x{width:26px;height:26px;border-radius:7px}
 #sheet{padding:12px 12px calc(env(safe-area-inset-bottom) + 14px)}#sheet h3{font-size:17px}#sheet .list,#sheet .stats{margin-bottom:8px}
 nav{padding:2px 6px calc(env(safe-area-inset-bottom) + 2px)}nav button{padding:3px 0;gap:1px}nav svg{width:18px;height:18px}
+#sheet.cv{max-height:94dvh;height:94dvh}
+.cvh{display:flex;gap:12px;align-items:center;margin-bottom:8px;padding-right:32px}
+.ava{width:84px;height:84px;border-radius:14px;flex:none;object-fit:cover;background:var(--s2);border:1px solid var(--l);display:grid;place-items:center;font-size:26px;font-weight:700;color:var(--d)}
+.cvh .who{min-width:0}.cvh h3{margin:0 0 2px;padding:0}
+.now{color:var(--g)}.moved{color:#f0a83c}.tagline{color:var(--d)}
+.sub{font-size:12px;line-height:1.35}
+.about{font-size:13px;margin-bottom:8px;white-space:pre-line}
+.job{position:relative;margin-left:5px;padding:0 0 10px 16px;border-left:1px solid var(--l)}
+.job:last-child{padding-bottom:2px}
+.job:before{content:"";position:absolute;left:-4.5px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--d)}
+.job.cur:before{background:var(--g)}
+.job h4{display:flex;align-items:center;gap:6px;font-size:13.5px}.job h4 .lg{width:16px;height:16px}.job h4 .lg svg{width:13px;height:13px}
+.job .when{font-size:11px;color:var(--d);margin-bottom:3px}
+.job ul{list-style:none}.job li{font-size:12px;padding:2px 0;display:flex;justify-content:space-between;gap:10px}
+.job li b{font-weight:600;white-space:nowrap}
+.cv h2{margin-top:10px;border-bottom:1px solid var(--l);padding-bottom:3px;margin-bottom:8px}
+.ticker{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:0 10px 5px;font-size:10.5px;color:var(--d);white-space:nowrap;border-bottom:1px solid var(--l);margin-bottom:5px;flex:none}
+.ticker b{color:var(--t)}
+.erow,.cols.e{grid-template-columns:16px 24px 26px 1fr 50px 36px;gap:6px}
+.cols.e{padding:0 20px 3px}.cols.e button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;text-align:inherit;padding:0}
+.cols.e button.on{color:var(--t);font-weight:700}
+.cols.e span:nth-child(n+4){text-align:left}.cols.e .r{text-align:right}
+.wide{display:none}.cols.e{align-items:end;white-space:nowrap}
+@media(min-width:760px){.erow,.cols.e{grid-template-columns:18px 30px 28px 1fr 46px 50px 46px 64px 60px 90px 46px;gap:10px}.wide{display:block;text-align:right}.cols.e .wide{display:block}}
+.star{font-size:13px;color:var(--d);text-align:center;cursor:pointer}.star.on{color:#f5b301}
+.pf{width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--s2);display:grid;place-items:center;font-size:9.5px;font-weight:700;color:var(--d);position:relative}
+.val{text-align:right}.val b{display:block;font-size:13.5px}.val small{display:block;font-size:10px}
+.spark{width:50px;height:22px;display:block}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}
+.card{background:var(--s);border:1px solid var(--l);border-radius:8px;padding:6px 8px;text-align:left;min-width:0}
+.card i{display:block;font-style:normal;font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--d);margin-bottom:2px}
+.card button{display:flex;justify-content:space-between;gap:6px;width:100%;font-size:11.5px;line-height:1.55;text-align:left}
+.card button span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart{background:var(--s);border:1px solid var(--l);border-radius:9px;padding:8px;margin-bottom:8px}
+.chart svg{width:100%;height:auto;display:block}.chart text{font-size:9px;fill:var(--d)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10px;color:var(--d);margin-top:4px}
+.legend u{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;text-decoration:none}
+.seg{display:flex;gap:3px;justify-content:flex-end;margin-bottom:2px}
+.seg button{font-size:10.5px;padding:2px 8px;border-radius:5px;color:var(--d)}.seg button.on{background:var(--s2);color:var(--t);font-weight:700}
+.price{display:flex;align-items:baseline;gap:8px;margin:2px 0 6px}.price b{font-size:28px;letter-spacing:-.03em}.price span{font-size:12px}
+.badge{display:inline-block;font-size:10px;border:1px solid var(--l);border-radius:5px;padding:0 5px;color:var(--d);margin-right:4px}
+.mstat{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;margin-bottom:6px}
+.mstat div{display:flex;justify-content:space-between;border-bottom:1px solid var(--l);padding:4px 0;font-size:12px;color:var(--d)}
+.mstat b{color:var(--t)}
+#sheet{max-width:620px}#sheet .x{position:sticky;top:0;z-index:2;background:var(--s)}
 </style>
 </head>
 <body>
 <div id="app">
 <header><span class="dot"></span><b>aurabench</b><small id="upd"></small><button id="theme" aria-label="Light or dark">◐</button></header>
+<div class="ticker" id="ticker"></div>
 <main>
-<section id="people" class="on"><div class="bar"><input id="q" type="search" placeholder="Search any employee" autocomplete="off"><div class="filters"><select id="labs" aria-label="Company"></select><select id="stat" aria-label="Status"></select><select id="psort" aria-label="Sort by"></select><button class="dir" id="pdir"></button></div><div class="count"><span id="count"></span><button id="reset">Reset</button></div></div><div class="cols e"><span>#</span><span></span><span>Employee · models shipped</span><span>Best</span><span>Edge</span><span>Aura</span></div><div class="scroll"><div class="list" id="plist"></div></div></section>
+<section id="people" class="on"><div class="bar"><input id="q" type="search" placeholder="Search any employee" autocomplete="off"><div class="filters"><select id="labs" aria-label="Company"></select><select id="stat" aria-label="Status"></select><select id="psort" aria-label="Sort by"></select><button class="dir" id="pdir"></button></div><div class="count"><span id="count"></span><button id="reset">Reset</button></div></div><div class="cols e"><span>☆</span><span>#</span><span></span><button data-col="name">Person</button><span>Trend</span><button class="r" data-col="s">Aura 1y</button><button class="wide" data-col="b">Best</button><button class="wide" data-col="t">Edge</button><button class="wide" data-col="f">Followers</button><button class="wide" data-col="c">Citations</button><button class="wide" data-col="n">Shipped</button></div><div class="scroll"><div id="movers" class="cards"></div><div class="list" id="plist"></div></div></section>
 <section id="next"><div class="scroll" id="boardBody"></div></section>
 <section id="models"><div class="bar"><div class="filters m3"><select id="mlab" aria-label="Company"></select><select id="sort" aria-label="Sort by"></select><button class="dir" id="mdir"></button></div></div><div class="cols m"><span>#</span><span></span><span>Model</span><span>Call</span><span>Real</span><span>Miss</span></div><div class="scroll"><div class="list" id="mlist"></div></div></section>
 <section id="method"><div class="scroll" id="methodBody"></div></section>
 </main>
 <nav>
 <button data-v="people" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>Employees</button>
-<button data-v="next"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Next models</button>
+<button data-v="next"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Labs</button>
 <button data-v="models"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Vs reality</button>
 <button data-v="method"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></svg>Method</button>
 </nav>
@@ -181,6 +227,7 @@ function inStatus(p){
   if(status=='unknown')return p.now===undefined&&(!c||p.lp[0]==c);
   if(status=='x')return !!p.x;
   if(status=='links')return !!p.links;
+  if(status=='watch')return watch.has(p.k);
   if(status=='shipped')return p.m.length>0;
   if(status=='beat')return p.t!=null&&p.t>0;
   if(status=='multi')return p.m.length>=2;
@@ -188,7 +235,51 @@ function inStatus(p){
 }
 const cur=p=>p.path[p.path.length-1];
 const best=p=>p.m.length?Math.max(...p.m.map(i=>D.credits[i].eci)):null;
-const V=4; // must match "v" in data.json: an older cached page must never read a newer file
+const V=6; // must match "v" in data.json: an older cached page must never read a newer file
+let watch=new Set(JSON.parse(localStorage.watch||'[]')),range='all';
+const COLOR={'OpenAI':'#10a37f','Anthropic':'#d97757','Google DeepMind':'#4c8df6','Meta':'#a855f7','DeepSeek':'#ef4444','Alibaba Qwen':'#eab308'};
+const T=s=>Date.parse(s+'T12:00:00Z');
+const inits=n=>n.split(/\s+/).filter(Boolean).map(w=>[...w][0]).filter((c,i,a)=>i==0||i==a.length-1).join('').toUpperCase();
+const face=p=>`<span class="pf">${esc(inits(p.n))}${p.img?`<img class="pf" loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(p.img.replace('_400x400.','_bigger.'))}" style="position:absolute;inset:0" onerror="this.remove()">`:''}</span>`;
+const delta=p=>p.s==null?'<small class="mut">–</small>':p.d==null?'<small class="mut">new</small>':p.d==0?'<small class="mut">0</small>':`<small class="${p.d>0?'good':'bad'}">${p.d>0?'▲':'▼'}${Math.abs(p.d).toLocaleString()}</small>`;
+// sparkline: the scores of the models a person is named on, oldest to newest, on one shared scale
+function spark(pts){
+  if(!pts.length)return '<span class="mut">–</span>';
+  const x=d=>2+46*(T(d)-T('2023-01-01'))/(T(D.built)-T('2023-01-01')),y=v=>20-18*(Math.max(95,Math.min(180,v))-95)/85,c=pts[pts.length-1][1]>=pts[0][1]?'var(--g)':'var(--r)';
+  return `<svg class="spark" viewBox="0 0 50 22">${pts.length>1?`<polyline fill="none" stroke="${c}" stroke-width="1.5" points="${pts.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(' ')}"/>`:''}<circle cx="${x(pts[pts.length-1][0]).toFixed(1)}" cy="${y(pts[pts.length-1][1]).toFixed(1)}" r="2" fill="${c}"/></svg>`;
+}
+const scores=p=>p.m.map(i=>D.credits[i]).map(m=>[m.date,m.eci]).sort((a,b)=>a[0].localeCompare(b[0]));
+// line chart: series = [{color, pts:[[date,value,label]], step, dots, dash}]
+function chart(series,from){
+  const W=360,H=170,L=26,R=6,B=14,x0=T(from),x1=T(D.built),all=series.flatMap(s=>s.pts.filter(p=>T(p[0])>=x0).map(p=>p[1]));
+  if(!all.length)return '<p class="mut sub">No scored model in this range.</p>';
+  const lo=Math.floor((Math.min(...all)-4)/10)*10,hi=Math.ceil((Math.max(...all)+2)/10)*10;
+  const x=d=>L+(W-L-R)*(T(d)-x0)/(x1-x0),y=v=>4+(H-B-4)*(1-(v-lo)/(hi-lo));
+  let o='';const gy=hi-lo>50?20:10;
+  for(let v=lo;v<=hi;v+=gy)o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--l)"/><text x="0" y="${y(v)+3}">${v}</text>`;
+  const y0=new Date(x0).getUTCFullYear();
+  for(let yr=y0;yr<=2027&&x1-x0>=4e10;yr++){const d=yr+'-01-01';if(T(d)>=x0&&T(d)<x1)o+=`<text x="${x(d)}" y="${H-2}">${yr}</text>`}
+  if(x1-x0<4e10)o+=`<text x="${L}" y="${H-2}">${month(from)}</text><text x="${W-R}" y="${H-2}" text-anchor="end">${month(D.built)}</text>`;
+  series.forEach(s=>{
+    let pts=s.pts.filter(p=>T(p[0])>=x0);
+    if(s.step){const before=s.pts.filter(p=>T(p[0])<x0).pop();if(before)pts=[[from,before[1]],...pts];if(pts.length){let path=`M${x(pts[0][0])},${y(pts[0][1])}`;pts.slice(1).forEach(p=>path+=`H${x(p[0])}V${y(p[1])}`);path+=`H${W-R}`;o+=`<path d="${path}" fill="none" stroke="${s.color}" stroke-width="1.6" ${s.dash?'stroke-dasharray="4 3"':''}/>`}}
+    else{if(pts.length>1)o+=`<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${pts.map(p=>x(p[0])+','+y(p[1])).join(' ')}"/>`;pts.forEach(p=>o+=`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="3.5" fill="${s.color}"><title>${esc(p[2])} · ${p[1]} · ${day(p[0])}</title></circle>`)}
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Model scores over time">${o}</svg>`;
+}
+const yearAgo=()=>(+D.built.slice(0,4)-1)+D.built.slice(4);
+function personChart(p){
+  return chart([{color:'var(--d)',pts:D.frontier,step:1,dash:1},{color:'var(--a)',pts:p.m.map(i=>D.credits[i]).sort((a,b)=>a.date.localeCompare(b.date)).map(m=>[m.date,m.eci,m.model])}],range=='1y'?yearAgo():'2023-01-01');
+}
+function ticker(){
+  const f=D.frontier[D.frontier.length-1],S=D.stats;
+  $('#ticker').innerHTML=`<span>People <b>${D.ranked.length.toLocaleString()}</b></span><span>Scored models <b>${D.credits.length}</b></span><span>Top score <b>${f[1]}</b> ${esc(f[2])}</span><span>Backtest hit <b>${Math.round(S.aura.hit3)}%</b></span><span>Scores to <b>${day(D.eci_latest)}</b></span>`;
+}
+function movers(){
+  const top=D.ranked.slice(0,500);
+  const card=(t,list,v)=>`<div class="card"><i>${t}</i>${list.map(p=>`<button data-p="${p.i}"><span>${esc(p.n)}</span>${v(p)}</button>`).join('')}</div>`;
+  $('#movers').innerHTML=card('Biggest climbers, 1y',[...top].filter(p=>p.d>0).sort((a,b)=>b.d-a.d||a.r-b.r).slice(0,3),p=>`<span class="good">▲${p.d.toLocaleString()}</span>`)+card('Most followed',ALL.filter(p=>p.x).sort((a,b)=>b.x.f-a.x.f).slice(0,3),p=>`<b>${k(p.x.f)}</b>`);
+}
 async function get(u,as){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(u+' '+r.status);return r[as]()}
 function freshPage(){const u=new URL(location.href);if(u.searchParams.has('fresh'))return false;u.searchParams.set('fresh',Date.now());location.replace(u);return true}
 async function load(){
@@ -198,15 +289,15 @@ async function load(){
   D=await get('data.json?v='+V,'json');
   if(D.v!==V)throw Error('page and data versions differ');
   ALL=[...D.ranked,...D.others];ALL.forEach((p,i)=>{p.i=i;p.b=best(p)});
-  $('#upd').textContent=D.ranked.length.toLocaleString()+' ranked';
-  chips();people();board();models();method();
+  $('#upd').textContent='AI builder rankings';
+  chips();ticker();movers();people();board();models();method();
 }
 function chips(){
   const opts=(list,cur)=>list.map(([v,t])=>`<option value="${v}" ${v==cur?'selected':''}>${t}</option>`).join('');
   const labs=['All',...LABNAMES,...EXTRA,'Elsewhere'].map(l=>[l,l=='All'?'All companies':l]);
   $('#labs').innerHTML=opts(labs,lab);
   $('#mlab').innerHTML=opts(['All',...LABNAMES].map(l=>[l,l=='All'?'All companies':l]),mlab);
-  $('#stat').innerHTML=opts([['any','Anyone'],['now','There now'],['moved','Moved on'],['unknown','Unconfirmed'],['shipped','Has models'],['multi','2+ models'],['beat','Positive edge'],['x','Has X'],['links','Has links']],status);
+  $('#stat').innerHTML=opts([['any','Anyone'],['now','There now'],['moved','Moved on'],['unknown','Unconfirmed'],['shipped','Has models'],['multi','2+ models'],['beat','Positive edge'],['x','Has X'],['links','Has links'],['watch','★ Watchlist']],status);
   $('#psort').innerHTML=opts([['s','Aura'],['t','Edge'],['b','Best model'],['n','Shipped'],['f','Followers'],['p','Posts'],['c','Citations'],['h','h-index'],['name','Name']],psort);
   $('#sort').innerHTML=opts([['pred','Call'],['date','Release date'],['eci','Real score'],['miss','Miss size'],['name','Name']],sort);
   const arrow=(el,asc,name)=>{$(el).textContent=asc?'↑':'↓';const t=name?(asc?'A to Z':'Z to A'):(asc?'Low to high':'High to low');$(el).title=t;$(el).setAttribute('aria-label',t)};
@@ -225,12 +316,19 @@ function people(){
   $('#count').textContent=`${all.length.toLocaleString()} people · ${WORD[psort]}, ${dir}${all.length>120?' · first 120':''}`;
   $('#reset').style.display=(lab!='All'||status!='any'||psort!='s'||pasc||q)?'block':'none';
   const extra=p=>psort=='f'&&p.x?k(p.x.f)+' followers · ':psort=='p'&&p.x?k(p.x.p)+' posts · ':psort=='c'?k(p.c)+' cites · ':psort=='h'?'h '+p.h+' · ':'';
-  $('#plist').innerHTML=all.length?all.slice(0,120).map((p,n)=>{const ms=[...p.m].reverse().map(i=>D.credits[i].model.replace(/ \(.*\)/,'')),[cls,label]=context(p);return `<button class="row erow" data-p="${p.i}"><span class="rk">${n+1}</span>${logo(p.lp[0])}<span class="nm"><b>${esc(p.n)}</b><span class="${cls}">${esc(label)}<i> · ${extra(p)}${ms.length?ms.join(', '):'no model credit'}</i></span></span><span class="c">${p.b?Math.round(p.b):'–'}</span><span class="c">${sign(p.t)}</span><span class="c"><b>${p.s==null?'–':Math.round(p.s)}</b></span></button>`}).join(''):'<div class="row mut">No one matches these filters.</div>';
+  document.querySelectorAll('[data-col]').forEach(b=>b.classList.toggle('on',b.dataset.col==psort));
+  $('#movers').style.display=(lab=='All'&&status=='any'&&psort=='s'&&!pasc&&!q)?'grid':'none';
+  $('#plist').innerHTML=all.length?all.slice(0,120).map((p,n)=>{const [cls,label]=context(p);const tag=cls=='now'?'● '+p.now:cls=='moved'?(p.now?'→ '+p.now:'left '+(p.left[0]||'')):p.lp[0]+' · '+month(p.lp[1]);
+  return `<button class="row erow" data-p="${p.i}"><span class="star${watch.has(p.k)?' on':''}" data-w="${p.i}">${watch.has(p.k)?'★':'☆'}</span><span class="rk">${psort=='s'&&!pasc&&lab=='All'&&status=='any'&&!q&&p.s!=null?p.r:n+1}</span>${face(p)}<span class="nm"><b>${esc(p.n)}</b><span class="${cls}" title="${esc(label)}">${esc(tag)}${psort=='f'&&p.x?' · '+k(p.x.f):psort=='c'?' · '+k(p.c)+' cites':psort=='h'?' · h '+p.h:psort=='p'&&p.x?' · '+k(p.x.p)+' posts':''}</span></span>${spark(scores(p))}<span class="val"><b>${p.s==null?'–':Math.round(p.s)}</b>${delta(p)}</span><span class="wide">${p.b?Math.round(p.b):'–'}</span><span class="wide">${sign(p.t)}</span><span class="wide">${p.x?k(p.x.f):'–'}</span><span class="wide">${k(p.c)}</span><span class="wide">${p.m.length}</span></button>`}).join(''):'<div class="row mut">No one matches these filters.</div>';
 }
 function board(){
   const S=D.stats,L=D.locked,calls=[...L.rows].sort((a,b)=>(b.pred??-1)-(a.pred??-1)),scored=calls.filter(c=>c.actual&&c.pred!=null);
   const win=S.aura.mae<S.mom.mae;
-  $('#boardBody').innerHTML=`<div class="stats">
+  const names=Object.keys(D.labseries),at=(s,d)=>{const v=s.filter(p=>p[0]<=d).pop();return v?v[1]:null};
+  const rows=names.map(n=>({n,now:at(D.labseries[n],D.built),was:at(D.labseries[n],yearAgo()),s:D.labseries[n]})).sort((a,b)=>b.now-a.now);
+  const market=`<h2><span>Best model score by lab</span><span>Epoch index</span></h2><div class="chart">${chart(names.map(n=>({color:COLOR[n],pts:D.labseries[n],step:1})),'2023-01-01')}<div class="legend">${names.map(n=>`<span><u style="background:${COLOR[n]}"></u>${n}</span>`).join('')}</div></div>
+  <div class="list" style="margin-bottom:8px">${rows.map((x,i)=>`<button class="row mrow" data-lab="${x.n}"><span class="rk">${i+1}</span>${logo(x.n)}<span class="nm"><b>${x.n}</b></span>${spark(x.s.map(p=>[p[0],p[1]]))}<span class="c"><b>${x.now}</b></span><span class="c ${x.now>x.was?'good':'mut'}">${x.was?'▲'+(x.now-x.was).toFixed(1):'–'}</span></button>`).join('')}</div>`;
+  $('#boardBody').innerHTML=market+`<div class="stats">
    ${box('Employee signal',Math.round(S.aura.hit3)+'%','within ±3 pts, '+S.aura.n+' backtests')}
    ${box('Lab momentum',Math.round(S.mom.hit3)+'%','same releases, people ignored')}
    ${box('Live calls',scored.length?scored.filter(c=>Math.abs(c.pred-c.actual.eci)<=3).length+'/'+scored.length:'0/0',scored.length?'within ±3 pts':'none scored yet')}
@@ -245,23 +343,35 @@ function models(){
   const m=D.models.filter(x=>mlab=='All'||x.lab==mlab).sort(order(f,masc));
   $('#mlist').innerHTML=m.map((x,i)=>`<button class="row mrow" data-m="${D.models.indexOf(x)}"><span class="rk">${i+1}</span>${logo(x.lab)}<span class="nm"><b>${esc(x.model)}</b><span class="mut">${day(x.date)}</span></span><span class="c">${x.pred.toFixed(1)}</span><span class="c">${x.eci.toFixed(1)}</span><span class="c">${miss(x.pred,x.eci)}</span></button>`).join('')||'<div class="row mut">No backtests for this company.</div>';
 }
-function open_(h){$('#sheet').innerHTML='<button class="x" aria-label="Close">✕</button>'+h;$('#sheet').scrollTop=0;$('#sheet').classList.add('on');$('#shade').classList.add('on')}
+function open_(h){$('#sheet').classList.remove('cv');$('#sheet').innerHTML='<button class="x" aria-label="Close">✕</button>'+h;$('#sheet').scrollTop=0;$('#sheet').classList.add('on');$('#shade').classList.add('on')}
 function close_(){$('#sheet').classList.remove('on');$('#shade').classList.remove('on')}
+const initials=n=>n.split(/\s+/).filter(Boolean).map(w=>w[0]).filter((c,i,a)=>i==0||i==a.length-1).join('').toUpperCase();
 function person(p){
   const ms=p.m.map(i=>D.credits[i]).reverse(),bb={};
   ms.forEach(m=>Object.entries(m.bench).forEach(([n,v])=>{if(!bb[n]||v>bb[n][0])bb[n]=[v,m.model]}));
-  const x=p.x;
-  const [cls,label]=context(p),li=p.links||{};
+  const x=p.x,[cls,label]=context(p),li=p.links||{};
   const link=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:'';
-  open_(`<h3>${esc(p.n)}</h3><span class="nm"><span class="${cls}">${esc(label)}</span></span><span class="mut">Papers: ${p.path.join(' → ')}</span>
-  <div class="links" style="margin-top:10px">${link(x&&'https://x.com/'+x.at,'X')}${link(li.linkedin,'LinkedIn')}${link(li.scholar,'Google Scholar')}${link(li.github,'GitHub')}${link(li.site,'Website')}${link('https://www.semanticscholar.org/author/'+p.k,'Semantic Scholar')}</div>
-  ${x&&x.bio?`<div class="prose"><p>${esc(x.bio)}</p><p class="mut">Their X bio, ${day(D.checked)}</p></div>`:''}
-  <div class="stats">${box('Aura',p.s==null?'–':Math.round(p.s),p.s==null?'no model credit':'rank '+p.r.toLocaleString())}${box('Edge',sign(p.t),'vs best model before')}${box('Shipped',p.m.length,'scored models')}</div>
-  ${ms.length?`<h2><span>Models they are named on</span><span>Score · edge</span></h2><div class="list">${ms.map(m=>`<div class="kv"><span>${esc(m.model)}<br><span class="mut">${day(m.date)}</span></span><span>${m.eci}</span><span>${sign(m.edge)}</span></div>`).join('')}</div>`:''}
+  // experience: one block per run of papers at the same lab, newest first
+  const runs=[];
+  p.pp.map(i=>D.papers[i]).forEach(q=>{const last=runs[runs.length-1];if(last&&last.lab==q.lab)last.items.push(q);else runs.push({lab:q.lab,items:[q]})});
+  const item=q=>{const c=D.credits.find(c=>c.id==q.id);return `<li><a href="https://arxiv.org/abs/${q.id}" target="_blank" rel="noopener">${esc(c?c.model.replace(/ \(.*\)/,''):q.model||q.title)}</a>${c?`<b>${c.eci} ${sign(c.edge)}</b>`:''}</li>`};
+  const span=r=>{const a=month(r.items[r.items.length-1].date),b=month(r.items[0].date);return a==b?a:a+' – '+b};
+  const jobNow=p.now&&(!runs.length||!same(p.now,runs[0].lab));
+  const exp=(jobNow?`<div class="job cur"><h4>${esc(p.now)}</h4><div class="when">Now, from their X bio</div></div>`:'')+
+    runs.map((r,i)=>`<div class="job${!jobNow&&i==0&&p.now?' cur':''}"><h4>${logo(r.lab)}${r.lab}</h4><div class="when">Papers ${span(r)}${!jobNow&&i==0&&p.now?' · there now':''}</div><ul>${r.items.map(item).join('')}</ul></div>`).join('');
+  const on=watch.has(p.k);
+  open_(`<div class="cvh">${p.img?`<img class="ava" src="${esc(p.img)}" alt="${esc(p.n)}" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=ava>${inits(p.n).replace(/[^\p{L}]/gu,'')}</span>'">`:`<span class="ava" title="No verified photo">${esc(inits(p.n))}</span>`}
+   <div class="who"><h3>${esc(p.n)} <span class="star${on?' on':''}" data-w="${p.i}" role="button" aria-label="Watch">${on?'★':'☆'}</span></h3><div><span class="badge">${p.s==null?'Unranked':'Rank #'+p.r.toLocaleString()}</span><span class="badge">${esc(p.lp[0])}</span></div><div class="sub ${cls}">${esc(label)}</div><div class="sub mut">${x?'@'+esc(x.at)+' · '+k(x.f)+' followers':'No verified photo or X account'}</div></div></div>
+  <div class="price"><span class="mut">Aura</span><b>${p.s==null?'–':p.s.toFixed(1)}</b>${p.s==null?'<span class="mut">no model credit</span>':`<span>${delta(p)} <span class="mut">ranks, 1y</span></span>`}</div>
+  <div class="seg"><button data-r="1y" class="${range=='1y'?'on':''}">1Y</button><button data-r="all" class="${range=='all'?'on':''}">All</button></div>
+  <div class="chart"><div id="pchart">${personChart(p)}</div><div class="legend"><span><u style="background:var(--a)"></u>Models they are named on (none scored in a range means none shown)</span><span><u style="background:var(--d)"></u>Best model anywhere in these six labs</span></div></div>
+  <div class="mstat">${[['Best score',p.b??'–'],['Edge',sign(p.t)],['Models shipped',p.m.length],['Papers here',p.pp.length],['Citations',k(p.c)],['h-index',p.h],['Followers',x?k(x.f):'–'],['Posts',x?k(x.p):'–']].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+  <div class="links">${link(x&&'https://x.com/'+x.at,'X')}${link(li.linkedin,'LinkedIn')}${link(li.scholar,'Scholar')}${link(li.github,'GitHub')}${link(li.site,'Website')}${link('https://www.semanticscholar.org/author/'+p.k,'Papers')}</div>
+  ${x&&x.bio?`<h2>About, in their words</h2><p class="about">${esc(x.bio)}</p>`:''}
+  <h2><span>Experience</span><span>Score · edge</span></h2>${exp}
   ${Object.keys(bb).length?`<h2>Best benchmarks their models hit</h2><div class="list">${Object.entries(bb).map(([n,[v,m]])=>`<div class="kv"><span>${n}</span><span class="mut">${esc(m.replace(/ \(.*\)/,''))}</span><span><b>${v}%</b></span></div>`).join('')}</div>`:''}
-  ${x?`<h2><span>On X</span><span>as of ${day(D.social_asof)}</span></h2><div class="stats">${box('Followers',k(x.f),'@'+esc(x.at))}${box('Posts',k(x.p),'all time')}${box('Likes',k(x.l),'given, not received')}</div>`:'<p class="mut" style="margin-bottom:12px">No verified X account.</p>'}
-  <h2>Research</h2><div class="stats">${box('Citations',k(p.c),'Semantic Scholar')}${box('h-index',p.h,'Semantic Scholar')}</div>
-`);
+  <p class="mut sub">Built from public papers and their own X profile, not a résumé they wrote. X data as of ${day(D.social_asof)}.</p>`);
+  $('#sheet').classList.add('cv');$('#sheet').dataset.p=p.i;
 }
 const src=l=>D.papers.filter(p=>p.lab==l).reverse().map(p=>`<p><a href="https://arxiv.org/abs/${p.id}" target="_blank" rel="noopener">${esc(p.title)}</a><br><span class="mut">${day(p.date)} · ${p.n.toLocaleString()} authors</span></p>`).join('');
 function labSheet(n){
@@ -275,12 +385,16 @@ function method(){
   <h2>The idea</h2><div class="prose"><p>Rank the people, not the company. Each employee gets the record of the models they are publicly named on.</p></div>
   <h2>Aura, 0 to 100</h2><div class="prose"><p><b>50% edge.</b> For each scored model: its score minus the best score any of these six labs had before it. Averaged per person, and pulled toward the typical model when they have only one or two.</p><p><b>20% shipped.</b> Number of scored models (full marks at 4).</p><p><b>15% citations.</b> <b>15% X followers</b>, only for verified accounts. Without one, the other three carry the weight.</p></div>
   <h2>Next model call</h2><div class="prose"><p>Today's best score plus an adjustment from the average edge of the 30 strongest track records among people on the lab's public papers from the past two years. Only scores that existed before each release are used in backtests. Lab history is not an input.</p></div>
-  <h2>What to distrust</h2><div class="prose"><p>A paper lists everyone, so teammates tie. Being named does not say how much someone did.</p><p>Credit exists only where a lab publishes names. The newest closed models often have none. Anthropic publishes no model team lists and Meta none for recent models.</p><p>Lab shown is the one on their latest public paper. People move.</p><p>Current company comes only from the person's own X bio. Bios can be out of date. Links are X accounts matched by name and bio, plus links from that profile or their own website.</p><p>Likes are likes the person gave. Likes received per post are not available for free. Follower counts are a snapshot from ${day(D.social_asof)}.</p><p>Name matching can merge or split people. Calls were redefined twice on Dec 31, 2026 before any result came in; this is the one that will be scored.</p></div>
+  <h2>What to distrust</h2><div class="prose"><p>A paper lists everyone, so teammates tie. Being named does not say how much someone did.</p><p>Credit exists only where a lab publishes names. The newest closed models often have none. Anthropic publishes no model team lists and Meta none for recent models.</p><p>Lab shown is the one on their latest public paper. People move.</p><p>Current company comes only from the person's own X bio. Bios can be out of date. Links are X accounts matched by name and bio, plus links from that profile or their own website.</p><p>The 1y arrow is the change in rank against the same formula run with only the models scored a year ago. Citations and followers have no history, so today's are used in both.</p><p>Small charts show the scores of the models a person is named on. They are not a measure of that person's own share of the work.</p><p>Likes are likes the person gave. Likes received per post are not available for free. Follower counts are a snapshot from ${day(D.social_asof)}.</p><p>Name matching can merge or split people. Calls were redefined twice on Dec 31, 2026 before any result came in; this is the one that will be scored.</p></div>
   <h2>Sources</h2><div class="prose"><p><a href="https://epoch.ai/benchmarks" target="_blank" rel="noopener">Epoch AI</a> (CC BY 4.0): model scores and benchmarks.</p><p><a href="https://www.semanticscholar.org/" target="_blank" rel="noopener">Semantic Scholar</a> and <a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a>: who is on which paper.</p><p>X public profile stats via <a href="https://github.com/FxEmbed/FxEmbed" target="_blank" rel="noopener">FxTwitter</a>.</p><p>Logos belong to their owners. Not affiliated with any lab.</p></div>`;
 }
 document.addEventListener('click',e=>{
   if(e.target.id=='shade')return close_();
+  const w=e.target.closest('[data-w]');
+  if(w){const p=ALL[w.dataset.w];watch.has(p.k)?watch.delete(p.k):watch.add(p.k);localStorage.watch=JSON.stringify([...watch]);people();if(w.closest('#sheet')){w.classList.toggle('on');w.textContent=watch.has(p.k)?'★':'☆'}return}
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.r){range=b.dataset.r;$('#pchart').innerHTML=personChart(ALL[$('#sheet').dataset.p]);document.querySelectorAll('.seg button').forEach(n=>n.classList.toggle('on',n==b));return}
+  if(b.dataset.col){const c=b.dataset.col;if(psort==c)pasc=!pasc;else{psort=c;pasc=c=='name'}chips();people();return $('#people .scroll').scrollTop=0}
   if(b.id=='theme'){const t=document.documentElement.dataset.theme=='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.theme=t;return}
   if(b.classList.contains('x'))return close_();
   if(b.id=='pdir'){pasc=!pasc;chips();people();return $('#people .scroll').scrollTop=0}
