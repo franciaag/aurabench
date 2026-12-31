@@ -91,15 +91,49 @@ select{flex:none;height:34px;border:1px solid var(--l);border-radius:8px;backgro
 .nm span.tagline{color:var(--d)}.nm span.now{color:var(--g)}.nm span.moved{color:#f0a83c}
 .links{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
 .links a{border:1px solid var(--l);border-radius:8px;padding:6px 11px;font-size:13px;text-decoration:none}
+header{padding:calc(env(safe-area-inset-top) + 6px) 10px 6px}header b{font-size:15px}
+#theme{width:26px;height:26px;border-radius:7px}
+.bar{padding:0 10px 4px;gap:4px}
+input{height:30px;border-radius:7px;padding:0 9px}
+.filters{display:grid;grid-template-columns:1.25fr 1fr 1fr 28px;gap:4px}
+.filters.m3{grid-template-columns:1fr 1fr 28px}
+.filters select{width:100%;min-width:0;height:28px;border-radius:7px;padding:0 4px;font-size:12px;text-overflow:ellipsis}
+.filters select.set{border-color:var(--t)}
+.dir{height:28px;border:1px solid var(--l);border-radius:7px;font-size:14px}
+.count{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--d);min-height:16px}
+#reset{font-size:11px;text-decoration:underline;color:var(--t);display:none}
+.scroll{padding:0 10px 10px}
+.list{border-radius:9px}
+.row{padding:5px 9px;gap:7px}
+.cols{font-size:9.5px}
+.cols.e{grid-template-columns:24px 18px 1fr 34px 36px 26px;gap:6px;padding:0 20px 3px}
+.erow{grid-template-columns:24px 18px 1fr 34px 36px 26px;gap:6px}
+.cols.m{grid-template-columns:22px 18px 1fr 42px 42px 36px;gap:6px;padding:0 20px 3px}
+.mrow{grid-template-columns:22px 18px 1fr 42px 42px 36px;gap:6px}
+.erow .lg,.mrow .lg{width:18px;height:18px}.erow .lg svg,.mrow .lg svg{width:14px;height:14px}
+.nm b{font-size:13.5px;line-height:1.25}.nm span{font-size:10.5px;line-height:1.3}
+.nm i{font-style:normal;color:var(--d)}
+.stats{gap:5px;margin-bottom:6px}.stat{padding:6px 8px;border-radius:8px}.stat b{font-size:18px}.stat i{font-size:9px}.stat span{font-size:10px}
+.verdict{padding:6px 9px;font-size:12px;margin-bottom:8px;border-radius:8px}
+.board{grid-template-columns:14px 22px 1fr auto}.board .lg{width:22px;height:22px}.board .lg svg{width:17px;height:17px}
+.num b{font-size:17px}
+h2{margin:3px 0 4px;font-size:10px}
+.prose{padding:9px 10px;margin-bottom:8px;border-radius:9px;font-size:13px}
+.links{gap:5px;margin-bottom:8px}.links a{padding:4px 9px;font-size:12px;border-radius:7px}
+.tag{font-size:11px;padding:1px 6px}
+.kv{padding:5px 9px;font-size:12px}
+.x{width:26px;height:26px;border-radius:7px}
+#sheet{padding:12px 12px calc(env(safe-area-inset-bottom) + 14px)}#sheet h3{font-size:17px}#sheet .list,#sheet .stats{margin-bottom:8px}
+nav{padding:2px 6px calc(env(safe-area-inset-bottom) + 2px)}nav button{padding:3px 0;gap:1px}nav svg{width:18px;height:18px}
 </style>
 </head>
 <body>
 <div id="app">
 <header><span class="dot"></span><b>aurabench</b><small id="upd"></small><button id="theme" aria-label="Light or dark">◐</button></header>
 <main>
-<section id="people" class="on"><div class="bar"><div class="find"><input id="q" type="search" placeholder="Search any employee" autocomplete="off"><select id="psort" aria-label="Sort by"></select></div><div class="chips" id="labs"></div><div class="chips" id="stat"></div></div><div class="cols e"><span>#</span><span></span><span>Employee · models shipped</span><span>Best</span><span>Edge</span><span>Aura</span></div><div class="scroll"><div class="list" id="plist"></div></div></section>
+<section id="people" class="on"><div class="bar"><input id="q" type="search" placeholder="Search any employee" autocomplete="off"><div class="filters"><select id="labs" aria-label="Company"></select><select id="stat" aria-label="Status"></select><select id="psort" aria-label="Sort by"></select><button class="dir" id="pdir"></button></div><div class="count"><span id="count"></span><button id="reset">Reset</button></div></div><div class="cols e"><span>#</span><span></span><span>Employee · models shipped</span><span>Best</span><span>Edge</span><span>Aura</span></div><div class="scroll"><div class="list" id="plist"></div></div></section>
 <section id="next"><div class="scroll" id="boardBody"></div></section>
-<section id="models"><div class="bar"><div class="chips" id="sort"></div></div><div class="cols m"><span>#</span><span></span><span>Model</span><span>Call</span><span>Real</span><span>Miss</span></div><div class="scroll"><div class="list" id="mlist"></div></div></section>
+<section id="models"><div class="bar"><div class="filters m3"><select id="mlab" aria-label="Company"></select><select id="sort" aria-label="Sort by"></select><button class="dir" id="mdir"></button></div></div><div class="cols m"><span>#</span><span></span><span>Model</span><span>Call</span><span>Real</span><span>Miss</span></div><div class="scroll"><div class="list" id="mlist"></div></div></section>
 <section id="method"><div class="scroll" id="methodBody"></div></section>
 </main>
 <nav>
@@ -119,7 +153,7 @@ const logo=l=>`<span class="lg" title="${l}">${svg[l]||''}</span>`;
 const sign=v=>v==null?'–':`<span class="${v>=0?'good':'bad'}">${v>0?'+':''}${v.toFixed(1)}</span>`;
 const miss=(p,a)=>{const d=p-a;return `<span class="${Math.abs(d)<=3?'good':'bad'}">${d>0?'+':''}${d.toFixed(1)}</span>`};
 const box=(i,b,s)=>`<div class="stat"><i>${i}</i><b>${b}</b><span>${s}</span></div>`;
-let D,ALL,sort='pred',lab='All',psort='s',status='any';
+let D,ALL,sort='pred',lab='All',psort='s',status='any',pasc=false,masc=false,mlab='All';
 const month=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'});
 const LABNAMES=Object.keys(LOGO),EXTRA=['Thinking Machines','Mistral AI'];
 // where someone is today is only "confirmed" when their own X bio says so
@@ -145,6 +179,11 @@ function inStatus(p){
   if(status=='now')return !!p.now&&(!c||same(p.now,c));
   if(status=='moved')return c?(past(p).includes(c)&&!!(p.now?!same(p.now,c):moved(p)&&p.left.includes(c))):moved(p);
   if(status=='unknown')return p.now===undefined&&(!c||p.lp[0]==c);
+  if(status=='x')return !!p.x;
+  if(status=='links')return !!p.links;
+  if(status=='shipped')return p.m.length>0;
+  if(status=='beat')return p.t!=null&&p.t>0;
+  if(status=='multi')return p.m.length>=2;
   return true;
 }
 const cur=p=>p.path[p.path.length-1];
@@ -163,18 +202,30 @@ async function load(){
   chips();people();board();models();method();
 }
 function chips(){
-  const b=(a,v,t,c)=>`<button data-${a}="${v}" class="${c==v?'on':''}">${t}</button>`;
-  $('#labs').innerHTML=['All',...LABNAMES,...EXTRA,'Elsewhere'].map(l=>b('l',l,l=='All'?'All companies':l,lab)).join('');
-  $('#stat').innerHTML=[['any','Anyone'],['now','There now'],['moved','Moved on'],['unknown','Unconfirmed']].map(([v,t])=>b('t',v,t,status)).join('');
-  $('#psort').innerHTML=[['s','Aura'],['t','Edge'],['b','Best model'],['n','Most shipped'],['f','Followers'],['c','Citations']].map(([v,t])=>`<option value="${v}" ${v==psort?'selected':''}>${t}</option>`).join('');
-  $('#sort').innerHTML=[['pred','Top call'],['date','Newest'],['eci','Top real'],['miss','Worst miss']].map(([v,t])=>b('s',v,t,sort)).join('');
+  const opts=(list,cur)=>list.map(([v,t])=>`<option value="${v}" ${v==cur?'selected':''}>${t}</option>`).join('');
+  const labs=['All',...LABNAMES,...EXTRA,'Elsewhere'].map(l=>[l,l=='All'?'All companies':l]);
+  $('#labs').innerHTML=opts(labs,lab);
+  $('#mlab').innerHTML=opts(['All',...LABNAMES].map(l=>[l,l=='All'?'All companies':l]),mlab);
+  $('#stat').innerHTML=opts([['any','Anyone'],['now','There now'],['moved','Moved on'],['unknown','Unconfirmed'],['shipped','Has models'],['multi','2+ models'],['beat','Positive edge'],['x','Has X'],['links','Has links']],status);
+  $('#psort').innerHTML=opts([['s','Aura'],['t','Edge'],['b','Best model'],['n','Shipped'],['f','Followers'],['p','Posts'],['c','Citations'],['h','h-index'],['name','Name']],psort);
+  $('#sort').innerHTML=opts([['pred','Call'],['date','Release date'],['eci','Real score'],['miss','Miss size'],['name','Name']],sort);
+  const arrow=(el,asc,name)=>{$(el).textContent=asc?'↑':'↓';const t=name?(asc?'A to Z':'Z to A'):(asc?'Low to high':'High to low');$(el).title=t;$(el).setAttribute('aria-label',t)};
+  // names read A to Z when the arrow points up
+  arrow('#pdir',pasc,psort=='name');arrow('#mdir',masc,sort=='name');
+  for(const [el,on] of [['#labs',lab!='All'],['#stat',status!='any'],['#psort',psort!='s'],['#mlab',mlab!='All'],['#sort',sort!='pred']])$(el).classList.toggle('set',on);
 }
-const KEY={s:p=>p.s??-1,t:p=>p.t??-999,b:p=>p.b??-1,n:p=>p.m.length,f:p=>p.x?p.x.f:-1,c:p=>p.c};
+// null means "no value", so those people stay at the bottom in both directions
+const KEY={s:p=>p.s,t:p=>p.t,b:p=>p.b,n:p=>p.m.length,f:p=>p.x?p.x.f:null,p:p=>p.x?p.x.p:null,c:p=>p.c,h:p=>p.h,name:p=>p.n};
+function order(f,asc){return (a,b)=>{const x=f(a),y=f(b);if(x==null||y==null)return (x==null)-(y==null);const d=typeof x=='string'?x.localeCompare(y):x-y;return asc?d:-d}}
+const WORD={s:'aura',t:'edge',b:'best model',n:'models shipped',f:'followers',p:'posts',c:'citations',h:'h-index',name:'name'};
 function people(){
-  const q=$('#q').value.trim().toLowerCase(),f=KEY[psort];
-  const all=ALL.filter(p=>inCompany(p)&&inStatus(p)&&(!q||(p.n+' '+(p.x?p.x.at:'')).toLowerCase().includes(q))).sort((a,b)=>f(b)-f(a)||(b.s??-1)-(a.s??-1)||b.c-a.c);
-  const note=`<div class="row mut">${all.length.toLocaleString()} people${all.length>120?', showing the top 120':''}. "Now" comes from their own X bio, checked ${day(D.checked)}. Without one it shows their last paper.</div>`;
-  $('#plist').innerHTML=note+(all.length?all.slice(0,120).map((p,n)=>{const ms=[...p.m].reverse().map(i=>D.credits[i].model.replace(/ \(.*\)/,'')),[cls,label]=context(p);return `<button class="row erow" data-p="${p.i}"><span class="rk">${n+1}</span>${logo(p.lp[0])}<span class="nm"><b>${esc(p.n)}</b><span class="${cls}">${esc(label)}</span><span>${psort=='f'&&p.x?k(p.x.f)+' followers · ':psort=='c'?k(p.c)+' citations · ':''}${ms.length?ms.join(', '):'No public model credit'}</span></span><span class="c">${p.b?Math.round(p.b):'–'}</span><span class="c">${sign(p.t)}</span><span class="c"><b>${p.s==null?'–':Math.round(p.s)}</b></span></button>`}).join(''):'<div class="row mut">No one matches these filters.</div>');
+  const q=$('#q').value.trim().toLowerCase(),by=order(KEY[psort],pasc);
+  const all=ALL.filter(p=>inCompany(p)&&inStatus(p)&&(!q||(p.n+' '+(p.x?p.x.at:'')).toLowerCase().includes(q))).sort((a,b)=>by(a,b)||(b.s??-1)-(a.s??-1)||b.c-a.c);
+  const dir=psort=='name'?(pasc?'A to Z':'Z to A'):(pasc?'low to high':'high to low');
+  $('#count').textContent=`${all.length.toLocaleString()} people · ${WORD[psort]}, ${dir}${all.length>120?' · first 120':''}`;
+  $('#reset').style.display=(lab!='All'||status!='any'||psort!='s'||pasc||q)?'block':'none';
+  const extra=p=>psort=='f'&&p.x?k(p.x.f)+' followers · ':psort=='p'&&p.x?k(p.x.p)+' posts · ':psort=='c'?k(p.c)+' cites · ':psort=='h'?'h '+p.h+' · ':'';
+  $('#plist').innerHTML=all.length?all.slice(0,120).map((p,n)=>{const ms=[...p.m].reverse().map(i=>D.credits[i].model.replace(/ \(.*\)/,'')),[cls,label]=context(p);return `<button class="row erow" data-p="${p.i}"><span class="rk">${n+1}</span>${logo(p.lp[0])}<span class="nm"><b>${esc(p.n)}</b><span class="${cls}">${esc(label)}<i> · ${extra(p)}${ms.length?ms.join(', '):'no model credit'}</i></span></span><span class="c">${p.b?Math.round(p.b):'–'}</span><span class="c">${sign(p.t)}</span><span class="c"><b>${p.s==null?'–':Math.round(p.s)}</b></span></button>`}).join(''):'<div class="row mut">No one matches these filters.</div>';
 }
 function board(){
   const S=D.stats,L=D.locked,calls=[...L.rows].sort((a,b)=>(b.pred??-1)-(a.pred??-1)),scored=calls.filter(c=>c.actual&&c.pred!=null);
@@ -190,8 +241,9 @@ function board(){
   <p class="mut" style="font-size:12px;margin-top:8px">Scores are Epoch Capabilities Index points. Gaps under ${S.aura.mae} pts are ties.</p>`;
 }
 function models(){
-  const m=[...D.models].sort({pred:(a,b)=>b.pred-a.pred,date:(a,b)=>b.date.localeCompare(a.date),eci:(a,b)=>b.eci-a.eci,miss:(a,b)=>Math.abs(b.pred-b.eci)-Math.abs(a.pred-a.eci)}[sort]);
-  $('#mlist').innerHTML=m.map((x,i)=>`<button class="row mrow" data-m="${D.models.indexOf(x)}"><span class="rk">${i+1}</span>${logo(x.lab)}<span class="nm"><b>${esc(x.model)}</b><span>${day(x.date)}</span></span><span class="c">${x.pred.toFixed(1)}</span><span class="c">${x.eci.toFixed(1)}</span><span class="c">${miss(x.pred,x.eci)}</span></button>`).join('');
+  const f={pred:x=>x.pred,date:x=>x.date,eci:x=>x.eci,miss:x=>Math.abs(x.pred-x.eci),name:x=>x.model}[sort];
+  const m=D.models.filter(x=>mlab=='All'||x.lab==mlab).sort(order(f,masc));
+  $('#mlist').innerHTML=m.map((x,i)=>`<button class="row mrow" data-m="${D.models.indexOf(x)}"><span class="rk">${i+1}</span>${logo(x.lab)}<span class="nm"><b>${esc(x.model)}</b><span class="mut">${day(x.date)}</span></span><span class="c">${x.pred.toFixed(1)}</span><span class="c">${x.eci.toFixed(1)}</span><span class="c">${miss(x.pred,x.eci)}</span></button>`).join('')||'<div class="row mut">No backtests for this company.</div>';
 }
 function open_(h){$('#sheet').innerHTML='<button class="x" aria-label="Close">✕</button>'+h;$('#sheet').scrollTop=0;$('#sheet').classList.add('on');$('#shade').classList.add('on')}
 function close_(){$('#sheet').classList.remove('on');$('#shade').classList.remove('on')}
@@ -231,17 +283,20 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id=='theme'){const t=document.documentElement.dataset.theme=='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.theme=t;return}
   if(b.classList.contains('x'))return close_();
+  if(b.id=='pdir'){pasc=!pasc;chips();people();return $('#people .scroll').scrollTop=0}
+  if(b.id=='mdir'){masc=!masc;chips();models();return $('#models .scroll').scrollTop=0}
+  if(b.id=='reset'){lab='All';status='any';psort='s';pasc=false;$('#q').value='';chips();return people()}
   const d=b.dataset,top=s=>$(s+' .scroll').scrollTop=0;
   if(d.v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==d.v));document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('on',n==b));history.replaceState(0,'','#'+d.v)}
-  else if(d.s){sort=d.s;chips();models();top('#models')}
-  else if(d.l||d.t){if(d.l)lab=d.l;else status=d.t;const a=$('#labs').scrollLeft;chips();$('#labs').scrollLeft=a;people();top('#people')}
   else if(d.lab)labSheet(d.lab);
   else if(d.p)person(ALL[d.p]);
   else if(d.m){const x=D.models[d.m];open_(`<h3>${esc(x.model)}</h3><span class="mut">${x.lab} · ${day(x.date)}</span><div class="stats">${box('Call',x.pred.toFixed(1),'team edge '+x.aura)}${box('Real',x.eci.toFixed(1),'range '+x.lo+' to '+x.hi)}${box('Momentum',x.mom.toFixed(1),'people ignored')}</div><p class="mut">A replay, fit on ${x.n} earlier releases only.</p>`)}
 });
 addEventListener('keydown',e=>{if(e.key=='Escape')close_()});
 $('#q').addEventListener('input',people);
-$('#psort').addEventListener('change',e=>{psort=e.target.value;people()});
+document.addEventListener('change',e=>{const id=e.target.id,v=e.target.value,mine=['labs','stat','psort','mlab','sort'];if(!mine.includes(id))return;
+  if(id=='labs')lab=v;else if(id=='stat')status=v;else if(id=='psort'){psort=v;pasc=v=='name'}else if(id=='mlab')mlab=v;else{sort=v;masc=v=='name'}
+  chips();if(id=='mlab'||id=='sort'){models();$('#models .scroll').scrollTop=0}else{people();$('#people .scroll').scrollTop=0}});
 if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme;
 load().then(()=>{const h=location.hash.slice(1);if(h)document.querySelector(`nav [data-v="${h}"]`)?.click()}).catch(e=>{console.error(e);if(freshPage())return;$('#plist').innerHTML='<button class="row" onclick="location.reload()">Data did not load. Tap to try again.</button>'});
 </script>
