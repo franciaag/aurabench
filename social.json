@@ -3,12 +3,13 @@
 "name": "Ji Lin",
 "full": "Ji Lin",
 "handle": "jilin_14",
-"followers": 6699,
+"followers": 6700,
 "posts": 179,
 "likes": 988,
 "joined": "Thu Aug 30 05:46:07 +0000 2012",
 "bio": "Research @Meta Superintelligence Lab | Prev: Research @OpenAI; PhD @MIT",
-"img": "https://pbs.twimg.com/profile_images/1996827909794025472/B4NNiFEv_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1996827909794025472/B4NNiFEv_400x400.jpg",
+"asof": "2026-12-31"
 },
 "50213542": {
 "name": "Giambattista Parascandolo",
@@ -19,7 +20,8 @@
 "likes": 708,
 "joined": "Wed Feb 01 11:58:32 +0000 2012",
 "bio": "research fellow at @OpenAI for reasoning\n\nprev also @DeepMind, Google X, @MPI_IS, @ETH",
-"img": "https://pbs.twimg.com/profile_images/1933998069215039489/dNB4MFoq_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1933998069215039489/dNB4MFoq_400x400.jpg",
+"asof": "2026-12-31"
 },
 "9960452": {
 "name": "Jonathan Uesato",
@@ -30,7 +32,8 @@
 "likes": 1380,
 "joined": "Sat Oct 20 03:14:13 +0000 2018",
 "bio": "Researching robustness, verification, and worst-case performance for ML @ Deepmind. All opinions my own.",
-"img": "https://pbs.twimg.com/profile_images/1111333253942779904/ppKyiL0N_400x400.png"
+"img": "https://pbs.twimg.com/profile_images/1111333253942779904/ppKyiL0N_400x400.png",
+"asof": "2026-12-31"
 },
 "1978097132": {
 "name": "Kamal Ndousse",
@@ -41,7 +44,8 @@
 "likes": 6200,
 "joined": "Tue May 31 05:28:00 +0000 2011",
 "bio": "AI @AnthropicAI\nSocial learning enthusiast.\nOpinions and dumb jokes my own.",
-"img": "https://pbs.twimg.com/profile_images/1067128066265104384/sR9rgMO8_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1067128066265104384/sR9rgMO8_400x400.jpg",
+"asof": "2026-12-31"
 },
 "146614650": {
 "name": "Evan Hubinger",
@@ -52,18 +56,20 @@
 "likes": 33424,
 "joined": "Sat May 01 01:28:15 +0000 2010",
 "bio": "Alignment Science lead @AnthropicAI. Opinions my own. Previously: MIRI, OpenAI, Google, Yelp, Ripple. (he/him/his)",
-"noimg": true
+"noimg": true,
+"asof": "2026-12-31"
 },
 "30176974": {
 "name": "Stanislav Fort",
 "full": "Stanislav Fort",
 "handle": "stanislavfort",
-"followers": 17781,
+"followers": 17780,
 "posts": 3126,
 "likes": 28878,
 "joined": "Fri May 15 17:16:47 +0000 2009",
 "bio": "VP AI Security @cohere ⬅️ co-founder @AISLE_Inc | Stanford PhD in AI & Cambridge physics | ex-Anthropic + DeepMind | scientific progress + economic prosperity",
-"img": "https://pbs.twimg.com/profile_images/1986657231106985984/CG2a0tus_400x400.png"
+"img": "https://pbs.twimg.com/profile_images/1986657231106985984/CG2a0tus_400x400.png",
+"asof": "2026-12-31"
 },
 "39182747": {
 "name": "Danny Hernandez",
@@ -74,73 +80,80 @@
 "likes": 5082,
 "joined": "Sun Mar 27 20:39:34 +0000 2011",
 "bio": "Measuring and forecasting AI progress @AnthropicAI.",
-"img": "https://pbs.twimg.com/profile_images/1398315826613145600/QemoKxQN_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1398315826613145600/QemoKxQN_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2115193883": {
 "name": "Jack Clark",
 "full": "Jack Clark",
 "handle": "jackclarkSF",
-"followers": 170144,
+"followers": 170160,
 "posts": 32472,
 "likes": 35875,
 "joined": "Fri Oct 30 16:54:39 +0000 2009",
 "bio": "@AnthropicAI, writer @ Import AI.  \nPast: @openai, @business @theregister. \nNeural nets, distributed systems, weird futures.",
-"img": "https://pbs.twimg.com/profile_images/726446881547517952/ULhSTKxN_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/726446881547517952/ULhSTKxN_400x400.jpg",
+"asof": "2026-12-31"
 },
 "1583434563": {
 "name": "Jackson Kernion",
 "full": "Jackson Kernion",
 "handle": "JacksonKernion",
-"followers": 8708,
+"followers": 8709,
 "posts": 7361,
-"likes": 23282,
+"likes": 23281,
 "joined": "Thu Dec 10 03:30:41 +0000 2009",
 "bio": "Now: finetuning at @AnthropicAI. Before: MIT postdoc, UC Berkeley philosophy PhD. Built http://deductivelogic.org. Views my own.",
-"img": "https://pbs.twimg.com/profile_images/1678966582394109954/O9SlkeIo_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1678966582394109954/O9SlkeIo_400x400.jpg",
+"asof": "2026-12-31"
 },
 "31035595": {
 "name": "Tom B. Brown",
 "full": "Tom Brown",
 "handle": "NotTomBrown",
-"followers": 72382,
+"followers": 72390,
 "posts": 666,
 "likes": 5217,
 "joined": "Sat Jun 27 23:31:04 +0000 2009",
 "bio": "Co-founder and Chief Compute Officer @AnthropicAI",
-"img": "https://pbs.twimg.com/profile_images/1285266774267555840/LicLFbt3_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1285266774267555840/LicLFbt3_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2149890773": {
 "name": "Andy Jones",
 "full": "andy jones",
 "handle": "andy_l_jones",
-"followers": 28998,
+"followers": 29000,
 "posts": 2345,
 "likes": 1319,
 "joined": "Tue Oct 02 10:32:16 +0000 2012",
 "bio": "engineering & research at anthropic.\n\ni don't check twitter DMs. email me!",
-"img": "https://pbs.twimg.com/profile_images/1443344982346063872/shqMpAL-_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1443344982346063872/shqMpAL-_400x400.jpg",
+"asof": "2026-12-31"
 },
 "1799822": {
 "name": "Sam Bowman",
 "full": "Sam Bowman",
 "handle": "sleepinyourhat",
-"followers": 78149,
+"followers": 78155,
 "posts": 2897,
-"likes": 80434,
+"likes": 80443,
 "joined": "Tue Jul 19 18:19:52 +0000 2011",
 "bio": "AI safety at Anthropic. On leave from NYU. Views not employers'. No relation to @s8mb. Into @givingwhatwecan.",
-"img": "https://pbs.twimg.com/profile_images/1915807599867662336/rHHhdB___400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1915807599867662336/rHHhdB___400x400.jpg",
+"asof": "2026-12-31"
 },
 "2162194147": {
 "name": "Tristan Hume",
 "full": "Tristan Hume",
 "handle": "trishume",
-"followers": 9798,
+"followers": 9796,
 "posts": 1319,
 "likes": 2755,
 "joined": "Sat Mar 07 22:25:43 +0000 2009",
 "bio": "Performance optimization lead @AnthropicAI. Profiling, distributed systems, dev tools, interpretability. tristan@thume.ca",
-"img": "https://pbs.twimg.com/profile_images/1101630670848307200/d-W5Hk5o_400x400.png"
+"img": "https://pbs.twimg.com/profile_images/1101630670848307200/d-W5Hk5o_400x400.png",
+"asof": "2026-12-31"
 },
 "1704657": {
 "name": "D. Duvenaud",
@@ -151,29 +164,32 @@
 "likes": 78315,
 "joined": "Wed Jul 17 18:33:46 +0000 2013",
 "bio": "Machine learning prof @UofT.  Former team lead at Anthropic.  Working on generative models, inference, & latent structure.",
-"img": "https://pbs.twimg.com/profile_images/2104014495949492225/H8Ohatac_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/2104014495949492225/H8Ohatac_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2645384": {
 "name": "K. Kavukcuoglu",
 "full": "koray kavukcuoglu",
 "handle": "koraykv",
-"followers": 52100,
+"followers": 52104,
 "posts": 339,
 "likes": 552,
 "joined": "Tue Oct 30 18:38:01 +0000 2012",
 "bio": "SVP, Google DeepMind\nChief AI Architect, Google.",
-"img": "https://pbs.twimg.com/profile_images/1952910128388423681/lMRfGHmB_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1952910128388423681/lMRfGHmB_400x400.jpg",
+"asof": "2026-12-31"
 },
 "48987704": {
 "name": "D. Hassabis",
 "full": "Demis Hassabis",
 "handle": "demishassabis",
-"followers": 1998531,
+"followers": 1998577,
 "posts": 3475,
 "likes": 20192,
 "joined": "Tue Jun 04 15:50:11 +0000 2013",
 "bio": "Nobel Laureate. Co-Founder & Chair @GoogleDeepMind; Chief Scientist of Alphabet. Founder & CEO @IsomorphicLabs. Trying to understand the nature of reality...",
-"img": "https://pbs.twimg.com/profile_images/1990472620614053888/xrAu0wQL_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1990472620614053888/xrAu0wQL_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2319608": {
 "name": "A. Joulin",
@@ -184,29 +200,32 @@
 "likes": 3758,
 "joined": "Sat Feb 28 09:38:34 +0000 2009",
 "bio": "distinguished scientist, @googledeepmind. lead gemini compact models, including gemma.",
-"img": "https://pbs.twimg.com/profile_images/1555926229114621955/sNF2ka7d_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1555926229114621955/sNF2ka7d_400x400.jpg",
+"asof": "2026-12-31"
 },
 "1689108": {
 "name": "O. Vinyals",
 "full": "Oriol Vinyals",
 "handle": "OriolVinyalsML",
-"followers": 228055,
+"followers": 228056,
 "posts": 1493,
 "likes": 1657,
 "joined": "Fri Oct 16 21:59:52 +0000 2015",
 "bio": "Co-founder & CTO of Discovery Loop; Partner, 224 Ventures\n\nPast: Google DeepMind VP, Gemini TL (1.0 to 4.0), Alpha{Fold,Star,Code}, seq2seq, distillation",
-"img": "https://pbs.twimg.com/profile_images/677499217993007104/Uartsv8s_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/677499217993007104/Uartsv8s_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2315504": {
 "name": "R. Hadsell",
 "full": "raia hadsell",
 "handle": "RaiaHadsell",
-"followers": 11558,
+"followers": 11562,
 "posts": 265,
 "likes": 614,
 "joined": "Thu Mar 23 16:45:26 +0000 2017",
 "bio": "VP of Research @googledeepmind.",
-"img": "https://pbs.twimg.com/profile_images/864431541652307968/GG8YPLzr_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/864431541652307968/GG8YPLzr_400x400.jpg",
+"asof": "2026-12-31"
 },
 "27257992": {
 "name": "M. Blondel",
@@ -217,7 +236,8 @@
 "likes": 1978,
 "joined": "Sat Jun 13 01:07:47 +0000 2009",
 "bio": "Research scientist at Google DeepMind. Current research interests: differentiable programming, LLMs, Transformers.",
-"img": "https://pbs.twimg.com/profile_images/1666800313242898432/z5xoxK8K_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1666800313242898432/z5xoxK8K_400x400.jpg",
+"asof": "2026-12-31"
 },
 "34269227": {
 "name": "Jack W. Rae",
@@ -228,7 +248,8 @@
 "likes": 14956,
 "joined": "Sat Aug 02 08:16:38 +0000 2014",
 "bio": "Distinguished Scientist @ Meta \n\nLLMs (e.g. Gopher, Chinchilla, Gemini, Muse) \nCompression & RL ☯️ \nPast: Google, OpenAI, Quora",
-"img": "https://pbs.twimg.com/profile_images/1876144178809458688/YHobJbCS_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1876144178809458688/YHobJbCS_400x400.jpg",
+"asof": "2026-12-31"
 },
 "67311962": {
 "name": "Pranav Shyam",
@@ -239,40 +260,44 @@
 "likes": 33640,
 "joined": "Sun Oct 06 12:40:21 +0000 2013",
 "bio": "closing some tabs. ಕನ್ನಡಿಗ. past: generative models @openai, research scientist at google deepmind.",
-"noimg": true
+"noimg": true,
+"asof": "2026-12-31"
 },
 "148016269": {
 "name": "Sebastian Borgeaud",
 "full": "Sebastian Borgeaud",
 "handle": "borgeaud_s",
-"followers": 4132,
+"followers": 4131,
 "posts": 36,
 "likes": 226,
 "joined": "Mon Jul 27 08:43:47 +0000 2015",
 "bio": "Research Engineer @GoogleDeepMind\nLead for Gemini pre-training",
-"noimg": true
+"noimg": true,
+"asof": "2026-12-31"
 },
 "49959210": {
 "name": "J. Dean",
 "full": "Jeff Dean",
 "handle": "JeffDean",
-"followers": 560961,
+"followers": 560981,
 "posts": 9651,
 "likes": 46943,
 "joined": "Fri Sep 22 18:32:35 +0000 2017",
 "bio": "Co-founder & CEO of Discovery Loop. Former Chief Scientist, Google. Helped build many Google products, TPUs, Gemini, TensorFlow, MapReduce, Bigtable, ...",
-"img": "https://pbs.twimg.com/profile_images/935325968280907776/AcBo6zJc_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/935325968280907776/AcBo6zJc_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2256269": {
 "name": "Clément Farabet",
 "full": "Clement Farabet",
 "handle": "clmt",
-"followers": 21869,
+"followers": 21871,
 "posts": 2850,
 "likes": 8276,
 "joined": "Sun Dec 20 07:19:18 +0000 2009",
 "bio": "AI @ Google DeepMind (Gemini, Gemma & Beyond). Ex NVIDIA (self-driving cars), Twitter (founded Cortex), MadBits (founded+sold), NYU (http://torch.ch) 🇺🇸🇫🇷",
-"img": "https://pbs.twimg.com/profile_images/1956826105157218304/l5LJDegZ_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1956826105157218304/l5LJDegZ_400x400.jpg",
+"asof": "2026-12-31"
 },
 "1488785534": {
 "name": "Aviral Kumar",
@@ -283,7 +308,8 @@
 "likes": 1338,
 "joined": "Tue May 31 03:34:27 +0000 2016",
 "bio": "Assistant Professor of CS & ML at @CarnegieMellon. PhD from UC Berkeley.",
-"img": "https://pbs.twimg.com/profile_images/1600079481049214977/yjV8OUqn_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1600079481049214977/yjV8OUqn_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2745001": {
 "name": "A. Dragan",
@@ -294,29 +320,32 @@
 "likes": 384,
 "joined": "Wed Mar 28 02:37:15 +0000 2018",
 "bio": "Google DeepMind • AI safety & alignment • model behavior • associate professor @ UC Berkeley EECS",
-"img": "https://pbs.twimg.com/profile_images/1026125638149664769/mKpHuJIA_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1026125638149664769/mKpHuJIA_400x400.jpg",
+"asof": "2026-12-31"
 },
 "1737285": {
 "name": "Radu Soricut",
 "full": "Radu Soricut",
 "handle": "RSoricut",
-"followers": 313,
+"followers": 312,
 "posts": 25,
 "likes": 110,
 "joined": "Sat Jun 02 23:56:07 +0000 2018",
 "bio": "Distinguished Scientist at Google DeepMind. Gemini Multimodal Lead.  My own views here.",
-"img": "https://pbs.twimg.com/profile_images/1899237871912980480/Y554_O2V_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1899237871912980480/Y554_O2V_400x400.jpg",
+"asof": "2026-12-31"
 },
 "40627523": {
 "name": "Balaji Lakshminarayanan",
 "full": "Balaji Lakshminarayanan",
 "handle": "balajiln",
-"followers": 14793,
+"followers": 14792,
 "posts": 686,
 "likes": 1109,
 "joined": "Thu Mar 12 22:21:53 +0000 2009",
 "bio": "Principal Research Scientist at @DeepMind. Opinions my own.",
-"img": "https://pbs.twimg.com/profile_images/923795406244515840/OjwqxWdC_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/923795406244515840/OjwqxWdC_400x400.jpg",
+"asof": "2026-12-31"
 },
 "1801452": {
 "name": "D. Mcduff",
@@ -327,18 +356,20 @@
 "likes": 522,
 "joined": "Thu Mar 03 17:19:56 +0000 2011",
 "bio": "AI Researcher - Google, RAIL Co-Founder, Microsoft, WIRED Fellow, Cambridge Uni., MIT Media Lab, Affectiva.",
-"img": "https://pbs.twimg.com/profile_images/589488837354774528/VTaKwPm7_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/589488837354774528/VTaKwPm7_400x400.jpg",
+"asof": "2026-12-31"
 },
 "1691713": {
 "name": "H. Zen",
 "full": "Heiga Zen (全 炳河)",
 "handle": "heiga_zen",
-"followers": 11898,
+"followers": 11901,
 "posts": 8516,
 "likes": 48402,
 "joined": "Fri Aug 26 15:03:54 +0000 2016",
 "bio": "Principal Scientist (Director) @GoogleDeepMind / GDM東京拠点リード．波瀬小⇒一志中⇒鈴鹿高専⇒名工大 (1年間🇺🇸IBMワトソン研インターン)⇒🇬🇧東芝欧州研⇒Google (🇬🇧Speech⇒🇯🇵Brain) ⇒🇯🇵GoogleDeepMind",
-"img": "https://pbs.twimg.com/profile_images/2133515010680979456/gCpG3XUY_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/2133515010680979456/gCpG3XUY_400x400.jpg",
+"asof": "2026-12-31"
 },
 "3007442": {
 "name": "Behnam Neyshabur",
@@ -349,7 +380,8 @@
 "likes": 1450,
 "joined": "Tue May 20 00:02:20 +0000 2014",
 "bio": "Co-Founder & CEO @mirendil 💼 Past: co-led Discovery team @AnthropicAI & Blueshift team @GoogleDeepMind 🎒Traveling & Backpacking",
-"img": "https://pbs.twimg.com/profile_images/1136894710293774336/RN2vpcX0_400x400.png"
+"img": "https://pbs.twimg.com/profile_images/1136894710293774336/RN2vpcX0_400x400.png",
+"asof": "2026-12-31"
 },
 "2072676": {
 "name": "Arvind Neelakantan",
@@ -360,7 +392,8 @@
 "likes": 5670,
 "joined": "Wed Jan 18 02:51:00 +0000 2012",
 "bio": "Research Scientist, @GoogleDeepMind\nPast: @AIatMeta | @OpenAI | @Google Brain \nPhD @UMassAmherst",
-"img": "https://pbs.twimg.com/profile_images/2137487688110575616/lpTBclsr_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/2137487688110575616/lpTBclsr_400x400.jpg",
+"asof": "2026-12-31"
 },
 "35099444": {
 "name": "A. Guez",
@@ -371,7 +404,8 @@
 "likes": 2,
 "joined": "Sun Jan 23 00:57:38 +0000 2022",
 "bio": "Periodic Labs; past: Google DeepMind",
-"img": "https://pbs.twimg.com/profile_images/2099648415663554560/u2qaZwCJ_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/2099648415663554560/u2qaZwCJ_400x400.jpg",
+"asof": "2026-12-31"
 },
 "47407464": {
 "name": "H. Michalewski",
@@ -382,7 +416,8 @@
 "likes": 42,
 "joined": "Fri Jul 24 11:29:57 +0000 2009",
 "bio": "Senior Staff Research Scientist @GoogleDeepMind. AlphaProof, Gemini, PaLM, Minerva. Maths → ML: reasoning, theorem proving, program synthesis.",
-"img": "https://pbs.twimg.com/profile_images/1667497401937014784/L8UfP-WP_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1667497401937014784/L8UfP-WP_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2519247661": {
 "name": "Naman Goyal",
@@ -393,7 +428,8 @@
 "likes": 3684,
 "joined": "Sun Nov 11 12:10:24 +0000 2012",
 "bio": "Research @thinkymachines, previously pretraining LLAMA at GenAI Meta",
-"img": "https://pbs.twimg.com/profile_images/1523794321488719872/0E8xgMY3_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1523794321488719872/0E8xgMY3_400x400.jpg",
+"asof": "2026-12-31"
 },
 "1936951": {
 "name": "Olivier Bachem",
@@ -404,7 +440,8 @@
 "likes": 1046,
 "joined": "Mon Mar 11 11:14:08 +0000 2013",
 "bio": "Senior Director, Research Scientist at @GoogleDeepMind where I co-lead Gemma",
-"img": "https://pbs.twimg.com/profile_images/1930884682540781568/JWoRO1Mi_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1930884682540781568/JWoRO1Mi_400x400.jpg",
+"asof": "2026-12-31"
 },
 "1697494": {
 "name": "I. Shafran",
@@ -415,7 +452,8 @@
 "likes": 53,
 "joined": "Sun Dec 17 00:36:53 +0000 2023",
 "bio": "Research Scientist, Google DeepMind",
-"img": "https://pbs.twimg.com/profile_images/1738080798836969472/wlss65Rs_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1738080798836969472/wlss65Rs_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2058362": {
 "name": "J. Gilmer",
@@ -426,7 +464,8 @@
 "likes": 38,
 "joined": "Thu Jun 12 02:15:07 +0000 2014",
 "bio": "Research Scientist at Google Brain.",
-"img": "https://pbs.twimg.com/profile_images/951204812032425984/Y1T4ppOU_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/951204812032425984/Y1T4ppOU_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2113243762": {
 "name": "Hugo Touvron",
@@ -437,7 +476,8 @@
 "likes": 319,
 "joined": "Sat Jan 11 18:18:53 +0000 2020",
 "bio": "Research Scientist at Meta AI",
-"img": "https://pbs.twimg.com/profile_images/1216062741557010432/bELabFK7_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1216062741557010432/bELabFK7_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2068070": {
 "name": "Sergey Edunov",
@@ -448,7 +488,8 @@
 "likes": 155,
 "joined": "Wed Mar 17 09:48:20 +0000 2010",
 "bio": "CTO @ Genesis Molecular AI. \nEx: AI Research Director @ Meta (FAIR, GenAI, MSL)",
-"img": "https://pbs.twimg.com/profile_images/1304180511489904642/msO3JfaN_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1304180511489904642/msO3JfaN_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2072010": {
 "name": "Madian Khabsa",
@@ -459,7 +500,8 @@
 "likes": 284,
 "joined": "Mon Jul 06 21:17:43 +0000 2009",
 "bio": "LLMs at @MetaAI",
-"img": "https://pbs.twimg.com/profile_images/1273088523017453570/R8Q-ILaU_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1273088523017453570/R8Q-ILaU_400x400.jpg",
+"asof": "2026-12-31"
 },
 "39980906": {
 "name": "Todor Mihaylov",
@@ -470,7 +512,8 @@
 "likes": 2557,
 "joined": "Thu Nov 11 09:56:24 +0000 2010",
 "bio": "Research Scientist, Llama 2/3/4, Muse pre-training data at @MetaAI",
-"img": "https://pbs.twimg.com/profile_images/1029847543079993346/eVT8N0Ew_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1029847543079993346/eVT8N0Ew_400x400.jpg",
+"asof": "2026-12-31"
 },
 "46617804": {
 "name": "Sharan Narang",
@@ -481,7 +524,8 @@
 "likes": 491,
 "joined": "Fri May 06 21:51:24 +0000 2011",
 "bio": "Foundation and World models @ Waymo | ex Llama pretraining lead | ex @Google (PaLM lead, T5), ex @Baidu (Deep Speech 2, Sparse Neural Networks), ex @Nvidia",
-"img": "https://pbs.twimg.com/profile_images/1511211075894620162/HC2yAjH0_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1511211075894620162/HC2yAjH0_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2322150": {
 "name": "Christoph Feichtenhofer",
@@ -492,29 +536,32 @@
 "likes": 14,
 "joined": "Sun Dec 09 19:36:31 +0000 2012",
 "bio": "Research Scientist @MetaAI",
-"img": "https://pbs.twimg.com/profile_images/1955439917024280576/8RTePCrQ_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1955439917024280576/8RTePCrQ_400x400.jpg",
+"asof": "2026-12-31"
 },
 "153432684": {
 "name": "D. Parikh",
 "full": "Devi Parikh",
 "handle": "deviparikh",
-"followers": 27974,
+"followers": 27975,
 "posts": 4708,
 "likes": 7879,
 "joined": "Mon Jun 08 21:24:07 +0000 2009",
 "bio": "Co-CEO, Yutori. Previously: Senior Director, GenAI & FAIR at Meta, Associate Professor at Georgia Tech.",
-"img": "https://pbs.twimg.com/profile_images/1696679802085023744/K9F2sxJv_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1696679802085023744/K9F2sxJv_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2127604": {
 "name": "S. Chintala",
 "full": "Soumith Chintala",
 "handle": "soumithchintala",
-"followers": 344876,
-"posts": 4155,
-"likes": 4087,
+"followers": 344888,
+"posts": 4156,
+"likes": 4088,
 "joined": "Wed Sep 02 00:23:57 +0000 2009",
 "bio": "Building new things @thinkymachines.  Also dabble in robotics at NYU.  Cofounded @PyTorch. AI is delicious when it is accessible and open-source.",
-"img": "https://pbs.twimg.com/profile_images/959995586689691648/DAFep10r_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/959995586689691648/DAFep10r_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2530311": {
 "name": "Shang-Wen Li",
@@ -525,29 +572,32 @@
 "likes": 1687,
 "joined": "Tue May 04 18:32:46 +0000 2021",
 "bio": "Research Scientist at Nvidia Cosmos; #AI, #NLProc & #speech processing; Past: Meta FAIR & PhD @MIT_CSAIL; Views my own",
-"img": "https://pbs.twimg.com/profile_images/1389652802838933507/nQX-UoEd_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1389652802838933507/nQX-UoEd_400x400.jpg",
+"asof": "2026-12-31"
 },
 "1806291": {
 "name": "Michal Valko",
 "full": "Michal Valko 马悯伽",
 "handle": "misovalko",
-"followers": 9720,
+"followers": 9721,
 "posts": 3922,
-"likes": 11429,
+"likes": 11428,
 "joined": "Wed Apr 09 22:16:09 +0000 2008",
 "bio": "Founding Researcher @ Isara Labs & Inria & MVA. Ex: Llama @AIatMeta; Gemini & BYOL @GoogleDeepMind. LLMs, RL, alignment. ELLIS Fellow",
-"img": "https://pbs.twimg.com/profile_images/471348695/michal_valko_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/471348695/michal_valko_400x400.jpg",
+"asof": "2026-12-31"
 },
 "1830914": {
 "name": "Guillaume Lample",
 "full": "Guillaume Lample @ NeurIPS 2024",
 "handle": "GuillaumeLample",
-"followers": 53588,
+"followers": 53589,
 "posts": 690,
 "likes": 7157,
 "joined": "Tue Dec 06 08:52:18 +0000 2016",
 "bio": "Cofounder & Chief Scientist http://Mistral.ai (@MistralAI). Working on LLMs. Ex @MetaAI | PhD @Sorbonne_Univ_ | MSc @CarnegieMellon | X11 @Polytechnique",
-"img": "https://pbs.twimg.com/profile_images/1204529916026458112/_kcTUp8s_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1204529916026458112/_kcTUp8s_400x400.jpg",
+"asof": "2026-12-31"
 },
 "3102850": {
 "name": "Rohit Girdhar",
@@ -558,18 +608,20 @@
 "likes": 745,
 "joined": "Sun Sep 30 00:36:00 +0000 2018",
 "bio": "AI researcher @amilabs, ex @meta MSL / GenAI / FAIR, @GoogleDeepMind, @adobe, @CarnegieMellon, @iiit_hyderabad",
-"img": "https://pbs.twimg.com/profile_images/1406059351261974531/8E5-ZA4q_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1406059351261974531/8E5-ZA4q_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2990741": {
 "name": "Jan Leike",
 "full": "Jan Leike",
 "handle": "janleike",
-"followers": 150577,
+"followers": 150580,
 "posts": 820,
 "likes": 3876,
 "joined": "Thu Mar 17 23:36:53 +0000 2016",
 "bio": "AI research @AnthropicAI. Previously OpenAI & DeepMind.\nOptimizing for a post-AGI future where humanity flourishes.\nOpinions aren't my employer's.",
-"img": "https://pbs.twimg.com/profile_images/1077523091700502528/2YCa_F4o_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1077523091700502528/2YCa_F4o_400x400.jpg",
+"asof": "2026-12-31"
 },
 "28554843": {
 "name": "Vedanuj Goswami",
@@ -580,7 +632,8 @@
 "likes": 2996,
 "joined": "Mon Oct 10 12:48:11 +0000 2016",
 "bio": "Researcher TBD Lab, @ Meta MSL",
-"img": "https://pbs.twimg.com/profile_images/1079589121222307840/HZUt3D20_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1079589121222307840/HZUt3D20_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2350392466": {
 "name": "Z. DeVito",
@@ -591,18 +644,20 @@
 "likes": 2,
 "joined": "Mon Jun 27 17:38:34 +0000 2022",
 "bio": "PyTorch Core Developer and researcher at FAIR. I work on Tensor programming models.",
-"img": "https://pbs.twimg.com/profile_images/1541478937754075137/yE0kGHEg_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1541478937754075137/yE0kGHEg_400x400.jpg",
+"asof": "2026-12-31"
 },
 "46521757": {
 "name": "Xing-Chao Liu",
 "full": "Xingchao Liu",
 "handle": "XingchaoL",
-"followers": 5665,
+"followers": 5664,
 "posts": 72,
 "likes": 775,
 "joined": "Tue Dec 07 14:34:20 +0000 2021",
 "bio": "Researcher on machine learning and multimodal AI @deepseek_ai | PhD from @UTCompSci | Fun-Seeker 乐子人",
-"img": "https://pbs.twimg.com/profile_images/1856725670312943616/0xBkewTY_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1856725670312943616/0xBkewTY_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2335511292": {
 "name": "Yu Wu",
@@ -613,7 +668,8 @@
 "likes": 211,
 "joined": "Wed Oct 27 06:51:10 +0000 2021",
 "bio": "Technical Staff @DeepSeek_ai",
-"noimg": true
+"noimg": true,
+"asof": "2026-12-31"
 },
 "40055795": {
 "name": "Vedant Misra",
@@ -621,10 +677,11 @@
 "handle": "vedantmisra",
 "followers": 14588,
 "posts": 660,
-"likes": 7055,
+"likes": 7059,
 "joined": "Wed Sep 23 03:50:39 +0000 2009",
 "bio": "ASI @DeepMind | @OpenAI (Reasoning / Algorithms Lead) | @HubSpot (ML Labs) | Founder/CEO Kemvi (acq HubSpot) | Physics @Columbia | Husband and Dad",
-"img": "https://pbs.twimg.com/profile_images/2015559364665602048/Qggp847F_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/2015559364665602048/Qggp847F_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2116473": {
 "name": "Shruti Bhosale",
@@ -635,18 +692,20 @@
 "likes": 414,
 "joined": "Sun Sep 25 16:45:18 +0000 2016",
 "bio": "Research Engineer, Llama @ Meta",
-"img": "https://pbs.twimg.com/profile_images/1238539277664784384/i6A9BjJw_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1238539277664784384/i6A9BjJw_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2073456043": {
 "name": "Thomas Scialom",
 "full": "Thomas Scialom",
 "handle": "ThomasScialom",
-"followers": 8477,
+"followers": 8478,
 "posts": 1674,
 "likes": 2366,
 "joined": "Mon Dec 18 09:55:27 +0000 2017",
 "bio": "AI Research @Muse @Meta Superintelligence Labs. \nBuilt post-training from scratch led Llama 2 & 3; pioneered agents (Toolformer, GAIA) and now focus on Muse.",
-"img": "https://pbs.twimg.com/profile_images/942697848210120704/0AgZtq_o_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/942697848210120704/0AgZtq_o_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2247821453": {
 "name": "Shuai Bai",
@@ -657,7 +716,8 @@
 "likes": 951,
 "joined": "Sun Jan 28 10:13:38 +0000 2024",
 "bio": "Two AIs in my name. One intelligence across two worlds. 🤖\nPreviously led Qwen-VL & Visual Intelligence",
-"img": "https://pbs.twimg.com/profile_images/2060920361055879168/jtjk--J__400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/2060920361055879168/jtjk--J__400x400.jpg",
+"asof": "2026-12-31"
 },
 "2248072386": {
 "name": "Zeyu Cui",
@@ -668,18 +728,20 @@
 "likes": 1,
 "joined": "Thu Oct 13 13:19:12 +0000 2022",
 "bio": "The main 🤡 of Qwen Coder Series. Training LLM and myself.",
-"noimg": true
+"noimg": true,
+"asof": "2026-12-31"
 },
 "2321578848": {
 "name": "Bin-Yuan Hui",
 "full": "Binyuan Hui",
 "handle": "huybery",
-"followers": 43364,
+"followers": 43365,
 "posts": 1309,
 "likes": 2141,
 "joined": "Thu May 23 21:54:50 +0000 2019",
 "bio": "Formerly @Alibaba_Qwen | Coding agent is the path to AGI.",
-"img": "https://pbs.twimg.com/profile_images/2018725432041091075/WQjteJqN_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/2018725432041091075/WQjteJqN_400x400.jpg",
+"asof": "2026-12-31"
 },
 "1797090": {
 "name": "Zhibin Gou",
@@ -690,18 +752,20 @@
 "likes": 88,
 "joined": "Fri May 17 13:49:52 +0000 2019",
 "bio": "Researcher @deepseek_ai | M.S. @thu\nRecent: DeepSeek-R1/V3/V4/V4.1 series, ToRA, CRITIC.\nOpinions are my own.",
-"noimg": true
+"noimg": true,
+"asof": "2026-12-31"
 },
 "151471590": {
 "name": "Binyuan Hui",
 "full": "Binyuan Hui",
 "handle": "huybery",
-"followers": 43364,
+"followers": 43365,
 "posts": 1309,
 "likes": 2141,
 "joined": "Thu May 23 21:54:50 +0000 2019",
 "bio": "Formerly @Alibaba_Qwen | Coding agent is the path to AGI.",
-"img": "https://pbs.twimg.com/profile_images/2018725432041091075/WQjteJqN_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/2018725432041091075/WQjteJqN_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2278834796": {
 "name": "Daya Guo",
@@ -712,84 +776,92 @@
 "likes": 10,
 "joined": "Thu Nov 02 13:46:52 +0000 2023",
 "bio": "AI researcher. Interested in reasoning ability of LLMs. The long-term research goal is to develop artificial general intelligence. Previously @deepseek_ai",
-"img": "https://pbs.twimg.com/profile_images/1794434607594835968/bx4NG5CH_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1794434607594835968/bx4NG5CH_400x400.jpg",
+"asof": "2026-12-31"
 },
 "146452866": {
 "name": "Chujie Zheng",
 "full": "Chujie Zheng",
 "handle": "ChujieZheng",
-"followers": 15563,
+"followers": 15565,
 "posts": 804,
 "likes": 2056,
 "joined": "Sat Feb 17 16:32:25 +0000 2018",
 "bio": "Researcher @Alibaba_Qwen | Opinions are my own",
-"img": "https://pbs.twimg.com/profile_images/2057503360325218304/DUEpoPiy_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/2057503360325218304/DUEpoPiy_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2065151121": {
 "name": "G. Brockman",
 "full": "Greg Brockman",
 "handle": "gdb",
-"followers": 1137757,
+"followers": 1137791,
 "posts": 6670,
 "likes": 3339,
 "joined": "Fri Jul 02 19:38:09 +0000 2010",
 "bio": "President & Co-Founder @OpenAI",
-"img": "https://pbs.twimg.com/profile_images/1347621377503711233/bHg3ipfD_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1347621377503711233/bHg3ipfD_400x400.jpg",
+"asof": "2026-12-31"
 },
 "1701686": {
 "name": "I. Sutskever",
 "full": "Ilya Sutskever",
 "handle": "ilyasut",
-"followers": 954151,
+"followers": 954161,
 "posts": 1202,
 "likes": 4261,
 "joined": "Sun Sep 01 19:32:15 +0000 2013",
 "bio": "SSI @SSI",
-"img": "https://pbs.twimg.com/profile_images/1961115716889030656/We74zmE-_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1961115716889030656/We74zmE-_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2713380": {
 "name": "J. Pachocki",
 "full": "Jakub Pachocki",
 "handle": "merettm",
-"followers": 117852,
+"followers": 117857,
 "posts": 60,
 "likes": 35,
 "joined": "Wed Aug 22 23:16:40 +0000 2018",
 "bio": "OpenAI",
-"img": "https://pbs.twimg.com/profile_images/1032407242727809025/AJpM67Ve_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1032407242727809025/AJpM67Ve_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2563432": {
 "name": "W. Zaremba",
 "full": "Wojciech Zaremba",
 "handle": "woj_zaremba",
-"followers": 178624,
+"followers": 178635,
 "posts": 829,
 "likes": 2982,
 "joined": "Sat Mar 24 23:22:45 +0000 2018",
 "bio": "AI resilience at OpenAI Foundation\n\nCo-Founder of OpenAI\n\nhttps://woj.world",
-"img": "https://pbs.twimg.com/profile_images/1458585929455525890/vVovOt1S_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1458585929455525890/vVovOt1S_400x400.jpg",
+"asof": "2026-12-31"
 },
 "143826246": {
 "name": "A. Ma̧dry",
 "full": "Aleksander Madry",
 "handle": "aleks_madry",
-"followers": 46324,
+"followers": 46326,
 "posts": 961,
 "likes": 1216,
 "joined": "Wed Jul 05 08:09:59 +0000 2017",
 "bio": "OpenAI and MIT faculty (on leave)",
-"img": "https://pbs.twimg.com/profile_images/882522297621504000/KblVGr8r_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/882522297621504000/KblVGr8r_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2275251620": {
 "name": "Mo Bavarian",
 "full": "Mo Bavarian",
 "handle": "mobav0",
-"followers": 22694,
+"followers": 22696,
 "posts": 1237,
 "likes": 5125,
 "joined": "Fri Oct 07 16:53:10 +0000 2016",
 "bio": "Scaling up RL at OpenAI 🍓 Optimization and long context research before. Math PhD, MIT.",
-"img": "https://pbs.twimg.com/profile_images/1772135936509476864/ZyTNbt79_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1772135936509476864/ZyTNbt79_400x400.jpg",
+"asof": "2026-12-31"
 },
 "1697211": {
 "name": "Boaz Barak",
@@ -800,29 +872,32 @@
 "likes": 15699,
 "joined": "Thu Jan 16 02:02:55 +0000 2020",
 "bio": "Computer Scientist. See also http://windowsontheory.org .\n@harvard @openai opinions my own.",
-"noimg": true
+"noimg": true,
+"asof": "2026-12-31"
 },
 "2930640": {
 "name": "Peter Welinder",
 "full": "Peter Welinder",
 "handle": "npew",
-"followers": 49722,
+"followers": 49740,
 "posts": 2462,
 "likes": 5719,
 "joined": "Sun Apr 18 02:52:26 +0000 2010",
 "bio": "Hardware, Product, Research @OpenAI",
-"img": "https://pbs.twimg.com/profile_images/1527047003984629761/6ZfqcDtO_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1527047003984629761/6ZfqcDtO_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2368067": {
 "name": "Barret Zoph",
 "full": "Barret Zoph",
 "handle": "barret_zoph",
-"followers": 29433,
+"followers": 29434,
 "posts": 298,
 "likes": 2595,
 "joined": "Sun Nov 06 02:25:34 +0000 2016",
 "bio": "VP Research GoogleDeepmind\n\nPast: \n- VP & GM Enterprise (@openai)\n- CTO & Co-Founder TML (@thinkymachines)\n- VP Research, Post-Training (@openai)",
-"img": "https://pbs.twimg.com/profile_images/1118378841368604673/ygRfNGG3_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1118378841368604673/ygRfNGG3_400x400.jpg",
+"asof": "2026-12-31"
 },
 "7624658": {
 "name": "Ofir Nachum",
@@ -833,7 +908,8 @@
 "likes": 298,
 "joined": "Fri Sep 21 17:53:39 +0000 2012",
 "bio": "Research at @OpenAI. Previously at @GoogleAI on the Brain Team. Doing work on #ReinforcementLearning and #MachineLearning",
-"noimg": true
+"noimg": true,
+"asof": "2026-12-31"
 },
 "2852106": {
 "name": "Shibani Santurkar",
@@ -844,7 +920,8 @@
 "likes": 1328,
 "joined": "Thu Sep 04 07:59:16 +0000 2014",
 "bio": "@OpenAI",
-"img": "https://pbs.twimg.com/profile_images/1126884341110509568/tHtoa1BI_400x400.png"
+"img": "https://pbs.twimg.com/profile_images/1126884341110509568/tHtoa1BI_400x400.png",
+"asof": "2026-12-31"
 },
 "153387869": {
 "name": "Chelsea Voss",
@@ -855,7 +932,8 @@
 "likes": 93315,
 "joined": "Thu Aug 15 17:26:11 +0000 2013",
 "bio": "engineeress ✨ fmr member of technical staff @openai // ilu @martinshkreli // prev @pilothq, @sendwaveapp, @khanacademy, @MIT, IOL, 2x IBO",
-"noimg": true
+"noimg": true,
+"asof": "2026-12-31"
 },
 "2051714782": {
 "name": "Pamela Mishkin",
@@ -866,7 +944,8 @@
 "likes": 2294,
 "joined": "Mon Nov 20 07:57:56 +0000 2023",
 "bio": "genetically predisposed to concern. prev: econ research, multimodal safety @openai.",
-"img": "https://pbs.twimg.com/profile_images/2107119161424203776/7BS06lim_400x400.png"
+"img": "https://pbs.twimg.com/profile_images/2107119161424203776/7BS06lim_400x400.png",
+"asof": "2026-12-31"
 },
 "2108828435": {
 "name": "Mark Chen",
@@ -877,95 +956,104 @@
 "likes": 2407,
 "joined": "Wed Jun 17 18:50:59 +0000 2020",
 "bio": "Chief Research Officer at @OpenAI. Coach for the USA IOI Team.",
-"img": "https://pbs.twimg.com/profile_images/1273327644436656129/uYf1oNS5_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1273327644436656129/uYf1oNS5_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2698777": {
 "name": "D. Amodei",
 "full": "Dario Amodei",
 "handle": "DarioAmodei",
-"followers": 1014645,
+"followers": 1015009,
 "posts": 34,
 "likes": 17,
 "joined": "Mon Jun 12 04:49:35 +0000 2017",
 "bio": "Anthropic CEO. http://darioamodei.com",
-"img": "https://pbs.twimg.com/profile_images/2015835742577012736/uOwdzrEz_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/2015835742577012736/uOwdzrEz_400x400.jpg",
+"asof": "2026-12-31"
 },
 "52238703": {
 "name": "Sam McCandlish",
 "full": "Sam McCandlish",
 "handle": "Sam_McCandlish",
-"followers": 63271,
+"followers": 63275,
 "posts": 17,
 "likes": 12,
 "joined": "Thu Nov 05 18:51:04 +0000 2026",
 "bio": "Responsible Scaling Officer / Co-Founder @AnthropicAI",
-"img": "https://pbs.twimg.com/profile_images/2118416035359641600/XUNoqiP-_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/2118416035359641600/XUNoqiP-_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2053807409": {
 "name": "Jared Kaplan",
 "full": "Jared Kaplan",
 "handle": "jareddk",
-"followers": 30581,
+"followers": 30587,
 "posts": 9,
 "likes": 5,
 "joined": "Fri Jan 09 00:50:06 +0000 2009",
 "bio": "Chief Science Officer & Co-Founder @AnthropicAI",
-"img": "https://pbs.twimg.com/profile_images/2133295795109871616/11yusLOY_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/2133295795109871616/11yusLOY_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2287268442": {
 "name": "C. Olah",
 "full": "Chris Olah",
 "handle": "ch402",
-"followers": 177652,
+"followers": 177654,
 "posts": 5466,
 "likes": 12083,
 "joined": "Mon Jun 07 23:08:04 +0000 2010",
 "bio": "Reverse engineering neural networks at @AnthropicAI. Previously @distillpub, OpenAI Clarity Team, Google Brain. Personal account.",
-"img": "https://pbs.twimg.com/profile_images/1422800200146378753/TdaSuRIB_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1422800200146378753/TdaSuRIB_400x400.jpg",
+"asof": "2026-12-31"
 },
 "119609682": {
 "name": "Amanda Askell",
 "full": "Amanda Askell",
 "handle": "AmandaAskell",
-"followers": 121152,
+"followers": 121160,
 "posts": 5282,
 "likes": 9590,
 "joined": "Thu Jul 21 17:39:06 +0000 2016",
 "bio": "Philosopher & ethicist trying to make AI be good @AnthropicAI.\nPersonal account. All opinions come from my training data.",
-"img": "https://pbs.twimg.com/profile_images/1808357270516125696/-s0TTWR8_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1808357270516125696/-s0TTWR8_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2061321863": {
 "name": "Catherine Olsson",
 "full": "Catherine Olsson",
 "handle": "catherineols",
-"followers": 23347,
+"followers": 23348,
 "posts": 3560,
 "likes": 13379,
 "joined": "Sat May 29 19:48:58 +0000 2010",
 "bio": "special projects on the people team @AnthropicAI, views are my own\nprev: RE on interp, character, tools\nprev prev: @open_phil @googlebrain @openai (@microcovid)",
-"img": "https://pbs.twimg.com/profile_images/1557826463281295360/7NIHBVko_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1557826463281295360/7NIHBVko_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2117706920": {
 "name": "Nicholas Joseph",
 "full": "Nicholas Joseph",
 "handle": "nickevanjoseph",
-"followers": 8463,
+"followers": 8464,
 "posts": 45,
 "likes": 757,
 "joined": "Mon Oct 21 17:14:49 +0000 2013",
 "bio": "Pretraining @AnthropicAI, formerly safety @OpenAI",
-"img": "https://pbs.twimg.com/profile_images/1764894335211048960/reoBCz13_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1764894335211048960/reoBCz13_400x400.jpg",
+"asof": "2026-12-31"
 },
 "47971768": {
 "name": "John D. Schulman",
 "full": "John Schulman",
 "handle": "johnschulman2",
-"followers": 87733,
+"followers": 87738,
 "posts": 263,
 "likes": 7278,
 "joined": "Sun May 02 22:05:23 +0000 2021",
 "bio": "@thinkymachines. Interested in reinforcement learning, alignment, birds, jazz music",
-"img": "https://pbs.twimg.com/profile_images/1389000537195040770/DzWPljT-_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1389000537195040770/DzWPljT-_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2542999": {
 "name": "T. Lillicrap",
@@ -975,7 +1063,8 @@
 "posts": 0,
 "likes": 166,
 "joined": "Tue Oct 30 22:28:09 +0000 2018",
-"bio": "Artificial Intelliegence & Neuroscience\nResearch Scientist @ DeepMind & UCL"
+"bio": "Artificial Intelliegence & Neuroscience\nResearch Scientist @ DeepMind & UCL",
+"asof": "2026-12-31"
 },
 "48647153": {
 "name": "Roberta Raileanu",
@@ -986,7 +1075,8 @@
 "likes": 5725,
 "joined": "Sun Apr 28 16:43:40 +0000 2013",
 "bio": "Open-Endedness Team Lead and Senior Staff Research Scientist @GoogleDeepMind. Adjunct Faculty @bold_lab_ai. ex @Meta | @NYU | @Princeton | IPhO | IOAA.",
-"img": "https://pbs.twimg.com/profile_images/1929801585216942080/NqtCnQ6j_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1929801585216942080/NqtCnQ6j_400x400.jpg",
+"asof": "2026-12-31"
 },
 "114952298": {
 "name": "Marie-Anne Lachaux",
@@ -997,7 +1087,8 @@
 "likes": 58,
 "joined": "Mon Jun 08 09:57:32 +0000 2020",
 "bio": "Researcher at @MistralAI ex @MetaAI",
-"img": "https://pbs.twimg.com/profile_images/1269935161464033280/_ZuPBHPu_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1269935161464033280/_ZuPBHPu_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2279107352": {
 "name": "Zhen-Da Xie",
@@ -1008,7 +1099,8 @@
 "likes": 35,
 "joined": "Fri Jul 07 10:58:59 +0000 2023",
 "bio": "Researcher @ DeepSeek AI // Pre-training and Scaling of Foundation Models",
-"noimg": true
+"noimg": true,
+"asof": "2026-12-31"
 },
 "2278389597": {
 "name": "Cheng-Gang Zhao",
@@ -1019,7 +1111,8 @@
 "likes": 57,
 "joined": "Wed Aug 03 09:11:27 +0000 2022",
 "bio": "@deepseek_ai infra",
-"noimg": true
+"noimg": true,
+"asof": "2026-12-31"
 },
 "2114128654": {
 "name": "Hongyi Yuan",
@@ -1030,18 +1123,20 @@
 "likes": 255,
 "joined": "Sun Feb 03 14:00:34 +0000 2019",
 "bio": "A spectre of absurdism. Researcher at ByteDance Seed. Previously mathematical reasoning, general post-training, biomedical informatics at HMS, Qwen, and THU.",
-"img": "https://pbs.twimg.com/profile_images/1693520051973062656/YfLDFsp-_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1693520051973062656/YfLDFsp-_400x400.jpg",
+"asof": "2026-12-31"
 },
 "1803520": {
 "name": "L. van der Maaten",
 "full": "Laurens van der Maaten",
 "handle": "lvdmaaten",
-"followers": 4353,
+"followers": 4352,
 "posts": 59,
 "likes": 1497,
 "joined": "Mon Jul 16 13:28:02 +0000 2018",
 "bio": "Member of Technical Staff at Anthropic. Ex-Meta. t-SNE. Llama 3. DenseNet. Web-scale weakly supervised vision. CrypTen.",
-"img": "https://pbs.twimg.com/profile_images/1708608927665954816/MkX54G7Q_400x400.jpg"
+"img": "https://pbs.twimg.com/profile_images/1708608927665954816/MkX54G7Q_400x400.jpg",
+"asof": "2026-12-31"
 },
 "2149054292": {
 "name": "Christina Kim",
@@ -1071,7 +1166,7 @@
 "name": "Sheng-Jia Zhao",
 "full": "Shengjia Zhao",
 "handle": "shengjia_zhao",
-"followers": 53935,
+"followers": 53936,
 "posts": 341,
 "likes": 391,
 "joined": "Tue Nov 01 03:08:49 +0000 2016",
@@ -1083,9 +1178,9 @@
 "name": "Michelle Pokrass",
 "full": "Michelle Pokrass",
 "handle": "michpokrass",
-"followers": 16629,
+"followers": 16628,
 "posts": 624,
-"likes": 28385,
+"likes": 28388,
 "joined": "Sun Apr 04 17:43:49 +0000 2010",
 "bio": "shipping at openai",
 "asof": "2026-12-31",
@@ -1119,9 +1214,9 @@
 "name": "Sherwin Wu",
 "full": "Sherwin Wu",
 "handle": "sherwinwu",
-"followers": 33106,
+"followers": 33107,
 "posts": 1729,
-"likes": 19724,
+"likes": 19728,
 "joined": "Wed Jan 02 19:31:20 +0000 2008",
 "bio": "@OpenAI",
 "asof": "2026-12-31",
@@ -1131,7 +1226,7 @@
 "name": "Thomas Degry",
 "full": "Thomas Degry",
 "handle": "thomasdegry",
-"followers": 3897,
+"followers": 3896,
 "posts": 13690,
 "likes": 8058,
 "joined": "Sat May 29 15:14:27 +0000 2010",
@@ -1215,7 +1310,7 @@
 "name": "Mira Murati",
 "full": "Mira Murati",
 "handle": "miramurati",
-"followers": 1043651,
+"followers": 1043667,
 "posts": 463,
 "likes": 2563,
 "joined": "Wed Aug 18 21:43:38 +0000 2010",
@@ -1312,7 +1407,7 @@
 "full": "Cameron Raymond",
 "handle": "CJKRaymond",
 "followers": 1724,
-"posts": 457,
+"posts": 458,
 "likes": 2630,
 "joined": "Mon Sep 09 12:51:08 +0000 2019",
 "bio": "MEmbEr Of teChNIcAl sTAFF alignment research @openai • prev research @stanfordlaw, @oiioxford • @oxfordalumni @queensualumni",
@@ -1420,7 +1515,7 @@
 "full": "Jonathan Ward",
 "handle": "j_upward",
 "followers": 2114,
-"posts": 82,
+"posts": 83,
 "likes": 10211,
 "joined": "Sun Nov 05 11:43:13 +0000 2023",
 "bio": "Now: continual-data + automatic-training + user-owned-models.\nPrev: Posttraining @openai 2020-2026, quantum computing before that, Harvard physics '17",
@@ -1444,7 +1539,7 @@
 "full": "Andrew Cann",
 "handle": "_andrewcann",
 "followers": 227,
-"posts": 311,
+"posts": 312,
 "likes": 930,
 "joined": "Tue Nov 21 03:54:39 +0000 2023",
 "bio": "\"you don't depart for the stars under orderly conditions; it's a fire in a madhouse\" formerly: poking the big computers @openai",
@@ -1599,9 +1694,9 @@
 "name": "Hadi Salman",
 "full": "Hadi Salman",
 "handle": "hadisalmanX",
-"followers": 7581,
+"followers": 7580,
 "posts": 542,
-"likes": 2133,
+"likes": 2134,
 "joined": "Sun Jul 29 06:18:25 +0000 2018",
 "bio": "Research Scientist @OpenAI Previously: PhD @MIT @MSFTResearch @UberATG @SCSatCMU @AUB_Lebanon",
 "asof": "2026-12-31",
