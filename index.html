@@ -117,9 +117,15 @@ const box=(i,b,s)=>`<div class="stat"><i>${i}</i><b>${b}</b><span>${s}</span></d
 let D,ALL,sort='pred',lab='All',psort='s';
 const cur=p=>p.path[p.path.length-1];
 const best=p=>p.m.length?Math.max(...p.m.map(i=>D.credits[i].eci)):null;
+const V=3; // must match "v" in data.json: an older cached page must never read a newer file
+async function get(u,as){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(u+' '+r.status);return r[as]()}
+function freshPage(){const u=new URL(location.href);if(u.searchParams.has('fresh'))return false;u.searchParams.set('fresh',Date.now());location.replace(u);return true}
 async function load(){
-  await Promise.all(Object.entries(LOGO).map(async([l,f])=>{svg[l]=await(await fetch(f+'.svg')).text()}));
-  D=await(await fetch('data.json',{cache:'no-cache'})).json();
+  $('#plist').innerHTML='<div class="row mut">Loading employees…</div>';
+  // logos are decoration: a missing one must not block the data
+  await Promise.all(Object.entries(LOGO).map(async([l,f])=>{try{svg[l]=await get(f+'.svg','text')}catch(e){}}));
+  D=await get('data.json?v='+V,'json');
+  if(D.v!==V)throw Error('page and data versions differ');
   ALL=[...D.ranked,...D.others];ALL.forEach((p,i)=>{p.i=i;p.b=best(p)});
   $('#upd').textContent=D.ranked.length.toLocaleString()+' ranked';
   chips();people();board();models();method();
@@ -199,7 +205,7 @@ document.addEventListener('click',e=>{
 addEventListener('keydown',e=>{if(e.key=='Escape')close_()});
 $('#q').addEventListener('input',people);
 if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme;
-load().then(()=>{const h=location.hash.slice(1);if(h)document.querySelector(`nav [data-v="${h}"]`)?.click()}).catch(()=>{$('#plist').innerHTML='<div class="row">Data did not load. Refresh to try again.</div>'});
+load().then(()=>{const h=location.hash.slice(1);if(h)document.querySelector(`nav [data-v="${h}"]`)?.click()}).catch(e=>{console.error(e);if(freshPage())return;$('#plist').innerHTML='<button class="row" onclick="location.reload()">Data did not load. Tap to try again.</button>'});
 </script>
 </body>
 </html>

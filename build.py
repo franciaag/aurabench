@@ -220,7 +220,7 @@ if __name__=='__main__':
     for lab in LABS:
         ps=[p for p in papers.values() if p['lab']==lab]; t=ptrack(lab,TODAY)
         labs.append({'lab':lab,'aura':None if t is None else round(t,1),'credited':sum(o['path'][-1]==lab for o in ranked),'sources':len(ps),'latest':max(p['date'] for p in ps),'top':[o['n'] for o in ranked if o['path'][-1]==lab][:6]})
-    out={'built':TODAY,'social_asof':min(v.get('asof','2026-12-31') for v in S.values()),'eci_latest':max(r['date'] for r in rel),'locked':{k:v for k,v in locked.items() if k!='history'},'labs':labs,
+    out={'v':3,'built':TODAY,'social_asof':min(v.get('asof','2026-12-31') for v in S.values()),'eci_latest':max(r['date'] for r in rel),'locked':{k:v for k,v in locked.items() if k!='history'},'labs':labs,
       'credits':[M[i] for i in mids],'ranked':ranked,'others':others,
       'models':[{k:t[k] for k in ('model','lab','date','pred','nopeople','mom','aura','n')}|{'eci':round(t['eci'],1),'lo':round(t['lo'],1),'hi':round(t['hi'],1)} for t in tests],
       'stats':{'aura':stats('pred'),'nopeople':stats('nopeople'),'mom':stats('mom')},
