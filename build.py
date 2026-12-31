@@ -102,8 +102,10 @@ def profile(h):
         except Exception as e: err=e; time.sleep(1.5)
     raise err
 if os.environ.get('REFRESH'):
-    got=failed=0
-    for k,v in S.items():
+    got=failed=0; start=time.time()
+    # oldest first, on a time budget: the source is slow or refuses at times, and whatever is missed goes first next run
+    for k,v in sorted(S.items(),key=lambda kv:kv[1].get('asof','')):
+        if time.time()-start>240: print('time budget reached'); break
         try:
             u=profile(v['handle'])
             if v.get('img') and u.get('avatar_url'): v['img']=u['avatar_url'].replace('_normal.','_400x400.')
