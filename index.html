@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Can the people behind an AI model predict how good it will be? Real author lists, real scores, open hit rate.">
+<title>Aurabench</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23b8ff4a'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#000;--s:#0c0c0e;--s2:#151518;--l:#242428;--t:#f4f4f5;--d:#8b8b94;--a:#b8ff4a;--g:#4ade80;--r:#ff6b6b;color-scheme:dark}
+:root[data-theme=light]{--bg:#f4f4f2;--s:#fff;--s2:#ececea;--l:#dededb;--t:#0d0d0f;--d:#66666d;--a:#3b7a00;--g:#14803c;--r:#c62828;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--bg);color:var(--t);font:14px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Segoe UI,Roboto,sans-serif;font-variant-numeric:tabular-nums}
+#app{display:flex;flex-direction:column;height:100dvh;max-width:760px;margin:0 auto}
+header{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px}
+header b{font-size:17px;letter-spacing:-.03em}
+header .dot{width:9px;height:9px;border-radius:50%;background:var(--a)}
+header small{margin-left:auto;color:var(--d);font-size:11px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#theme{width:30px;height:30px;border:1px solid var(--l);border-radius:8px}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+section{display:none;flex:1;min-height:0;flex-direction:column}
+section.on{display:flex}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 14px 14px}
+.bar{padding:0 14px 8px;display:flex;flex-direction:column;gap:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.stat{background:var(--s);border:1px solid var(--l);border-radius:10px;padding:9px 10px}
+.stat i{display:block;font-style:normal;font-size:10px;color:var(--d);text-transform:uppercase;letter-spacing:.06em}
+.stat b{font-size:22px;letter-spacing:-.03em;display:block}
+.stat span{font-size:11px;color:var(--d)}
+.verdict{border:1px solid var(--l);border-left:3px solid var(--a);border-radius:10px;background:var(--s);padding:9px 11px;font-size:13px;margin-bottom:12px}
+h2{font-size:11px;color:var(--d);text-transform:uppercase;letter-spacing:.08em;margin:4px 0 6px;display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.list{background:var(--s);border:1px solid var(--l);border-radius:12px;overflow:hidden}
+.row{display:grid;align-items:center;gap:10px;width:100%;padding:9px 11px;border-top:1px solid var(--l);text-align:left}
+.row:first-child{border-top:0}
+.row:active{background:var(--s2)}
+.board{grid-template-columns:16px 26px 1fr auto}
+.mrow{grid-template-columns:24px 22px 1fr 46px 46px 40px;gap:8px}
+.prow{grid-template-columns:28px 22px 1fr 36px 38px}
+.rk{color:var(--d);font-size:12px}
+.lg{width:26px;height:26px;display:grid;place-items:center}
+.lg svg{width:20px;height:20px}
+.mrow .lg,.prow .lg{width:22px;height:22px}.mrow .lg svg,.prow .lg svg{width:16px;height:16px}
+.nm{min-width:0}
+.nm b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm span{display:block;color:var(--d);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter{height:3px;background:var(--s2);border-radius:2px;margin-top:5px;max-width:220px}
+.meter u{display:block;height:100%;background:var(--a);border-radius:2px}
+.num{text-align:right}
+.num b{display:block;font-size:20px;letter-spacing:-.02em}
+.num span{font-size:11px;color:var(--d)}
+.c{text-align:right;font-size:13px}
+.good{color:var(--g)}.bad{color:var(--r)}.mut{color:var(--d)}
+.cols{display:grid;gap:8px;padding:0 12px 4px;font-size:10px;color:var(--d);text-transform:uppercase;letter-spacing:.05em}
+.cols span:nth-last-child(-n+2){text-align:right}
+.cols.m{grid-template-columns:24px 22px 1fr 46px 46px 40px;padding:0 26px 4px}
+.cols.m span:nth-child(4){text-align:right}
+.cols.p{grid-template-columns:28px 22px 1fr 36px 38px;gap:10px;padding:0 26px 4px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:none;height:30px;padding:0 11px;border:1px solid var(--l);border-radius:8px;font-size:12px;color:var(--d)}
+.chips button.on{background:var(--t);color:var(--bg);border-color:var(--t);font-weight:600}
+input{height:34px;border:1px solid var(--l);border-radius:8px;background:var(--s);color:var(--t);padding:0 11px;font-size:16px;width:100%;outline:none}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--l);padding:4px 6px calc(env(safe-area-inset-bottom) + 4px)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--d);padding:5px 0}
+nav button.on{color:var(--t)}
+nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.prose{background:var(--s);border:1px solid var(--l);border-radius:12px;padding:12px;margin-bottom:12px}
+.prose p{margin-bottom:8px}.prose p:last-child{margin:0}
+a{color:inherit;text-underline-offset:2px}
+#shade{position:fixed;inset:0;background:#0009;display:none;z-index:2}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-width:760px;margin:0 auto;max-height:82dvh;overflow-y:auto;background:var(--s);border:1px solid var(--l);border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(105%);transition:transform .22s ease-out;z-index:3;visibility:hidden}
+#sheet.on{transform:none;visibility:visible}#shade.on{display:block}
+#sheet h3{font-size:19px;letter-spacing:-.02em;margin-bottom:2px}
+#sheet .stats{margin-top:12px}
+.tag{display:inline-block;border:1px solid var(--l);border-radius:6px;padding:2px 7px;font-size:12px;margin:0 4px 4px 0}
+.x{float:right;width:30px;height:30px;border:1px solid var(--l);border-radius:8px}
+</style>
+</head>
+<body>
+<div id="app">
+<header><span class="dot"></span><b>aurabench</b><small id="upd"></small><button id="theme" aria-label="Light or dark">◐</button></header>
+<main>
+<section id="board" class="on"><div class="scroll" id="boardBody"></div></section>
+<section id="models"><div class="bar"><div class="chips" id="sort"></div></div><div class="cols m"><span>#</span><span></span><span>Model</span><span>Call</span><span>Real</span><span>Miss</span></div><div class="scroll"><div class="list" id="mlist"></div></div></section>
+<section id="people"><div class="bar"><input id="q" type="search" placeholder="Search researchers" autocomplete="off"><div class="chips" id="labs"></div></div><div class="cols p"><span>#</span><span></span><span>Researcher</span><span>h</span><span>Aura</span></div><div class="scroll"><div class="list" id="plist"></div></div></section>
+<section id="method"><div class="scroll" id="methodBody"></div></section>
+</main>
+<nav id="nav">
+<button data-v="board" class="on"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Board</button>
+<button data-v="models"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Vs reality</button>
+<button data-v="people"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>People</button>
+<button data-v="method"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></svg>Method</button>
+</nav>
+</div>
+<div id="shade"></div><div id="sheet" role="dialog" aria-modal="true"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LOGO={'OpenAI':'openai','Anthropic':'anthropic','Google DeepMind':'deepmind','Meta':'meta','DeepSeek':'deepseek','Alibaba Qwen':'qwen'},svg={};
+const day=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const k=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+'k':n;
+const logo=l=>`<span class="lg" title="${l}">${svg[l]||''}</span>`;
+const miss=(p,a)=>{const d=p-a;return `<span class="${Math.abs(d)<=3?'good':'bad'}">${d>0?'+':''}${d.toFixed(1)}</span>`};
+let D,sort='pred',lab='All';
+async function load(){
+  await Promise.all(Object.entries(LOGO).map(async([l,f])=>{svg[l]=await(await fetch(f+'.svg')).text()}));
+  D=await(await fetch('data.json',{cache:'no-cache'})).json();
+  $('#upd').textContent='Scores to '+day(D.eci_latest);
+  board();chips();models();people();method();
+}
+function board(){
+  const S=D.stats,L=D.locked,calls=[...L.rows].sort((a,b)=>(b.pred??-1)-(a.pred??-1)),scored=calls.filter(c=>c.actual&&c.pred!=null);
+  const auraBetter=S.aura.mae<S.base.mae;
+  $('#boardBody').innerHTML=`
+  <div class="stats">
+   <div class="stat"><i>Hit rate</i><b>${Math.round(S.aura.hit3)}%</b><span>within ±3 pts, ${S.aura.n} backtests</span></div>
+   <div class="stat"><i>Without aura</i><b>${Math.round(S.base.hit3)}%</b><span>same test, people ignored</span></div>
+   <div class="stat"><i>Live calls</i><b>${scored.length?scored.filter(c=>Math.abs(c.pred-c.actual.eci)<=3).length+'/'+scored.length:'0/0'}</b><span>${scored.length?'within ±3 pts':'none scored yet'}</span></div>
+  </div>
+  <div class="verdict">${auraBetter?`<b>Aura helps a little.</b> Typical miss is ${S.aura.mae} pts with it, ${S.base.mae} without.`:`<b>So far, aura does not beat momentum.</b> Typical miss is ${S.aura.mae} pts with it, ${S.base.mae} without. The lab's recent scores tell you more than who is on the team.`}</div>
+  <h2><span>Next release, ranked by call</span><span>Locked ${day(L.locked_on)}</span></h2>
+  <div class="list">${calls.map((c,i)=>`<button class="row board" data-lab="${c.lab}"><span class="rk">${c.pred==null?'–':i+1}</span>${logo(c.lab)}<span class="nm"><b>${c.lab}</b><span>${c.aura==null?'No recent public team list, no call':'Team aura '+c.aura+' · best now '+c.prev}</span>${c.aura==null?'':`<div class="meter"><u style="width:${c.aura}%"></u></div>`}</span><span class="num"><b>${c.pred?.toFixed(1)??'–'}</b><span>${c.actual?'real '+c.actual.eci+' '+miss(c.pred??c.base,c.actual.eci):'no aura: '+c.base.toFixed(1)}</span></span></button>`).join('')}</div>
+  <p class="mut" style="font-size:12px;margin-top:8px">Numbers are Epoch Capabilities Index points (higher is better). Gaps under ${S.aura.mae} pts are inside the usual miss, so treat them as ties.</p>`;
+}
+function chips(){
+  $('#sort').innerHTML=[['pred','Top call'],['date','Newest'],['eci','Top real'],['miss','Worst miss']].map(([v,t])=>`<button data-s="${v}" class="${v==sort?'on':''}">${t}</button>`).join('');
+  $('#labs').innerHTML=['All',...D.labs.map(l=>l.lab)].map(l=>`<button data-l="${l}" class="${l==lab?'on':''}">${l}</button>`).join('');
+}
+function models(){
+  const m=[...D.models].sort({pred:(a,b)=>b.pred-a.pred,date:(a,b)=>b.date.localeCompare(a.date),eci:(a,b)=>b.eci-a.eci,miss:(a,b)=>Math.abs(b.pred-b.eci)-Math.abs(a.pred-a.eci)}[sort]);
+  $('#mlist').innerHTML=m.map((x,i)=>`<button class="row mrow" data-m="${D.models.indexOf(x)}"><span class="rk">${i+1}</span>${logo(x.lab)}<span class="nm"><b>${esc(x.model)}</b><span>${day(x.date)}</span></span><span class="c">${x.pred.toFixed(1)}</span><span class="c">${x.eci.toFixed(1)}</span><span class="c">${miss(x.pred,x.eci)}</span></button>`).join('');
+}
+function people(){
+  const q=$('#q').value.trim().toLowerCase();
+  const all=D.people.filter(p=>(lab=='All'||p.lab==lab)&&(!q||p.n.toLowerCase().includes(q))),p=all.slice(0,150);
+  $('#plist').innerHTML=p.length?p.map(x=>`<button class="row prow" data-p="${x.r}"><span class="rk">${x.r}</span>${logo(x.lab)}<span class="nm"><b>${esc(x.n)}</b><span>${x.path.length>1?x.path.join(' → '):esc(x.ships.join(', ')||x.lab+' research')}</span></span><span class="c mut">${x.h}</span><span class="c"><b>${Math.round(x.aura)}</b></span></button>`).join(''):`<div class="row mut">Not in the top ${D.people.length} researchers.</div>`;
+}
+const box=(i,b,s)=>`<div class="stat"><i>${i}</i><b>${b}</b><span>${s}</span></div>`;
+function open_(h){$('#sheet').innerHTML='<button class="x" aria-label="Close">✕</button>'+h;$('#sheet').scrollTop=0;$('#sheet').classList.add('on');$('#shade').classList.add('on')}
+function close_(){$('#sheet').classList.remove('on');$('#shade').classList.remove('on')}
+const src=l=>D.papers.filter(p=>p.lab==l).reverse().map(p=>`<p><a href="https://arxiv.org/abs/${p.id}" target="_blank" rel="noopener">${esc(p.title)}</a><br><span class="mut">${day(p.date)} · ${p.n.toLocaleString()} authors</span></p>`).join('');
+function labSheet(n){
+  const l=D.labs.find(x=>x.lab==n),top=l.top;
+  open_(`<h3>${n}</h3><span class="mut">Latest public team list: ${day(l.latest)}</span>
+  <div class="stats">${box('Team aura',l.aura??'–','top 30 people')}${box('People',l.people.toLocaleString(),'named authors')}${box('Sources',l.sources,l.reports?l.reports+' model reports':'research papers only')}</div>
+  <h2>Highest aura here</h2><p>${top.map(p=>`<span class="tag">${esc(p[0])} ${p[1]}</span>`).join('')}</p>
+  <h2 style="margin-top:10px">Where the names come from</h2><div class="prose">${src(n)}</div>`);
+}
+function method(){
+  $('#methodBody').innerHTML=`
+  <h2>The question</h2><div class="prose"><p>Can you tell how good an AI model will be from the people who make it, before anyone benchmarks it?</p></div>
+  <h2>Aura, 0 to 100</h2><div class="prose"><p><b>45%</b> citations, ranked against all ${D.people_total.toLocaleString()} people here. Citations of the model reports used here are removed first.</p><p><b>35%</b> h-index, ranked the same way.</p><p><b>20%</b> how many of the listed lab papers they are named on (full marks at 4).</p><p>Team aura is the average of the top 30 people named on a lab's public papers from the two years before a release.</p></div>
+  <h2>The call</h2><div class="prose"><p>A simple regression: the lab's best score so far, its distance from the leader, time since its last release, and team aura. A second version drops aura so you can see what the people add. Aura's current weight is ${D.aura_weight} pts per 10 aura.</p><p>A release counts if it is its lab's best that day and within 5 pts of the lab's best so far.</p></div>
+  <h2>What to distrust</h2><div class="prose"><p>Backtests are replays. They use only releases before each date to fit, but citation counts and h-index are today's, which flatters aura.</p><p>Anthropic does not publish model team lists, so its aura comes from research papers. Meta has published none for its recent models. xAI publishes none and is left out.</p><p>Semantic Scholar sometimes merges two people with the same name, or splits one person in two. ${D.excluded} profile that spanned a China-based and a US lab was left out as a likely mix-up; others may remain. A lab path means they were named on both labs' papers, not a confirmed job history.</p><p>Not measured: social followers, posts, leaks. There is no reliable free source for them.</p><p>Calls are locked on the date shown and are not edited. Scores refresh daily.</p></div>
+  <h2>Sources</h2><div class="prose"><p><a href="https://epoch.ai/benchmarks" target="_blank" rel="noopener">Epoch AI, Capabilities Index</a> (CC BY 4.0): real model scores and release dates.</p><p><a href="https://www.semanticscholar.org/" target="_blank" rel="noopener">Semantic Scholar</a>: authors, citations, h-index.</p><p><a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a>: the papers listed under each lab on the Board.</p><p>Logos belong to their owners. Not affiliated with any lab.</p></div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(e.target.id=='shade')return close_();
+  if(!b)return;
+  if(b.id=='theme'){const t=document.documentElement.dataset.theme=='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.theme=t;return}
+  if(b.classList.contains('x'))return close_();
+  const d=b.dataset;
+  if(d.v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==d.v));document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('on',n==b));history.replaceState(0,'','#'+d.v)}
+  else if(d.s){sort=d.s;chips();models();$('#models .scroll').scrollTop=0}
+  else if(d.l){lab=d.l;document.querySelectorAll('#labs button').forEach(n=>n.classList.toggle('on',n==b));people();$('#people .scroll').scrollTop=0}
+  else if(d.lab)labSheet(d.lab);
+  else if(d.m){const x=D.models[d.m];open_(`<h3>${esc(x.model)}</h3><span class="mut">${x.lab} · ${day(x.date)}</span><div class="stats">${box('Call',x.pred.toFixed(1),'team aura '+x.aura)}${box('Real',x.eci.toFixed(1),'range '+x.lo+' to '+x.hi)}${box('No aura',x.base.toFixed(1),'people ignored')}</div><p class="mut">A replay, fit on ${x.n} earlier releases only.</p>`)}
+  else if(d.p){const x=D.people[d.p-1];open_(`<h3>${esc(x.n)}</h3><span class="mut">${x.path.join(' → ')}</span><div class="stats">${box('Aura',Math.round(x.aura),'rank '+x.r)}${box('h-index',x.h,'Semantic Scholar')}${box('Citations',k(x.c),k(x.ca)+' outside these reports')}</div><h2>Model reports named on</h2><p>${x.ships.map(s=>`<span class="tag">${s}</span>`).join('')||'<span class="mut">None, research papers only</span>'}</p><p style="margin-top:10px"><a href="${esc(x.url)}" target="_blank" rel="noopener">Public profile</a></p>`)}
+});
+addEventListener('keydown',e=>{if(e.key=='Escape')close_()});
+$('#q').addEventListener('input',people);
+if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme;
+load().then(()=>{const h=location.hash.slice(1);if(h)document.querySelector(`nav [data-v="${h}"]`)?.click()}).catch(()=>{$('#boardBody').innerHTML='<div class="verdict">Data did not load. Refresh to try again.</div>'});
+</script>
+</body>
+</html>
