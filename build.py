@@ -127,52 +127,104 @@ def steam(lab,date):
     ids={i for i,p in papers.items() if p['lab']==lab and lo<=p['date']<=hi}
     a=sorted((u['aura'] for u in uniq.values() if ids&set(u['on'])),reverse=True)
     return sum(a[:10])/len(a[:10]) if len(a)>=3 else None
-def front_at(date): return max([h['eci'] for h in flag if h['date']<date],default=None)
+def front_at(date): return max([h['eci'] for h in rel if h['date']<date],default=None)
+# ---- employee benchmarks: what each person's own credited models scored ----
+CREDIT={'2303.08774':'GPT-4 (Mar 2023)','2410.21276':'GPT-4o (May 2024)','2412.16720':'o1','2601.03267':'GPT-5','2508.10925':'gpt-oss-120b',
+ '2403.05530':'Gemini 1.5 Pro (May 2024)','2507.06261':'Gemini 2.5 Pro (Jun 2025)','2607.02770':'Gemma 4 31B IT',
+ '2302.13971':'LLaMA-65B','2307.09288':'Llama 2-70B','2407.21783':'Llama 3.1-405B',
+ '2405.04434':'DeepSeek-V2 (MoE-236B, May 2024)','2412.19437':'DeepSeek-V3','2501.12948':'DeepSeek-R1','2512.02556':'DeepSeek-V3.2',
+ '2309.16609':'Qwen-14B','2407.10671':'Qwen2-72B','2412.15115':'Qwen2.5-72B','2505.09388':'Qwen3-235B-A22B'}
+BENCH={'GPQA diamond':'GPQA Diamond (science)','MATH level 5':'MATH level 5','OTIS Mock AIME 2024-2025':'AIME math','SimpleBench':'SimpleBench (reasoning)','ARC-AGI-2':'ARC-AGI-2','Aider polyglot':'Aider (coding)','FrontierMath-Tiers-1-3-v2-Private':'FrontierMath','SimpleQA Verified':'SimpleQA (facts)'}
+byname={r['Display name']:r for r in rows}
+pb=os.path.join(os.path.dirname(ECI),'processed_data_for_eci.csv')
+raw={}
+for r in csv.DictReader(open(pb)):
+    if r['benchmark'] in BENCH:
+        k=(r['Model'],BENCH[r['benchmark']]); raw[k]=max(raw.get(k,0),float(r['performance']))
+M={}
+for pid,name in CREDIT.items():
+    r=byname.get(name)
+    if pid not in papers or not r: continue
+    fr=front_at(r['date'])
+    M[pid]={'id':pid,'model':name,'lab':papers[pid]['lab'],'date':r['date'],'eci':round(float(r['eci']),1),'edge':None if fr is None else round(float(r['eci'])-fr,1),
+            'bench':{b_:round(100*v,1) for (m,b_),v in raw.items() if m==name}}
+ukey={k:u for u in uniq.values() for k in u['keys']}
+roster={}
+for k,x in people.items():
+    u=ukey.get(k)
+    key='x:'+u['handle'].lower() if u else k
+    p=roster.setdefault(key,{'keys':[],'on':set(),'u':u,'c':0,'h':0,'name':u['full'] if u else x['name']})
+    p['keys'].append(k); p['on']|=set(x['on']); p['c']=max(p['c'],x['raw']); p['h']=max(p['h'],x['h'])
+cred={k:p for k,p in roster.items() if p['on']&set(M)}
+EDGES=sorted(m['edge'] for m in M.values() if m['edge'] is not None); PRIOR=EDGES[len(EDGES)//2]
+def track(p,before=None):
+    e=[M[i]['edge'] for i in p['on'] if i in M and M[i]['edge'] is not None and (before is None or M[i]['date']<before)]
+    return (sum(e)+2*PRIOR)/(len(e)+2) if e else None
+pt=pct([track(p) for p in cred.values() if track(p) is not None]); pn=pct([min(len(p['on']&set(M)),4) for p in cred.values()])
+pc2=pct([p['c'] for p in cred.values()]); pf2=pct([u['followers'] for u in uniq.values()])
+def rating(p):
+    parts=[(.5,pt(track(p)) if track(p) is not None else .5),(.2,pn(min(len(p['on']&set(M)),4))),(.15,pc2(p['c']))]
+    if p['u']: parts.append((.15,pf2(p['u']['followers'])))
+    return 100*sum(w*v for w,v in parts)/sum(w for w,_ in parts)
+def ptrack(lab,date):
+    lo=(D(date)-dt.timedelta(days=730)).isoformat(); hi=(D(date)-dt.timedelta(days=14)).isoformat()
+    ids={i for i,p in papers.items() if p['lab']==lab and lo<=p['date']<=hi}
+    v=sorted((t for p in cred.values() if ids&p['on'] for t in [track(p,hi)] if t is not None),reverse=True)[:30]
+    return sum(v)/len(v) if v else None
 data=[]
 for r in flag:
-    s_=steam(r['lab'],r['date']); fr=front_at(r['date']); m=feats(r['lab'],r['date'],flag)
-    if s_ is not None and fr is not None and m: data.append((r,s_,fr,m))
-def sfit(tr): return solve([[1,(s-60)/10] for _,s,_,_ in tr],[r['eci']-f for r,_,f,_ in tr])
+    t_=ptrack(r['lab'],r['date']); fr=front_at(r['date']); m=feats(r['lab'],r['date'],flag)
+    if t_ is not None and fr is not None and m: data.append((r,t_,fr,m))
+def sfit(tr): return solve([[1,t/5] for _,t,_,_ in tr],[r['eci']-f for r,_,f,_ in tr],ridge=.1)
 tests=[]
-for r,s_,fr,m in data:
+for r,t_,fr,m in data:
     tr=[d for d in data if d[0]['date']<r['date']]
     if len(tr)<15: continue
     w=sfit(tr); plain=sum(x[0]['eci']-x[2] for x in tr)/len(tr)
     mom=fit([(x[3],x[0]['eci']-x[3]['prev']) for x in tr],False)
-    tests.append(dict(r,pred=round(fr+w[0]+w[1]*(s_-60)/10,1),nopeople=round(fr+plain,1),mom=round(pred(mom,m,False),1),aura=round(s_,1),n=len(tr)))
+    s_=steam(r['lab'],r['date'])
+    tests.append(dict(r,pred=round(fr+w[0]+w[1]*t_/5,1),nopeople=round(fr+plain,1),mom=round(pred(mom,m,False),1),aura=round(t_,1),n=len(tr)))
 def stats(key):
     e=[t[key]-t['eci'] for t in tests]; return {'n':len(e),'mae':round(sum(map(abs,e))/len(e),2),'hit3':round(100*sum(abs(x)<=3 for x in e)/len(e),1)}
 W=sfit(data)
 LOCK=OUT+'/locked.json'
 if __name__=='__main__':
-    front=max(r['eci'] for r in flag)
+    front=max(r['eci'] for r in rel)
     locked=json.load(open(LOCK)) if os.path.exists(LOCK) else {}
-    if locked.get('method')!='social':
-        locked={'locked_on':TODAY,'method':'social','rows':[]}
+    if locked.get('method')!='employee':
+        old=[{k:v for k,v in locked.items() if k!='history'}] if locked else []
+        locked={'locked_on':TODAY,'method':'employee','history':locked.get('history',[])+old,'rows':[]}
         for lab in LABS:
-            t=steam(lab,TODAY); prev=max(r['eci'] for r in flag if r['lab']==lab)
-            locked['rows'].append({'lab':lab,'prev':round(prev,1),'aura':t and round(t,1),'pred':None if t is None else round(front+W[0]+W[1]*(t-60)/10,1),'seen':sorted(r['model'] for r in rows_all if r['lab']==lab)})
+            t=ptrack(lab,TODAY); prev=max(r['eci'] for r in flag if r['lab']==lab)
+            locked['rows'].append({'lab':lab,'prev':round(prev,1),'aura':None if t is None else round(t,1),'pred':None if t is None else round(front+W[0]+W[1]*t/5,1),'seen':sorted(r['model'] for r in rows_all if r['lab']==lab)})
         json.dump(locked,open(LOCK,'w'),indent=1)
     for p in locked['rows']:
         new=[r for r in rel if r['lab']==p['lab'] and r['model'] not in p['seen'] and r['date']>locked['locked_on'] and r['eci']>=p['prev']-5]
         if new:
             f0=min(new,key=lambda r:(r['date'],-r['eci'])); p['actual']={'model':f0['model'],'eci':round(f0['eci'],1),'date':f0['date']}
-    def person(u,rank):
+    mids=sorted(M,key=lambda i:M[i]['date'])
+    def person(p):
         path=[]
-        for i in u['on']:
+        for i in sorted(p['on'],key=lambda i:papers[i]['date']):
             l=papers[i]['lab']
             if not path or path[-1]!=l: path.append(l)
-        best=max((people[k] for k in u['keys']),key=lambda x:x['h'])
-        return {'r':rank,'n':u['full'],'lab':path[-1],'path':path,'aura':round(u['aura'],1),'handle':u['handle'],'followers':u['followers'],'posts':u['posts'],'likes':u['likes'],'bio':u['bio'],'h':best['h'],'c':best['raw'],'ships':[papers[i]['model'] for i in u['on'] if papers[i]['model']]}
-    ranked=[person(u,i+1) for i,u in enumerate(sorted(uniq.values(),key=lambda u:(-u['aura'],-u['followers'])))]
+        t=track(p); got=[i for i in mids if i in p['on']]
+        o={'n':p['name'],'path':path,'s':round(rating(p),1) if got else None,'t':None if t is None else round(t,1),'m':[mids.index(i) for i in got],'c':p['c'],'h':p['h'],'k':p['keys'][0]}
+        u=p['u']
+        if u: o['x']={'at':u['handle'],'f':u['followers'],'p':u['posts'],'l':u['likes'],'bio':u['bio']}
+        return o
+    ranked=sorted((person(p) for p in cred.values()),key=lambda o:(-o['s'],-o['c']))
+    for i,o in enumerate(ranked): o['r']=i+1
+    others=sorted((person(p) for k,p in roster.items() if k not in cred and p['u']),key=lambda o:-o['x']['f'])
     labs=[]
     for lab in LABS:
-        ps=[p for p in papers.values() if p['lab']==lab]
-        mine=[p for p in ranked if p['lab']==lab]; t=steam(lab,TODAY)
-        labs.append({'lab':lab,'aura':t and round(t,1),'people':len(mine),'followers':sum(p['followers'] for p in mine),'sources':len(ps),'latest':max(p['date'] for p in ps),'top':[[p['n'],p['followers']] for p in sorted(mine,key=lambda p:-p['followers'])[:6]]})
-    out={'built':TODAY,'social_asof':min(v.get('asof','2026-12-31') for v in S.values()),'eci_latest':max(r['date'] for r in rel),'people_total':len(ranked),'locked':locked,'labs':labs,
+        ps=[p for p in papers.values() if p['lab']==lab]; t=ptrack(lab,TODAY)
+        labs.append({'lab':lab,'aura':None if t is None else round(t,1),'credited':sum(o['path'][-1]==lab for o in ranked),'sources':len(ps),'latest':max(p['date'] for p in ps),'top':[o['n'] for o in ranked if o['path'][-1]==lab][:6]})
+    out={'built':TODAY,'social_asof':min(v.get('asof','2026-12-31') for v in S.values()),'eci_latest':max(r['date'] for r in rel),'locked':{k:v for k,v in locked.items() if k!='history'},'labs':labs,
+      'credits':[M[i] for i in mids],'ranked':ranked,'others':others,
       'models':[{k:t[k] for k in ('model','lab','date','pred','nopeople','mom','aura','n')}|{'eci':round(t['eci'],1),'lo':round(t['lo'],1),'hi':round(t['hi'],1)} for t in tests],
-      'stats':{'aura':stats('pred'),'nopeople':stats('nopeople'),'mom':stats('mom')},'aura_weight':round(W[1],3),'people':ranked,
+      'stats':{'aura':stats('pred'),'nopeople':stats('nopeople'),'mom':stats('mom')},
       'papers':sorted(papers.values(),key=lambda p:(p['lab'],p['date']))}
     json.dump(out,open(OUT+'/data.json','w'),separators=(',',':'),ensure_ascii=False)
-    print(out['stats'],W,len(ranked)); print([(r['lab'],r['pred'],r['aura']) for r in locked['rows']])
+    print(out['stats'],W,len(ranked),len(others),len(M)); print([(r['lab'],r['pred'],r['aura']) for r in locked['rows']]); print([(m['model'],m['eci'],m['edge'],len(m['bench'])) for m in out['credits']])
+    print([(o['n'],o['s'],o['t'],o['path'][-1]) for o in ranked[:12]])
