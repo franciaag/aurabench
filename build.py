@@ -107,12 +107,42 @@ if os.environ.get('REFRESH'):
         try:
             u=profile(v['handle'])
             if v.get('img') and u.get('avatar_url'): v['img']=u['avatar_url'].replace('_normal.','_400x400.')
-            v.update(followers=u['followers'],posts=u.get('statuses',u.get('tweets',v['posts'])),likes=u.get('likes',v['likes']),asof=TODAY); got+=1
+            v.update(bio=u.get('description',v.get('bio','')),followers=u['followers'],posts=u.get('statuses',u.get('tweets',v['posts'])),likes=u.get('likes',v['likes']),asof=TODAY); got+=1
         except Exception as e:
             failed+=1; print('kept old',v['handle'],e)
             if failed>=6 and not got: print('::warning::follower source is refusing this runner; kept the last counts'); break
     print('refreshed',got,'failed',failed)
     if got: json.dump(S,open(OUT+'/social.json','w'),indent=0,ensure_ascii=False)
+# ---- current job, by fixed rules on the person's own X bio (no model, no hand labelling) ----
+ORGS=[('OpenAI',r'open ?ai|oai'),('Anthropic',r'anthropic(?:ai)?'),('Google DeepMind',r'(?:google ?)?deepmind'),('Meta',r'meta(?: ?ai| superintelligence)?|aiatmeta'),('DeepSeek',r'deepseek(?:_ai)?'),('Alibaba Qwen',r'(?:alibaba_)?qwen|alibaba'),
+ ('Thinking Machines',r'thinking ?machines|thinkymachines'),('Mistral AI',r'mistral(?: ?ai)?'),('Google',r'google(?:aistudio| ai studio| brain| research)?(?! ?(?:deepmind|scholar))'),('xAI',r'xai'),('Microsoft',r'microsoft(?: ai)?'),('Nvidia',r'nvidia'),('Apple',r'apple'),('Cohere',r'cohere'),('Safe Superintelligence',r'ssi|safe superintelligence')]
+PAST=re.compile(r"\b(?:prev(?:ious(?:ly)?)?|past|formerly|former|fmr|ex|before|alum(?:ni|na|nus)?|was|left)\b",re.I)
+ALIAS={"periodiclabs":"Periodic Labs","coreauto":"Core Automation","humansand":"Humans&","amilabs":"AMI Labs","mirendil":"Mirendil","uoft":"University of Toronto","carnegiemellon":"Carnegie Mellon","fair":"Meta"}
+GENERIC=re.compile(r"(?:\bat | ?@ |(?:CEO|CTO|[Ff]ounder) of |(?:Researcher|researcher|CTO|CEO|[Ff]ounder|Scientist|Engineer|Professor|learning|research)[^@.]{0,25}?(?=@))(@?[A-Z0-9a-z_]*[A-Z0-9_][\w&+-]*(?: [A-Z][\w&+-]*){0,2}|@\w+)")
+def job(bio):
+    now=[];left=[];other=None;sticky=False
+    for line in (bio or '').split('\n'):
+        # "Past:" on its own line covers the bulleted lines under it
+        if sticky and re.match(r'\s*(-|•|$)',line): past=line; line=''
+        else: sticky=False; past=''
+        if re.search(r'\b(?:past|previously|prev|formerly|ex)\b\s*:?\s*$',line,re.I): sticky=True
+        m=PAST.search(line)
+        if m: line,past=line[:m.start()],past+line[m.start():]
+        for name,pat in ORGS:
+            if re.search(r'(?<![A-Za-z])@?(?:%s)(?![A-Za-z])'%pat,past,re.I): left.append(name)
+        for seg in re.split(r'[|;•·/]+|(?<=[a-z\)])\.\s+|⬅️',line):
+            found=[]
+            for name,pat in ORGS:
+                # a company counts as current only when written as a job: @handle, "at X", or leading a phrase
+                x=re.search(r'(?:@ ?|\bat |^\s*|, ?|\bco-?founder (?:of )?|\bCEO (?:of )?)(?:%s)(?![A-Za-z])'%pat,seg,re.I)
+                if x: found.append((x.start(),name))
+            now+=[n for _,n in sorted(found)]
+            g=GENERIC.search(seg)
+            if g and not other: other=g.group(1).lstrip('@')
+    left=[l for l in dict.fromkeys(left) if l not in now]
+    if now: return {'now':now[0],'left':left}
+    if other: return {'now':ALIAS.get(other.lower(),other),'left':left}
+    return {'now':None,'left':left} if left else None
 uniq={}
 for k,v in sorted(S.items()):
     if k not in people: continue
@@ -217,7 +247,7 @@ if __name__=='__main__':
         if new:
             f0=min(new,key=lambda r:(r['date'],-r['eci'])); p['actual']={'model':f0['model'],'eci':round(f0['eci'],1),'date':f0['date']}
     mids=sorted(M,key=lambda i:M[i]['date'])
-    ctx=json.load(open(OUT+'/context.json')); links=json.load(open(OUT+'/links.json'))
+    links=json.load(open(OUT+'/links.json'))
     def person(p):
         path=[]
         for i in sorted(p['on'],key=lambda i:papers[i]['date']):
@@ -232,10 +262,10 @@ if __name__=='__main__':
         o['pp']=sorted((order_.index(i) for i in p['on']),key=lambda j:papers[order_[j]]['date'],reverse=True)
         if u:
             h=u['handle']; L=links.get(h) or {}
-            o['x']={'at':h,'f':u['followers'],'p':u['posts'],'l':u['likes'],'bio':L.get('bio') or u['bio']}
+            o['x']={'at':h,'f':u['followers'],'p':u['posts'],'l':u['likes'],'bio':u.get('bio') or L.get('bio')}
             if L.get('links'): o['links']=L['links']
             if u.get('img'): o['img']=u['img']
-            c=ctx['people'].get(h)
+            c=job(u.get('bio') or L.get('bio'))
             if c: o['now']=c['now']; o['left']=c['left']
         return o
     ranked=sorted((person(p) for p in cred.values()),key=lambda o:(-o['s'],-o['c']))
@@ -265,7 +295,7 @@ if __name__=='__main__':
     for lab in LABS:
         ps=[p for p in papers.values() if p['lab']==lab]; t=ptrack(lab,TODAY)
         labs.append({'lab':lab,'aura':None if t is None else round(t,1),'credited':sum(o['path'][-1]==lab for o in ranked),'sources':len(ps),'latest':max(p['date'] for p in ps),'top':[o['n'] for o in ranked if o['path'][-1]==lab][:6]})
-    out={'v':6,'frontier':frontier,'labseries':labseries,'checked':ctx['checked'],'built':TODAY,'social_asof':min(v.get('asof','2026-12-31') for v in S.values()),'eci_latest':max(r['date'] for r in rel),'locked':{k:v for k,v in locked.items() if k!='history'},'labs':labs,
+    out={'v':7,'frontier':frontier,'labseries':labseries,'checked':min(v.get('asof','2026-12-31') for v in S.values()),'all':[{'model':r['model'],'lab':r['lab'],'date':r['date'],'eci':round(r['eci'],1),'lo':round(r['lo'],1),'hi':round(r['hi'],1),'bench':{b_:round(v,1) for (m,b_),v in raw.items() if m==r['model']}} for r in sorted(rel,key=lambda r:(r['date'],r['model']))],'built':TODAY,'social_asof':min(v.get('asof','2026-12-31') for v in S.values()),'eci_latest':max(r['date'] for r in rel),'locked':{k:v for k,v in locked.items() if k!='history'},'labs':labs,
       'credits':[M[i] for i in mids],'ranked':ranked,'others':others,
       'models':[{k:t[k] for k in ('model','lab','date','pred','nopeople','mom','aura','n')}|{'eci':round(t['eci'],1),'lo':round(t['lo'],1),'hi':round(t['hi'],1)} for t in tests],
       'stats':{'aura':stats('pred'),'nopeople':stats('nopeople'),'mom':stats('mom')},

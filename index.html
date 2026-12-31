@@ -170,6 +170,14 @@ nav{padding:2px 6px calc(env(safe-area-inset-bottom) + 2px)}nav button{padding:3
 .mstat div{display:flex;justify-content:space-between;border-bottom:1px solid var(--l);padding:4px 0;font-size:12px;color:var(--d)}
 .mstat b{color:var(--t)}
 #sheet{max-width:620px}#sheet .x{position:sticky;top:0;z-index:2;background:var(--s)}
+.go{cursor:pointer}a.go,span.go,b.go{text-decoration:underline;text-decoration-color:var(--l);text-underline-offset:2px}
+.nav2{position:sticky;top:0;float:left;z-index:2;font-size:12px;color:var(--d);background:var(--s);padding:4px 8px;border-radius:6px;margin-right:8px}
+#sheet h3 .lg{margin-right:6px}
+.live{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g);margin-right:5px}
+#lightbox{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;place-items:center;padding:20px}#lightbox.on{display:grid}#lightbox img{max-width:min(100%,420px);max-height:80vh;border-radius:12px}
+.ava.go{cursor:zoom-in}
+button.kv,button.badge{width:auto;cursor:pointer}button.kv{width:100%;text-align:left}
+.mrow.prow{grid-template-columns:26px 28px 1fr 46px}.mrow.prow .nm{grid-column:auto}
 </style>
 </head>
 <body>
@@ -189,10 +197,11 @@ nav{padding:2px 6px calc(env(safe-area-inset-bottom) + 2px)}nav button{padding:3
 <button data-v="method"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></svg>Method</button>
 </nav>
 </div>
-<div id="shade"></div><div id="sheet" role="dialog" aria-modal="true"></div>
+<div id="lightbox"></div><div id="shade"></div><div id="sheet" role="dialog" aria-modal="true"></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LOGO={'OpenAI':'openai','Anthropic':'anthropic','Google DeepMind':'deepmind','Meta':'meta','DeepSeek':'deepseek','Alibaba Qwen':'qwen'},svg={};
+const enc=encodeURIComponent,short=m=>m.replace(/ \(.*\)/,'');
 const day=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
 const k=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1000?(n/1000).toFixed(n>=10000?0:1)+'k':n;
 const logo=l=>`<span class="lg" title="${l}">${svg[l]||''}</span>`;
@@ -235,7 +244,7 @@ function inStatus(p){
 }
 const cur=p=>p.path[p.path.length-1];
 const best=p=>p.m.length?Math.max(...p.m.map(i=>D.credits[i].eci)):null;
-const V=6; // must match "v" in data.json: an older cached page must never read a newer file
+const V=7; // must match "v" in data.json: an older cached page must never read a newer file
 let watch=new Set(JSON.parse(localStorage.watch||'[]')),range='all';
 const COLOR={'OpenAI':'#10a37f','Anthropic':'#d97757','Google DeepMind':'#4c8df6','Meta':'#a855f7','DeepSeek':'#ef4444','Alibaba Qwen':'#eab308'};
 const T=s=>Date.parse(s+'T12:00:00Z');
@@ -263,7 +272,7 @@ function chart(series,from){
   series.forEach(s=>{
     let pts=s.pts.filter(p=>T(p[0])>=x0);
     if(s.step){const before=s.pts.filter(p=>T(p[0])<x0).pop();if(before)pts=[[from,before[1]],...pts];if(pts.length){let path=`M${x(pts[0][0])},${y(pts[0][1])}`;pts.slice(1).forEach(p=>path+=`H${x(p[0])}V${y(p[1])}`);path+=`H${W-R}`;o+=`<path d="${path}" fill="none" stroke="${s.color}" stroke-width="1.6" ${s.dash?'stroke-dasharray="4 3"':''}/>`}}
-    else{if(pts.length>1)o+=`<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${pts.map(p=>x(p[0])+','+y(p[1])).join(' ')}"/>`;pts.forEach(p=>o+=`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="3.5" fill="${s.color}"><title>${esc(p[2])} · ${p[1]} · ${day(p[0])}</title></circle>`)}
+    else{if(pts.length>1)o+=`<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${pts.map(p=>x(p[0])+','+y(p[1])).join(' ')}"/>`;pts.forEach(p=>o+=`<circle class="go" data-go="m/${enc(p[2])}" cx="${x(p[0])}" cy="${y(p[1])}" r="5" fill="${s.color}"><title>${esc(p[2])} · ${p[1]} · ${day(p[0])}</title></circle>`)}
   });
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Model scores over time">${o}</svg>`;
 }
@@ -273,7 +282,7 @@ function personChart(p){
 }
 function ticker(){
   const f=D.frontier[D.frontier.length-1],S=D.stats;
-  $('#ticker').innerHTML=`<span>People <b>${D.ranked.length.toLocaleString()}</b></span><span>Scored models <b>${D.credits.length}</b></span><span>Top score <b>${f[1]}</b> ${esc(f[2])}</span><span>Backtest hit <b>${Math.round(S.aura.hit3)}%</b></span><span>Scores to <b>${day(D.eci_latest)}</b></span>`;
+  $('#ticker').innerHTML=`<span class="go" data-tab="people">People <b>${D.ranked.length.toLocaleString()}</b></span><span class="go" data-tab="models">Scored models <b>${D.credits.length}</b></span><span class="go" data-go="m/${enc(f[2])}">Top score <b>${f[1]}</b> ${esc(f[2])}</span><span class="go" data-tab="method">Backtest hit <b>${Math.round(S.aura.hit3)}%</b></span><span class="go" data-tab="method">Scores to <b>${day(D.eci_latest)}</b></span>`;
 }
 function movers(){
   const top=D.ranked.slice(0,500);
@@ -326,7 +335,7 @@ function board(){
   const win=S.aura.mae<S.mom.mae;
   const names=Object.keys(D.labseries),at=(s,d)=>{const v=s.filter(p=>p[0]<=d).pop();return v?v[1]:null};
   const rows=names.map(n=>({n,now:at(D.labseries[n],D.built),was:at(D.labseries[n],yearAgo()),s:D.labseries[n]})).sort((a,b)=>b.now-a.now);
-  const market=`<h2><span>Best model score by lab</span><span>Epoch index</span></h2><div class="chart">${chart(names.map(n=>({color:COLOR[n],pts:D.labseries[n],step:1})),'2023-01-01')}<div class="legend">${names.map(n=>`<span><u style="background:${COLOR[n]}"></u>${n}</span>`).join('')}</div></div>
+  const market=`<h2><span>Best model score by lab</span><span>Epoch index</span></h2><div class="chart">${chart(names.map(n=>({color:COLOR[n],pts:D.labseries[n],step:1})),'2023-01-01')}<div class="legend">${names.map(n=>`<span class="go" data-go="l/${enc(n)}"><u style="background:${COLOR[n]}"></u>${n}</span>`).join('')}</div></div>
   <div class="list" style="margin-bottom:8px">${rows.map((x,i)=>`<button class="row mrow" data-lab="${x.n}"><span class="rk">${i+1}</span>${logo(x.n)}<span class="nm"><b>${x.n}</b></span>${spark(x.s.map(p=>[p[0],p[1]]))}<span class="c"><b>${x.now}</b></span><span class="c ${x.now>x.was?'good':'mut'}">${x.was?'▲'+(x.now-x.was).toFixed(1):'–'}</span></button>`).join('')}</div>`;
   $('#boardBody').innerHTML=market+`<div class="stats">
    ${box('Employee signal',Math.round(S.aura.hit3)+'%','within ±3 pts, '+S.aura.n+' backtests')}
@@ -335,7 +344,7 @@ function board(){
   </div>
   <div class="verdict"><b>${win?'Employee track records beat lab momentum so far.':'Employee track records get close, lab momentum still wins.'}</b> Typical miss: ${S.aura.mae} pts from people, ${S.nopeople.mae} from guessing the average release, ${S.mom.mae} from lab momentum.</div>
   <h2><span>Next release, from its people</span><span>Locked ${day(L.locked_on)}</span></h2>
-  <div class="list">${calls.map((c,i)=>{const l=D.labs.find(x=>x.lab==c.lab);return `<button class="row board" data-lab="${c.lab}"><span class="rk">${c.pred==null?'–':i+1}</span>${logo(c.lab)}<span class="nm"><b>${c.lab}</b><span>${c.aura==null?'No recent public team list, no call':l.top.slice(0,3).map(esc).join(', ')}</span></span><span class="num"><b>${c.pred?.toFixed(1)??'–'}</b><span>${c.actual?'real '+c.actual.eci+(c.pred==null?'':' '+miss(c.pred,c.actual.eci)):c.aura==null?'':'team edge '+(c.aura>0?'+':'')+c.aura}</span></span></button>`}).join('')}</div>
+  <div class="list">${calls.map((c,i)=>{const l=D.labs.find(x=>x.lab==c.lab);return `<button class="row board" data-lab="${c.lab}"><span class="rk">${c.pred==null?'–':i+1}</span>${logo(c.lab)}<span class="nm"><b>${c.lab}</b><span>${c.aura==null?'No recent public team list, no call':l.top.slice(0,3).map(n=>{const p=D.ranked.findIndex(q=>q.n==n&&q.path[q.path.length-1]==c.lab);return p<0?esc(n):`<span class="go" data-go="p/${enc(D.ranked[p].k)}">${esc(n)}</span>`}).join(', ')}</span></span><span class="num"><b>${c.pred?.toFixed(1)??'–'}</b><span>${c.actual?'real '+c.actual.eci+(c.pred==null?'':' '+miss(c.pred,c.actual.eci)):c.aura==null?'':'team edge '+(c.aura>0?'+':'')+c.aura}</span></span></button>`}).join('')}</div>
   <p class="mut" style="font-size:12px;margin-top:8px">Scores are Epoch Capabilities Index points. Gaps under ${S.aura.mae} pts are ties.</p>`;
 }
 function models(){
@@ -354,65 +363,146 @@ function person(p){
   // experience: one block per run of papers at the same lab, newest first
   const runs=[];
   p.pp.map(i=>D.papers[i]).forEach(q=>{const last=runs[runs.length-1];if(last&&last.lab==q.lab)last.items.push(q);else runs.push({lab:q.lab,items:[q]})});
-  const item=q=>{const c=D.credits.find(c=>c.id==q.id);return `<li><a href="https://arxiv.org/abs/${q.id}" target="_blank" rel="noopener">${esc(c?c.model.replace(/ \(.*\)/,''):q.model||q.title)}</a>${c?`<b>${c.eci} ${sign(c.edge)}</b>`:''}</li>`};
+  const item=q=>{const c=D.credits.find(c=>c.id==q.id);return `<li><a class="go" data-go="${c?'m/'+enc(c.model):'r/'+q.id}">${esc(c?short(c.model):q.model||q.title)}</a>${c?`<b>${c.eci} ${sign(c.edge)}</b>`:''}</li>`};
   const span=r=>{const a=month(r.items[r.items.length-1].date),b=month(r.items[0].date);return a==b?a:a+' – '+b};
   const jobNow=p.now&&(!runs.length||!same(p.now,runs[0].lab));
   const exp=(jobNow?`<div class="job cur"><h4>${esc(p.now)}</h4><div class="when">Now, from their X bio</div></div>`:'')+
-    runs.map((r,i)=>`<div class="job${!jobNow&&i==0&&p.now?' cur':''}"><h4>${logo(r.lab)}${r.lab}</h4><div class="when">Papers ${span(r)}${!jobNow&&i==0&&p.now?' · there now':''}</div><ul>${r.items.map(item).join('')}</ul></div>`).join('');
+    runs.map((r,i)=>`<div class="job${!jobNow&&i==0&&p.now?' cur':''}"><h4 class="go" data-go="l/${enc(r.lab)}">${logo(r.lab)}${r.lab}</h4><div class="when">Papers ${span(r)}${!jobNow&&i==0&&p.now?' · there now':''}</div><ul>${r.items.map(item).join('')}</ul></div>`).join('');
   const on=watch.has(p.k);
-  open_(`<div class="cvh">${p.img?`<img class="ava" src="${esc(p.img)}" alt="${esc(p.n)}" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=ava>${inits(p.n).replace(/[^\p{L}]/gu,'')}</span>'">`:`<span class="ava" title="No verified photo">${esc(inits(p.n))}</span>`}
-   <div class="who"><h3>${esc(p.n)} <span class="star${on?' on':''}" data-w="${p.i}" role="button" aria-label="Watch">${on?'★':'☆'}</span></h3><div><span class="badge">${p.s==null?'Unranked':'Rank #'+p.r.toLocaleString()}</span><span class="badge">${esc(p.lp[0])}</span></div><div class="sub ${cls}">${esc(label)}</div><div class="sub mut">${x?'@'+esc(x.at)+' · '+k(x.f)+' followers':'No verified photo or X account'}</div></div></div>
+  open_(`<div class="cvh">${p.img?`<img class="ava go" data-zoom src="${esc(p.img)}" alt="${esc(p.n)}" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=ava>${inits(p.n).replace(/[^\p{L}]/gu,'')}</span>'">`:`<span class="ava" title="No verified photo">${esc(inits(p.n))}</span>`}
+   <div class="who"><h3>${esc(p.n)} <span class="star${on?' on':''}" data-w="${p.i}" role="button" aria-label="Watch">${on?'★':'☆'}</span></h3><div><span class="badge go" data-tab="people">${p.s==null?'Unranked':'Rank #'+p.r.toLocaleString()}</span><span class="badge go" data-go="l/${enc(p.lp[0])}">${esc(p.lp[0])}</span></div><div class="sub ${cls}">${esc(label)}</div><div class="sub mut">${x?'@'+esc(x.at)+' · '+k(x.f)+' followers':'No verified photo or X account'}</div></div></div>
   <div class="price"><span class="mut">Aura</span><b>${p.s==null?'–':p.s.toFixed(1)}</b>${p.s==null?'<span class="mut">no model credit</span>':`<span>${delta(p)} <span class="mut">ranks, 1y</span></span>`}</div>
   <div class="seg"><button data-r="1y" class="${range=='1y'?'on':''}">1Y</button><button data-r="all" class="${range=='all'?'on':''}">All</button></div>
   <div class="chart"><div id="pchart">${personChart(p)}</div><div class="legend"><span><u style="background:var(--a)"></u>Models they are named on (none scored in a range means none shown)</span><span><u style="background:var(--d)"></u>Best model anywhere in these six labs</span></div></div>
-  <div class="mstat">${[['Best score',p.b??'–'],['Edge',sign(p.t)],['Models shipped',p.m.length],['Papers here',p.pp.length],['Citations',k(p.c)],['h-index',p.h],['Followers',x?k(x.f):'–'],['Posts',x?k(x.p):'–']].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+  <div class="mstat">${[['Best score',p.b==null?'–':`<span class="go" data-go="m/${enc(ms.find(m=>m.eci==p.b).model)}">${p.b}</span>`],['Edge',sign(p.t)],['Models shipped',p.m.length],['Papers here',p.pp.length],['Citations',k(p.c)],['h-index',p.h],['Followers',x?k(x.f):'–'],['Posts',x?k(x.p):'–']].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
   <div class="links">${link(x&&'https://x.com/'+x.at,'X')}${link(li.linkedin,'LinkedIn')}${link(li.scholar,'Scholar')}${link(li.github,'GitHub')}${link(li.site,'Website')}${link('https://www.semanticscholar.org/author/'+p.k,'Papers')}</div>
   ${x&&x.bio?`<h2>About, in their words</h2><p class="about">${esc(x.bio)}</p>`:''}
+  <div id="live"></div>
   <h2><span>Experience</span><span>Score · edge</span></h2>${exp}
-  ${Object.keys(bb).length?`<h2>Best benchmarks their models hit</h2><div class="list">${Object.entries(bb).map(([n,[v,m]])=>`<div class="kv"><span>${n}</span><span class="mut">${esc(m.replace(/ \(.*\)/,''))}</span><span><b>${v}%</b></span></div>`).join('')}</div>`:''}
+  ${Object.keys(bb).length?`<h2>Best benchmarks their models hit</h2><div class="list">${Object.entries(bb).map(([n,[v,m]])=>`<button class="kv" data-go="b/${enc(n)}"><span>${n}</span><span class="mut">${esc(short(m))}</span><span><b>${v}%</b></span></button>`).join('')}</div>`:''}
   <p class="mut sub">Built from public papers and their own X profile, not a résumé they wrote. X data as of ${day(D.social_asof)}.</p>`);
   $('#sheet').classList.add('cv');$('#sheet').dataset.p=p.i;
 }
-const src=l=>D.papers.filter(p=>p.lab==l).reverse().map(p=>`<p><a href="https://arxiv.org/abs/${p.id}" target="_blank" rel="noopener">${esc(p.title)}</a><br><span class="mut">${day(p.date)} · ${p.n.toLocaleString()} authors</span></p>`).join('');
-function labSheet(n){
-  const l=D.labs.find(x=>x.lab==n);
-  open_(`<h3>${n}</h3><span class="mut">Latest public team list: ${day(l.latest)}</span>
-  <div class="stats">${box('Team edge',l.aura==null?'–':(l.aura>0?'+':'')+l.aura,'top 30 recent track records')}${box('Ranked',l.credited.toLocaleString(),'employees')}${box('Sources',l.sources,'public papers')}</div>
-  <h2>Where the names come from</h2><div class="prose">${src(n)}</div>`);
+const row=(go,a,b,c,pre='')=>`<button class="row mrow" data-go="${go}"><span class="rk">${pre}</span>${a}<span class="nm"><b>${b}</b></span><span></span><span class="c"><b>${c}</b></span><span></span></button>`;
+const prow=(p,n)=>`<button class="row mrow prow" data-go="p/${enc(p.k)}"><span class="rk">${n}</span>${face(p)}<span class="nm"><b>${esc(p.n)}</b></span><span class="c"><b>${p.s==null?'–':Math.round(p.s)}</b></span></button>`;
+const mrows=list=>`<div class="list">${list.map((m,i)=>row('m/'+enc(m.model),logo(m.lab),esc(m.model),m.eci,i+1)).join('')}</div>`;
+const stats=list=>`<div class="mstat">${list.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
+const ext=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
+const teamOf=id=>{const i=D.papers.findIndex(q=>q.id==id);return ALL.filter(p=>p.pp.includes(i)).sort((a,b)=>(b.s??-1)-(a.s??-1))};
+const teamList=id=>{const t=teamOf(id);return t.length?`<h2><span>People named on it</span><span>${t.length.toLocaleString()} · top 60 by aura</span></h2><div class="list">${t.slice(0,60).map((p,i)=>prow(p,i+1)).join('')}</div>`:''};
+function modelPage(name){
+  const m=D.all.find(x=>x.model==name);if(!m)return false;
+  const c=D.credits.find(x=>x.model==name),t=D.models.find(x=>x.model==name);
+  const rank=1+D.all.filter(x=>x.eci>m.eci).length,before=D.all.filter(x=>x.date<m.date).map(x=>x.eci),edge=before.length?m.eci-Math.max(...before):null;
+  open_(`<h3>${logo(m.lab)}${esc(m.model)}</h3><div><span class="badge go" data-go="l/${enc(m.lab)}">${m.lab}</span><span class="badge">#${rank} of ${D.all.length} models</span></div>
+  <div class="price"><span class="mut">Score</span><b>${m.eci}</b>${m.lo!=m.hi?`<span class="mut">range ${m.lo} to ${m.hi}</span>`:''}</div>
+  <div class="chart">${chart([{color:'var(--d)',pts:D.frontier,step:1,dash:1},{color:'var(--a)',pts:[[m.date,m.eci,m.model]]}],'2023-01-01')}</div>
+  ${stats([['Released',day(m.date)],['Vs best before it',sign(edge)],...(t?[['Our replay call',t.pred.toFixed(1)],['Miss',miss(t.pred,t.eci)]]:[])])}
+  <div id="live"></div>
+  ${Object.keys(m.bench).length?`<h2>Benchmarks</h2><div class="list">${Object.entries(m.bench).map(([n,v])=>`<button class="kv" data-go="b/${enc(n)}"><span>${n}</span><span></span><span><b>${v}%</b></span></button>`).join('')}</div>`:''}
+  ${c?`<div class="links">${ext('https://arxiv.org/abs/'+c.id,'Model report')}</div>`+teamList(c.id):'<p class="mut sub">No public team list is linked to this model, so no one gets credit for it.</p>'}`);
+  liveModel(m);return true;
 }
+function paperPage(id){
+  const q=D.papers.find(x=>x.id==id);if(!q)return false;
+  open_(`<h3>${esc(q.title)}</h3><div><span class="badge go" data-go="l/${enc(q.lab)}">${q.lab}</span><span class="badge">${day(q.date)}</span></div>
+  ${stats([['Authors',q.n.toLocaleString()],['Citations',k(q.cites)]])}<div class="links">${ext('https://arxiv.org/abs/'+q.id,'Read on arXiv')}</div>${teamList(q.id)}`);return true;
+}
+function benchPage(n){
+  const list=D.all.filter(m=>m.bench[n]!=null).sort((a,b)=>b.bench[n]-a.bench[n]);if(!list.length)return false;
+  open_(`<h3>${esc(n)}</h3><span class="mut">${list.length} models from the six labs, Epoch AI's published scores</span><div class="list">${list.map((m,i)=>row('m/'+enc(m.model),logo(m.lab),esc(m.model),m.bench[n]+'%',i+1)).join('')}</div>`);return true;
+}
+function labPage(n){
+  const l=D.labs.find(x=>x.lab==n),ppl=ALL.filter(p=>same(company(p),n)).sort((a,b)=>(b.s??-1)-(a.s??-1));
+  if(!l){if(!ppl.length)return false;open_(`<h3>${esc(n)}</h3><span class="mut">${ppl.length} tracked people say they are there now</span><div class="list">${ppl.map((p,i)=>prow(p,i+1)).join('')}</div>`);return true}
+  const ms=D.all.filter(m=>m.lab==n).sort((a,b)=>b.eci-a.eci);
+  open_(`<h3>${logo(n)}${n}</h3><span class="mut">Latest public team list: ${day(l.latest)}</span>
+  <div class="chart">${chart([{color:'var(--d)',pts:D.frontier,step:1,dash:1},{color:COLOR[n],pts:D.labseries[n],step:1}],'2023-01-01')}</div>
+  ${stats([['Best score',ms[0]?.eci??'–'],['Team edge',l.aura==null?'–':(l.aura>0?'+':'')+l.aura],['Ranked people',l.credited.toLocaleString()],['Models scored',ms.length]])}
+  <h2><span>People there</span><span>top 30</span></h2><div class="list">${ppl.slice(0,30).map((p,i)=>prow(p,i+1)).join('')}</div>
+  <h2><span>Models</span><span>best first</span></h2>${mrows(ms)}
+  <h2>Public papers</h2><div class="list">${D.papers.filter(p=>p.lab==n).reverse().map(p=>`<button class="kv" data-go="r/${p.id}"><span>${esc(p.title)}</span><span class="mut">${month(p.date)}</span><span></span></button>`).join('')}</div>`);return true;
+}
+// ---- live numbers, fetched by your browser from free public APIs when a page opens ----
+const cache={};
+const live=u=>cache[u]||(cache[u]=fetch(u,{signal:AbortSignal.timeout(8000)}).then(r=>r.ok?r.json():Promise.reject(r.status)).catch(e=>{delete cache[u];throw e}));
+let shown=0;
+function livePanel(token,rows){
+  const el=$('#live');if(token!=shown||!el||!rows.length)return;
+  if(!el.firstChild)el.innerHTML=`<h2><span><i class="live"></i>Live</span><span>fetched ${new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</span></h2><div class="mstat"></div>`;
+  el.querySelector('.mstat').insertAdjacentHTML('beforeend',rows.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join(''));
+}
+function livePerson(p){
+  const t=++shown;
+  live(`https://api.semanticscholar.org/graph/v1/author/${p.k}?fields=citationCount,hIndex,paperCount`).then(a=>livePanel(t,[['All citations',k(a.citationCount)],['h-index',a.hIndex],['Papers, all',a.paperCount]])).catch(()=>{});
+  const gh=p.links?.github?.match(/github\.com\/([\w-]+)\/?$/)?.[1];
+  if(gh)live('https://api.github.com/users/'+gh).then(a=>livePanel(t,[['GitHub followers',k(a.followers)],['Public repos',a.public_repos]])).catch(()=>{});
+  if(p.x)live('https://api.fxtwitter.com/2/profile/'+p.x.at).then(a=>a.user&&livePanel(t,[['X followers',k(a.user.followers)]])).catch(()=>{});
+}
+const HF={'DeepSeek-V2 (MoE-236B, May 2024)':'deepseek-ai/DeepSeek-V2','DeepSeek-V3':'deepseek-ai/DeepSeek-V3','DeepSeek-R1':'deepseek-ai/DeepSeek-R1','DeepSeek-V3.2':'deepseek-ai/DeepSeek-V3.2','Qwen-14B':'Qwen/Qwen-14B','Qwen2-72B':'Qwen/Qwen2-72B','Qwen2.5-72B':'Qwen/Qwen2.5-72B','Qwen3-235B-A22B':'Qwen/Qwen3-235B-A22B','Llama 3.1-405B':'meta-llama/Llama-3.1-405B','gpt-oss-120b':'openai/gpt-oss-120b','Gemma 4 31B IT':'google/gemma-4-31B-it'};
+const norm=s=>s.replace(/^[^:]+: /,'').replace(/ \(.*\)/,'').toLowerCase().replace(/[^a-z0-9.]/g,'');
+function liveModel(m){
+  const t=++shown;
+  // exact name match only: no match means no price is shown
+  live('https://openrouter.ai/api/v1/models').then(j=>{const o=j.data.find(x=>norm(x.name)==norm(m.model));if(!o)return;
+    const usd=v=>'$'+(v*1e6).toFixed(2);livePanel(t,[['Price in / 1M',usd(o.pricing.prompt)],['Price out / 1M',usd(o.pricing.completion)],['Context',k(o.context_length)],['Sold on',ext('https://openrouter.ai/'+o.id,'OpenRouter')]])}).catch(()=>{});
+  if(HF[m.model])live('https://huggingface.co/api/models/'+HF[m.model]).then(a=>livePanel(t,[['Downloads, 30d',k(a.downloads)],['Likes',k(a.likes)],['Weights',ext('https://huggingface.co/'+HF[m.model],'Hugging Face')]])).catch(()=>{});
+}
+// ---- every page has its own address, so the phone's back button works ----
+function render(){
+  const m=location.hash.match(/^#\/(\w)\/(.+)$/);$('#lightbox').classList.remove('on');
+  if(!m)return close_();
+  const id=decodeURIComponent(m[2]);let ok=false;shown++;
+  if(m[1]=='p'){const p=ALL.find(p=>p.k==id);if(p){person(p);livePerson(p);ok=true}}
+  else ok={m:modelPage,l:labPage,b:benchPage,r:paperPage}[m[1]]?.(id);
+  if(!ok)return close_();
+  if(history.state?.d>1)$('#sheet').insertAdjacentHTML('afterbegin','<button class="nav2" data-back>‹ Back</button>');
+}
+function go(route){
+  const h='#/'+route;if(location.hash==h)return render();
+  history.pushState({d:(location.hash.startsWith('#/')?history.state?.d||0:0)+1},'',h);render();
+}
+function leave(){const d=history.state?.d;if(d)history.go(-d);else history.replaceState(null,'',location.pathname+location.search);close_()}
+addEventListener('popstate',render);
 function method(){
   $('#methodBody').innerHTML=`
   <h2>The idea</h2><div class="prose"><p>Rank the people, not the company. Each employee gets the record of the models they are publicly named on.</p></div>
   <h2>Aura, 0 to 100</h2><div class="prose"><p><b>50% edge.</b> For each scored model: its score minus the best score any of these six labs had before it. Averaged per person, and pulled toward the typical model when they have only one or two.</p><p><b>20% shipped.</b> Number of scored models (full marks at 4).</p><p><b>15% citations.</b> <b>15% X followers</b>, only for verified accounts. Without one, the other three carry the weight.</p></div>
   <h2>Next model call</h2><div class="prose"><p>Today's best score plus an adjustment from the average edge of the 30 strongest track records among people on the lab's public papers from the past two years. Only scores that existed before each release are used in backtests. Lab history is not an input.</p></div>
-  <h2>What to distrust</h2><div class="prose"><p>A paper lists everyone, so teammates tie. Being named does not say how much someone did.</p><p>Credit exists only where a lab publishes names. The newest closed models often have none. Anthropic publishes no model team lists and Meta none for recent models.</p><p>Lab shown is the one on their latest public paper. People move.</p><p>Current company comes only from the person's own X bio. Bios can be out of date. Links are X accounts matched by name and bio, plus links from that profile or their own website.</p><p>The 1y arrow is the change in rank against the same formula run with only the models scored a year ago. Citations and followers have no history, so today's are used in both.</p><p>Small charts show the scores of the models a person is named on. They are not a measure of that person's own share of the work.</p><p>Likes are likes the person gave. Likes received per post are not available for free. Follower counts are a snapshot from ${day(D.social_asof)}.</p><p>Name matching can merge or split people. Calls were redefined twice on Dec 31, 2026 before any result came in; this is the one that will be scored.</p></div>
-  <h2>Sources</h2><div class="prose"><p><a href="https://epoch.ai/benchmarks" target="_blank" rel="noopener">Epoch AI</a> (CC BY 4.0): model scores and benchmarks.</p><p><a href="https://www.semanticscholar.org/" target="_blank" rel="noopener">Semantic Scholar</a> and <a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a>: who is on which paper.</p><p>X public profile stats via <a href="https://github.com/FxEmbed/FxEmbed" target="_blank" rel="noopener">FxTwitter</a>.</p><p>Logos belong to their owners. Not affiliated with any lab.</p></div>`;
+  <h2>What to distrust</h2><div class="prose"><p>A paper lists everyone, so teammates tie. Being named does not say how much someone did.</p><p>Credit exists only where a lab publishes names. The newest closed models often have none. Anthropic publishes no model team lists and Meta none for recent models.</p><p>Lab shown is the one on their latest public paper. People move.</p><p>Current company is read from the person's own X bio by fixed code rules, not by a person or an AI. If the rules cannot tell, it shows their last paper. Bios can be out of date. Links are X accounts matched by name and bio, plus links from that profile or their own website.</p><p>The 1y arrow is the change in rank against the same formula run with only the models scored a year ago. Citations and followers have no history, so today's are used in both.</p><p>Small charts show the scores of the models a person is named on. They are not a measure of that person's own share of the work.</p><p>Likes are likes the person gave. Likes received per post are not available for free. Follower counts are a snapshot from ${day(D.social_asof)}.</p><p>Name matching can merge or split people. Calls were redefined twice on Dec 31, 2026 before any result came in; this is the one that will be scored.</p></div>
+  <h2>What is live and what is not</h2><div class="prose"><p><b>No AI runs on this site.</b> Every number is computed by plain code from public sources.</p><p><b>Live when you open a page:</b> model prices and context (OpenRouter), downloads and likes of open models (Hugging Face), citations and h-index (Semantic Scholar), GitHub followers and X followers. If a source does not answer, that line is left out.</p><p><b>Refreshed hourly:</b> model scores and benchmarks (Epoch AI).</p><p><b>Snapshot:</b> the X followers used in rankings, plus bios and photos, from ${day(D.social_asof)}. Paper author lists are fixed at the build. Photos were screened once to drop pictures that are not a face.</p></div>
+  <h2>Sources</h2><div class="prose"><p><a href="https://epoch.ai/benchmarks" target="_blank" rel="noopener">Epoch AI</a> (CC BY 4.0): model scores and benchmarks.</p><p><a href="https://www.semanticscholar.org/" target="_blank" rel="noopener">Semantic Scholar</a> and <a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a>: who is on which paper.</p><p>X public profile stats via <a href="https://github.com/FxEmbed/FxEmbed" target="_blank" rel="noopener">FxTwitter</a>.</p><p><a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>, <a href="https://huggingface.co" target="_blank" rel="noopener">Hugging Face</a> and GitHub public APIs: live numbers.</p><p>Logos belong to their owners. Not affiliated with any lab.</p></div>`;
 }
 document.addEventListener('click',e=>{
-  if(e.target.id=='shade')return close_();
+  if(e.target.closest('#lightbox'))return $('#lightbox').classList.remove('on');
+  if(e.target.id=='shade')return leave();
+  if(e.target.closest('[data-zoom]')){const src=e.target.src.replace('_400x400.','.');$('#lightbox').innerHTML=`<img alt="" referrerpolicy="no-referrer" src="${src}">`;return $('#lightbox').classList.add('on')}
+  if(e.target.closest('[data-back]'))return history.back();
+  const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
+  const tab=e.target.closest('[data-tab]');if(tab){if($('#sheet').classList.contains('on'))leave();return document.querySelector(`nav [data-v="${tab.dataset.tab}"]`).click()}
   const w=e.target.closest('[data-w]');
   if(w){const p=ALL[w.dataset.w];watch.has(p.k)?watch.delete(p.k):watch.add(p.k);localStorage.watch=JSON.stringify([...watch]);people();if(w.closest('#sheet')){w.classList.toggle('on');w.textContent=watch.has(p.k)?'★':'☆'}return}
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.r){range=b.dataset.r;$('#pchart').innerHTML=personChart(ALL[$('#sheet').dataset.p]);document.querySelectorAll('.seg button').forEach(n=>n.classList.toggle('on',n==b));return}
   if(b.dataset.col){const c=b.dataset.col;if(psort==c)pasc=!pasc;else{psort=c;pasc=c=='name'}chips();people();return $('#people .scroll').scrollTop=0}
   if(b.id=='theme'){const t=document.documentElement.dataset.theme=='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.theme=t;return}
-  if(b.classList.contains('x'))return close_();
+  if(b.classList.contains('x'))return leave();
   if(b.id=='pdir'){pasc=!pasc;chips();people();return $('#people .scroll').scrollTop=0}
   if(b.id=='mdir'){masc=!masc;chips();models();return $('#models .scroll').scrollTop=0}
   if(b.id=='reset'){lab='All';status='any';psort='s';pasc=false;$('#q').value='';chips();return people()}
   const d=b.dataset,top=s=>$(s+' .scroll').scrollTop=0;
   if(d.v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==d.v));document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('on',n==b));history.replaceState(0,'','#'+d.v)}
-  else if(d.lab)labSheet(d.lab);
-  else if(d.p)person(ALL[d.p]);
-  else if(d.m){const x=D.models[d.m];open_(`<h3>${esc(x.model)}</h3><span class="mut">${x.lab} · ${day(x.date)}</span><div class="stats">${box('Call',x.pred.toFixed(1),'team edge '+x.aura)}${box('Real',x.eci.toFixed(1),'range '+x.lo+' to '+x.hi)}${box('Momentum',x.mom.toFixed(1),'people ignored')}</div><p class="mut">A replay, fit on ${x.n} earlier releases only.</p>`)}
+  else if(d.lab)go('l/'+enc(d.lab));
+  else if(d.p)go('p/'+enc(ALL[d.p].k));
+  else if(d.m)go('m/'+enc(D.models[d.m].model));
 });
-addEventListener('keydown',e=>{if(e.key=='Escape')close_()});
+addEventListener('keydown',e=>{if(e.key=='Escape'){$('#lightbox').classList.contains('on')?$('#lightbox').classList.remove('on'):leave()}});
 $('#q').addEventListener('input',people);
 document.addEventListener('change',e=>{const id=e.target.id,v=e.target.value,mine=['labs','stat','psort','mlab','sort'];if(!mine.includes(id))return;
   if(id=='labs')lab=v;else if(id=='stat')status=v;else if(id=='psort'){psort=v;pasc=v=='name'}else if(id=='mlab')mlab=v;else{sort=v;masc=v=='name'}
   chips();if(id=='mlab'||id=='sort'){models();$('#models .scroll').scrollTop=0}else{people();$('#people .scroll').scrollTop=0}});
 if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme;
-load().then(()=>{const h=location.hash.slice(1);if(h)document.querySelector(`nav [data-v="${h}"]`)?.click()}).catch(e=>{console.error(e);if(freshPage())return;$('#plist').innerHTML='<button class="row" onclick="location.reload()">Data did not load. Tap to try again.</button>'});
+load().then(()=>{const h=location.hash.slice(1);if(h.startsWith('/'))return render();if(h)document.querySelector(`nav [data-v="${h}"]`)?.click()}).catch(e=>{console.error(e);if(freshPage())return;$('#plist').innerHTML='<button class="row" onclick="location.reload()">Data did not load. Tap to try again.</button>'});
 </script>
 </body>
 </html>
