@@ -1,13 +1,12 @@
 {
  "locked_on": "2026-12-31",
+ "method": "social",
  "rows": [
   {
    "lab": "OpenAI",
    "prev": 177.7,
-   "aura": 87.9,
-   "pred": 177.1,
-   "base": 177.1,
-   "gap_months": 0.9,
+   "aura": 65.4,
+   "pred": 173.9,
    "seen": [
     "GPT-3.5 Turbo (Jun 2023)",
     "GPT-3.5 Turbo (Nov 2023)",
@@ -62,10 +61,8 @@
   {
    "lab": "Anthropic",
    "prev": 176.5,
-   "aura": 84.9,
-   "pred": 176.6,
-   "base": 176.6,
-   "gap_months": 1.3,
+   "aura": 67.3,
+   "pred": 174.2,
    "seen": [
     "Claude 2",
     "Claude 2.1",
@@ -102,10 +99,8 @@
   {
    "lab": "Google DeepMind",
    "prev": 171.2,
-   "aura": 90.0,
-   "pred": 171.8,
-   "base": 171.6,
-   "gap_months": 0.8,
+   "aura": 74.3,
+   "pred": 175.5,
    "seen": [
     "Gemini 1.0 Pro",
     "Gemini 1.5 Flash (May 2024)",
@@ -149,8 +144,6 @@
    "prev": 161.7,
    "aura": null,
    "pred": null,
-   "base": 163.9,
-   "gap_months": 0.9,
    "seen": [
     "LLaMA-13B",
     "LLaMA-33B",
@@ -184,10 +177,8 @@
   {
    "lab": "DeepSeek",
    "prev": 160.3,
-   "aura": 90.6,
-   "pred": 163.9,
-   "base": 163.6,
-   "gap_months": 1.6,
+   "aura": 23.5,
+   "pred": 166.7,
    "seen": [
     "DeepSeek V4 Flash 0731",
     "DeepSeek V4 Pro 0813",
@@ -209,10 +200,8 @@
   {
    "lab": "Alibaba Qwen",
    "prev": 159.6,
-   "aura": 76.3,
-   "pred": 162.0,
-   "base": 162.2,
-   "gap_months": 0.9,
+   "aura": 45.0,
+   "pred": 170.4,
    "seen": [
     "QwQ-32B",
     "Qwen 3.5 Flash (hosted 35B-A3B)",

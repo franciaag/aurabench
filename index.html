@@ -39,7 +39,7 @@ h2{font-size:11px;color:var(--d);text-transform:uppercase;letter-spacing:.08em;m
 .row:active{background:var(--s2)}
 .board{grid-template-columns:16px 26px 1fr auto}
 .mrow{grid-template-columns:24px 22px 1fr 46px 46px 40px;gap:8px}
-.prow{grid-template-columns:28px 22px 1fr 36px 38px}
+.prow{grid-template-columns:28px 22px 1fr 58px 38px}
 .rk{color:var(--d);font-size:12px}
 .lg{width:26px;height:26px;display:grid;place-items:center}
 .lg svg{width:20px;height:20px}
@@ -58,7 +58,7 @@ h2{font-size:11px;color:var(--d);text-transform:uppercase;letter-spacing:.08em;m
 .cols span:nth-last-child(-n+2){text-align:right}
 .cols.m{grid-template-columns:24px 22px 1fr 46px 46px 40px;padding:0 26px 4px}
 .cols.m span:nth-child(4){text-align:right}
-.cols.p{grid-template-columns:28px 22px 1fr 36px 38px;gap:10px;padding:0 26px 4px}
+.cols.p{grid-template-columns:28px 22px 1fr 58px 38px;gap:10px;padding:0 26px 4px}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .chips button{flex:none;height:30px;padding:0 11px;border:1px solid var(--l);border-radius:8px;font-size:12px;color:var(--d)}
 .chips button.on{background:var(--t);color:var(--bg);border-color:var(--t);font-weight:600}
@@ -85,7 +85,7 @@ a{color:inherit;text-underline-offset:2px}
 <main>
 <section id="board" class="on"><div class="scroll" id="boardBody"></div></section>
 <section id="models"><div class="bar"><div class="chips" id="sort"></div></div><div class="cols m"><span>#</span><span></span><span>Model</span><span>Call</span><span>Real</span><span>Miss</span></div><div class="scroll"><div class="list" id="mlist"></div></div></section>
-<section id="people"><div class="bar"><input id="q" type="search" placeholder="Search researchers" autocomplete="off"><div class="chips" id="labs"></div></div><div class="cols p"><span>#</span><span></span><span>Researcher</span><span>h</span><span>Aura</span></div><div class="scroll"><div class="list" id="plist"></div></div></section>
+<section id="people"><div class="bar"><input id="q" type="search" placeholder="Search researchers" autocomplete="off"><div class="chips" id="labs"></div></div><div class="cols p"><span>#</span><span></span><span>Researcher</span><span>Followers</span><span>Aura</span></div><div class="scroll"><div class="list" id="plist"></div></div></section>
 <section id="method"><div class="scroll" id="methodBody"></div></section>
 </main>
 <nav id="nav">
@@ -100,7 +100,7 @@ a{color:inherit;text-underline-offset:2px}
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LOGO={'OpenAI':'openai','Anthropic':'anthropic','Google DeepMind':'deepmind','Meta':'meta','DeepSeek':'deepseek','Alibaba Qwen':'qwen'},svg={};
 const day=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
-const k=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+'k':n;
+const k=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1000?(n/1000).toFixed(n>=10000?0:1)+'k':n;
 const logo=l=>`<span class="lg" title="${l}">${svg[l]||''}</span>`;
 const miss=(p,a)=>{const d=p-a;return `<span class="${Math.abs(d)<=3?'good':'bad'}">${d>0?'+':''}${d.toFixed(1)}</span>`};
 let D,sort='pred',lab='All';
@@ -112,17 +112,17 @@ async function load(){
 }
 function board(){
   const S=D.stats,L=D.locked,calls=[...L.rows].sort((a,b)=>(b.pred??-1)-(a.pred??-1)),scored=calls.filter(c=>c.actual&&c.pred!=null);
-  const auraBetter=S.aura.mae<S.base.mae;
+  const vsNone=S.aura.mae<S.nopeople.mae,vsMom=S.aura.mae<S.mom.mae;
   $('#boardBody').innerHTML=`
   <div class="stats">
-   <div class="stat"><i>Hit rate</i><b>${Math.round(S.aura.hit3)}%</b><span>within ±3 pts, ${S.aura.n} backtests</span></div>
-   <div class="stat"><i>Without aura</i><b>${Math.round(S.base.hit3)}%</b><span>same test, people ignored</span></div>
+   <div class="stat"><i>People signal</i><b>${Math.round(S.aura.hit3)}%</b><span>within ±3 pts, ${S.aura.n} backtests</span></div>
+   <div class="stat"><i>Lab momentum</i><b>${Math.round(S.mom.hit3)}%</b><span>same releases, people ignored</span></div>
    <div class="stat"><i>Live calls</i><b>${scored.length?scored.filter(c=>Math.abs(c.pred-c.actual.eci)<=3).length+'/'+scored.length:'0/0'}</b><span>${scored.length?'within ±3 pts':'none scored yet'}</span></div>
   </div>
-  <div class="verdict">${auraBetter?`<b>Aura helps a little.</b> Typical miss is ${S.aura.mae} pts with it, ${S.base.mae} without.`:`<b>So far, aura does not beat momentum.</b> Typical miss is ${S.aura.mae} pts with it, ${S.base.mae} without. The lab's recent scores tell you more than who is on the team.`}</div>
-  <h2><span>Next release, ranked by call</span><span>Locked ${day(L.locked_on)}</span></h2>
-  <div class="list">${calls.map((c,i)=>`<button class="row board" data-lab="${c.lab}"><span class="rk">${c.pred==null?'–':i+1}</span>${logo(c.lab)}<span class="nm"><b>${c.lab}</b><span>${c.aura==null?'No recent public team list, no call':'Team aura '+c.aura+' · best now '+c.prev}</span>${c.aura==null?'':`<div class="meter"><u style="width:${c.aura}%"></u></div>`}</span><span class="num"><b>${c.pred?.toFixed(1)??'–'}</b><span>${c.actual?'real '+c.actual.eci+' '+miss(c.pred??c.base,c.actual.eci):'no aura: '+c.base.toFixed(1)}</span></span></button>`).join('')}</div>
-  <p class="mut" style="font-size:12px;margin-top:8px">Numbers are Epoch Capabilities Index points (higher is better). Gaps under ${S.aura.mae} pts are inside the usual miss, so treat them as ties.</p>`;
+  <div class="verdict"><b>${vsMom?'Social stats beat lab momentum so far.':vsNone?'Followers help, but lab momentum still wins.':'Followers do not predict model quality so far.'}</b> Typical miss: ${S.aura.mae} pts from social stats, ${S.nopeople.mae} from just guessing the average release, ${S.mom.mae} from lab momentum.</div>
+  <h2><span>Next release, ranked by people</span><span>Locked ${day(L.locked_on)}</span></h2>
+  <div class="list">${calls.map((c,i)=>{const l=D.labs.find(x=>x.lab==c.lab);return `<button class="row board" data-lab="${c.lab}"><span class="rk">${c.pred==null?'–':i+1}</span>${logo(c.lab)}<span class="nm"><b>${c.lab}</b><span>${c.aura==null?'Not enough recent verified people, no call':l.top.slice(0,2).map(t=>esc(t[0])+' '+k(t[1])).join(' · ')}</span>${c.aura==null?'':`<div class="meter"><u style="width:${c.aura}%"></u></div>`}</span><span class="num"><b>${c.pred?.toFixed(1)??'–'}</b><span>${c.actual?'real '+c.actual.eci+(c.pred==null?'':' '+miss(c.pred,c.actual.eci)):c.aura==null?'':'social aura '+Math.round(c.aura)}</span></span></button>`}).join('')}</div>
+  <p class="mut" style="font-size:12px;margin-top:8px">Calls use individual researchers' X stats only. Numbers are Epoch Capabilities Index points. Gaps under ${S.aura.mae} pts are ties.</p>`;
 }
 function chips(){
   $('#sort').innerHTML=[['pred','Top call'],['date','Newest'],['eci','Top real'],['miss','Worst miss']].map(([v,t])=>`<button data-s="${v}" class="${v==sort?'on':''}">${t}</button>`).join('');
@@ -134,27 +134,28 @@ function models(){
 }
 function people(){
   const q=$('#q').value.trim().toLowerCase();
-  const all=D.people.filter(p=>(lab=='All'||p.lab==lab)&&(!q||p.n.toLowerCase().includes(q))),p=all.slice(0,150);
-  $('#plist').innerHTML=p.length?p.map(x=>`<button class="row prow" data-p="${x.r}"><span class="rk">${x.r}</span>${logo(x.lab)}<span class="nm"><b>${esc(x.n)}</b><span>${x.path.length>1?x.path.join(' → '):esc(x.ships.join(', ')||x.lab+' research')}</span></span><span class="c mut">${x.h}</span><span class="c"><b>${Math.round(x.aura)}</b></span></button>`).join(''):`<div class="row mut">Not in the top ${D.people.length} researchers.</div>`;
+  const all=D.people.filter(p=>(lab=='All'||p.lab==lab)&&(!q||(p.n+' '+p.handle).toLowerCase().includes(q))),p=all.slice(0,150);
+  $('#plist').innerHTML=p.length?p.map(x=>`<button class="row prow" data-p="${x.r}"><span class="rk">${x.r}</span>${logo(x.lab)}<span class="nm"><b>${esc(x.n)}</b><span>${x.path.length>1?'@'+esc(x.handle)+' · '+x.path.join(' → '):'@'+esc(x.handle)+' · '+x.lab}</span></span><span class="c">${k(x.followers)}</span><span class="c"><b>${Math.round(x.aura)}</b></span></button>`).join(''):`<div class="row mut">Not among the ${D.people.length} researchers with a verified account.</div>`;
 }
 const box=(i,b,s)=>`<div class="stat"><i>${i}</i><b>${b}</b><span>${s}</span></div>`;
 function open_(h){$('#sheet').innerHTML='<button class="x" aria-label="Close">✕</button>'+h;$('#sheet').scrollTop=0;$('#sheet').classList.add('on');$('#shade').classList.add('on')}
 function close_(){$('#sheet').classList.remove('on');$('#shade').classList.remove('on')}
 const src=l=>D.papers.filter(p=>p.lab==l).reverse().map(p=>`<p><a href="https://arxiv.org/abs/${p.id}" target="_blank" rel="noopener">${esc(p.title)}</a><br><span class="mut">${day(p.date)} · ${p.n.toLocaleString()} authors</span></p>`).join('');
 function labSheet(n){
-  const l=D.labs.find(x=>x.lab==n),top=l.top;
+  const l=D.labs.find(x=>x.lab==n);
   open_(`<h3>${n}</h3><span class="mut">Latest public team list: ${day(l.latest)}</span>
-  <div class="stats">${box('Team aura',l.aura??'–','top 30 people')}${box('People',l.people.toLocaleString(),'named authors')}${box('Sources',l.sources,l.reports?l.reports+' model reports':'research papers only')}</div>
-  <h2>Highest aura here</h2><p>${top.map(p=>`<span class="tag">${esc(p[0])} ${p[1]}</span>`).join('')}</p>
+  <div class="stats">${box('Social aura',l.aura==null?'–':Math.round(l.aura),'top 10 recent people')}${box('Verified',l.people,'people on X')}${box('Followers',k(l.followers),'combined')}</div>
+  <h2>Most followed</h2><p>${l.top.map(p=>`<span class="tag">${esc(p[0])} ${k(p[1])}</span>`).join('')}</p>
   <h2 style="margin-top:10px">Where the names come from</h2><div class="prose">${src(n)}</div>`);
 }
 function method(){
   $('#methodBody').innerHTML=`
-  <h2>The question</h2><div class="prose"><p>Can you tell how good an AI model will be from the people who make it, before anyone benchmarks it?</p></div>
-  <h2>Aura, 0 to 100</h2><div class="prose"><p><b>45%</b> citations, ranked against all ${D.people_total.toLocaleString()} people here. Citations of the model reports used here are removed first.</p><p><b>35%</b> h-index, ranked the same way.</p><p><b>20%</b> how many of the listed lab papers they are named on (full marks at 4).</p><p>Team aura is the average of the top 30 people named on a lab's public papers from the two years before a release.</p></div>
-  <h2>The call</h2><div class="prose"><p>A simple regression: the lab's best score so far, its distance from the leader, time since its last release, and team aura. A second version drops aura so you can see what the people add. Aura's current weight is ${D.aura_weight} pts per 10 aura.</p><p>A release counts if it is its lab's best that day and within 5 pts of the lab's best so far.</p></div>
-  <h2>What to distrust</h2><div class="prose"><p>Backtests are replays. They use only releases before each date to fit, but citation counts and h-index are today's, which flatters aura.</p><p>Anthropic does not publish model team lists, so its aura comes from research papers. Meta has published none for its recent models. xAI publishes none and is left out.</p><p>Semantic Scholar sometimes merges two people with the same name, or splits one person in two. ${D.excluded} profile that spanned a China-based and a US lab was left out as a likely mix-up; others may remain. A lab path means they were named on both labs' papers, not a confirmed job history.</p><p>Not measured: social followers, posts, leaks. There is no reliable free source for them.</p><p>Calls are locked on the date shown and are not edited. Scores refresh daily.</p></div>
-  <h2>Sources</h2><div class="prose"><p><a href="https://epoch.ai/benchmarks" target="_blank" rel="noopener">Epoch AI, Capabilities Index</a> (CC BY 4.0): real model scores and release dates.</p><p><a href="https://www.semanticscholar.org/" target="_blank" rel="noopener">Semantic Scholar</a>: authors, citations, h-index.</p><p><a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a>: the papers listed under each lab on the Board.</p><p>Logos belong to their owners. Not affiliated with any lab.</p></div>`;
+  <h2>The question</h2><div class="prose"><p>Can individual researchers' social stats tell you how good their lab's next model will be?</p></div>
+  <h2>Social aura, 0 to 100</h2><div class="prose"><p><b>80%</b> X followers, ranked against the ${D.people_total} verified researchers here.</p><p><b>20%</b> number of posts, ranked the same way.</p><p>Likes shown on a profile are likes that person has given. Likes and replies received per post are not available for free, so they are not scored.</p></div>
+  <h2>The call</h2><div class="prose"><p>Today's best score in the industry plus an adjustment fitted from the average social aura of the lab's top 10 verified people on public papers from the past two years. No lab track record goes into it. Current weight: ${D.aura_weight} pts per 10 social aura.</p></div>
+  <h2>Who counts</h2><div class="prose"><p>People named on the labs' public papers. We searched for the 35 with the most research impact at each lab, and kept an X account only when the name matched and the bio pointed to a lab or AI work. Anyone we could not verify is left out, including people who have no account.</p></div>
+  <h2>What to distrust</h2><div class="prose"><p>Follower counts are today's. Backtests are replays, so people who later became famous flatter the past.</p><p>Coverage is uneven, lowest at DeepSeek and Qwen, where fewer people use X. xAI publishes no team lists. A wrong account match is possible.</p><p>Calls are locked on the date shown and not edited. An earlier version, also dated Dec 31, used citations and lab momentum; this people-only call replaced it before any result came in.</p></div>
+  <h2>Sources</h2><div class="prose"><p><a href="https://epoch.ai/benchmarks" target="_blank" rel="noopener">Epoch AI, Capabilities Index</a> (CC BY 4.0): model scores and dates.</p><p>X public profile stats, read through <a href="https://github.com/FxEmbed/FxEmbed" target="_blank" rel="noopener">FxTwitter</a>.</p><p><a href="https://www.semanticscholar.org/" target="_blank" rel="noopener">Semantic Scholar</a> and <a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a>: who is on which paper.</p><p>Logos belong to their owners. Not affiliated with any lab.</p></div>`;
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');
@@ -167,8 +168,8 @@ document.addEventListener('click',e=>{
   else if(d.s){sort=d.s;chips();models();$('#models .scroll').scrollTop=0}
   else if(d.l){lab=d.l;document.querySelectorAll('#labs button').forEach(n=>n.classList.toggle('on',n==b));people();$('#people .scroll').scrollTop=0}
   else if(d.lab)labSheet(d.lab);
-  else if(d.m){const x=D.models[d.m];open_(`<h3>${esc(x.model)}</h3><span class="mut">${x.lab} · ${day(x.date)}</span><div class="stats">${box('Call',x.pred.toFixed(1),'team aura '+x.aura)}${box('Real',x.eci.toFixed(1),'range '+x.lo+' to '+x.hi)}${box('No aura',x.base.toFixed(1),'people ignored')}</div><p class="mut">A replay, fit on ${x.n} earlier releases only.</p>`)}
-  else if(d.p){const x=D.people[d.p-1];open_(`<h3>${esc(x.n)}</h3><span class="mut">${x.path.join(' → ')}</span><div class="stats">${box('Aura',Math.round(x.aura),'rank '+x.r)}${box('h-index',x.h,'Semantic Scholar')}${box('Citations',k(x.c),k(x.ca)+' outside these reports')}</div><h2>Model reports named on</h2><p>${x.ships.map(s=>`<span class="tag">${s}</span>`).join('')||'<span class="mut">None, research papers only</span>'}</p><p style="margin-top:10px"><a href="${esc(x.url)}" target="_blank" rel="noopener">Public profile</a></p>`)}
+  else if(d.m){const x=D.models[d.m];open_(`<h3>${esc(x.model)}</h3><span class="mut">${x.lab} · ${day(x.date)}</span><div class="stats">${box('Call',x.pred.toFixed(1),'social aura '+Math.round(x.aura))}${box('Real',x.eci.toFixed(1),'range '+x.lo+' to '+x.hi)}${box('Momentum',x.mom.toFixed(1),'people ignored')}</div><p class="mut">A replay, fit on ${x.n} earlier releases only.</p>`)}
+  else if(d.p){const x=D.people[d.p-1];open_(`<h3>${esc(x.n)}</h3><span class="mut">${x.path.join(' → ')}</span><p style="margin-top:6px">${esc(x.bio)}</p><div class="stats">${box('Followers',k(x.followers),'on X')}${box('Posts',k(x.posts),'all time')}${box('Likes',k(x.likes),'given, not received')}</div><div class="stats">${box('Social aura',Math.round(x.aura),'rank '+x.r)}${box('h-index',x.h,'not scored')}${box('Citations',k(x.c),'not scored')}</div><h2>Model reports named on</h2><p>${x.ships.map(s=>`<span class="tag">${s}</span>`).join('')||'<span class="mut">None, research papers only</span>'}</p><p style="margin-top:10px"><a href="https://x.com/${esc(x.handle)}" target="_blank" rel="noopener">@${esc(x.handle)} on X</a></p>`)}
 });
 addEventListener('keydown',e=>{if(e.key=='Escape')close_()});
 $('#q').addEventListener('input',people);
