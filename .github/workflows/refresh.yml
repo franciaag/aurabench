@@ -1,0 +1,21 @@
+name: refresh scores
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: get latest scores
+        run: curl -sfL -o /tmp/b.zip https://epoch.ai/data/benchmark_data.zip && unzip -o -q /tmp/b.zip -d /tmp/epoch
+      - name: rebuild
+        run: python3 build.py /tmp/epoch/epoch_capabilities_index/eci_scores.csv
+      - name: save if changed
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git diff --quiet || (git commit -am "refresh scores" && git push)
