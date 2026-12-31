@@ -14,6 +14,8 @@ jobs:
       - name: get latest scores
         run: curl -sfL -o /tmp/b.zip https://epoch.ai/data/benchmark_data.zip && unzip -o -q /tmp/b.zip -d /tmp/epoch
       - name: rebuild
+        env:
+          REFRESH: "1"
         run: python3 build.py /tmp/epoch/epoch_capabilities_index/eci_scores.csv
       - name: save if changed
         run: |
